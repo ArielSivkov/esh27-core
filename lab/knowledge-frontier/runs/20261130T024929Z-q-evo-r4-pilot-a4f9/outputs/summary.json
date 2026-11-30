@@ -1,0 +1,69 @@
+{
+ "target": "Erdos #3 / A003003 r_4(n)",
+ "model": "gemini-3.5-flash-lite",
+ "eval_n": [
+  20,
+  40,
+  60,
+  80,
+  100,
+  120,
+  142,
+  200,
+  300
+ ],
+ "calls": 20,
+ "candidates": 20,
+ "valid": 7,
+ "stop": "calls",
+ "invalid_reasons": [
+  "contains a 4-term AP at n=20",
+  "contains a 4-term AP at n=200",
+  "contains a 4-term AP at n=300",
+  "contains a 4-term AP at n=60"
+ ],
+ "seed": {
+  "score": 0.8807,
+  "matches": 1,
+  "sizes": {
+   "20": 12,
+   "40": 19,
+   "60": 27,
+   "80": 32,
+   "100": 38,
+   "120": 44,
+   "142": 47,
+   "200": 65,
+   "300": 86
+  }
+ },
+ "best": {
+  "gen": 0,
+  "score": 0.8807,
+  "matches": 1,
+  "sizes": {
+   "20": 12,
+   "40": 19,
+   "60": 27,
+   "80": 32,
+   "100": 38,
+   "120": 44,
+   "142": 47,
+   "200": 65,
+   "300": 86
+  },
+  "beyond": {
+   "200": 65,
+   "300": 86
+  }
+ },
+ "improved_on_seed": false,
+ "est_usd_paid_tier": 0.151842,
+ "price_source": "unverified-from-memory (unknown model: max price)",
+ "wall_h": 0.0108,
+ "gpu_h": 0.0,
+ "valid_per_usd": 46.1,
+ "valid_per_hour": 650.1,
+ "month_spent_usd": 0.151842,
+ "headline": "7/20 valid; best score 0.8807 (seed 0.8807), matches 1/7; est $0.151842; stop=calls"
+}
