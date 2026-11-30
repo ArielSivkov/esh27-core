@@ -43,6 +43,8 @@ RUNNER = r'''
 import json, resource, sys
 resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
 resource.setrlimit(resource.RLIMIT_CPU, (20, 20))
+resource.setrlimit(resource.RLIMIT_NPROC, (16, 16))
+resource.setrlimit(resource.RLIMIT_FSIZE, (1 << 20, 1 << 20))
 src = open(sys.argv[1]).read()
 ns = {}
 exec(compile(src, "candidate", "exec"), ns)
@@ -78,18 +80,38 @@ def check(result, ns):
     return True, "ok", sizes
 
 
+NOBODY = 65534
+
+
 def run_candidate(code):
+    """Sandbox: no network (unshare -n), unprivileged uid/gid 65534 (cannot read root's /proc/*/environ or write the
+    repository), no new privileges, empty environment, CPU/memory/process/file-size limits, own process group
+    killed afterwards. The checker in this (trusted) process re-validates whatever the candidate prints."""
     with tempfile.TemporaryDirectory() as d:
-        open(os.path.join(d, "c.py"), "w").write(code)
-        open(os.path.join(d, "r.py"), "w").write(RUNNER)
-        cmd = ["unshare", "-n", sys.executable, "-I", "r.py", "c.py", json.dumps(EVAL_N)]
+        os.chmod(d, 0o755)
+        for name, text in (("c.py", code), ("r.py", RUNNER)):
+            open(os.path.join(d, name), "w").write(text)
+            os.chmod(os.path.join(d, name), 0o444)
+        cmd = ["unshare", "-n", "setpriv", f"--reuid={NOBODY}", f"--regid={NOBODY}", "--clear-groups",
+               "--no-new-privs", sys.executable, "-I", "r.py", "c.py", json.dumps(EVAL_N)]
+        p = subprocess.Popen(cmd, cwd=d, env={"PATH": "/usr/bin:/bin", "HOME": "/nonexistent"},
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
         try:
-            p = subprocess.run(cmd, cwd=d, env={"PATH": "/usr/bin:/bin"}, capture_output=True, text=True, timeout=40)
+            out, err = p.communicate(timeout=40)
         except subprocess.TimeoutExpired:
+            out, err = None, None
+        finally:
+            try:
+                os.killpg(p.pid, 9)
+            except ProcessLookupError:
+                pass
+        if out is None:
             return None, "timeout"
+        p.stdout, p.stderr = out, err
         m = p.stdout.rfind("RESULT:")
         if p.returncode != 0 or m < 0:
-            return None, ((p.stderr.strip().splitlines() or ["no result"])[-1])[:200]
+            last = (p.stderr.strip().splitlines() or ["no result"])[-1]
+            return None, re.sub(r"[^A-Za-z0-9 _.:()'=<>,-]", "?", last.split(":")[0])[:60]  # error type only
         try:
             return json.loads(p.stdout[m + 7:]), None
         except ValueError:
@@ -110,7 +132,7 @@ def evaluate(code):
             "beyond": {n: sizes[n] for n in EVAL_N if n not in KNOWN}}
 
 
-def prompt_for(parents):
+def prompt_for(parents, failures=()):
     known = ", ".join(f"r_4({n})={KNOWN[n]}" for n in EVAL_N if n in KNOWN)
     shown = "\n\n".join(f"# score {p['score']} (matches {p['matches']}/7), sizes {p['sizes']}\n{p['code']}"
                         for p in parents)
@@ -119,6 +141,7 @@ def prompt_for(parents):
             f"Best known sizes: {known}. Use only the standard library, no input/output, run in well under a "
             "second per n up to 300. Ideas: base-k digit restrictions, greedy with a clever order, local search "
             "seeded by structured sets, combining blocks.\n\nCurrent programs:\n\n" + shown +
+            ("\n\nRecent attempts the checker REJECTED (avoid these mistakes): " + "; ".join(failures) if failures else "") +
             "\n\nReply with ONE python code block that defines construct(n). No explanation.")
 
 
@@ -135,6 +158,7 @@ def main():
     ap.add_argument("--max-out", type=int, default=900)
     ap.add_argument("--max-usd", type=float, default=0.30)
     ap.add_argument("--keep", type=int, default=3)
+    ap.add_argument("--feedback", action="store_true", help="tell the model why recent candidates were rejected")
     a = ap.parse_args()
     os.environ.setdefault("GEMINI_CALLER", "evo")
     os.makedirs(OUT, exist_ok=True)
@@ -144,7 +168,8 @@ def main():
     calls = http_errors = 0
     for i in range(a.calls):
         parents = sorted([p for p in pop if p["valid"]], key=lambda p: -p["score"])[:2]
-        r = gemini_run.generate(a.model, prompt_for(parents), a.max_out, keep_text=True, temperature=1.0)
+        fails = [c["reason"] for c in cands[-4:] if not c["valid"]] if a.feedback else []
+        r = gemini_run.generate(a.model, prompt_for(parents, fails), a.max_out, keep_text=True, temperature=1.0)
         if r.get("status") in ("refused_budget", "refused_monthly_cap"):
             stop = r["status"]; break
         calls += 1
@@ -169,23 +194,27 @@ def main():
             stop = "max_usd"; break
     wall_h = (time.time() - t0) / 3600
     valid = [c for c in cands if c["valid"]]
+    sig = lambda c: json.dumps(c.get("sizes"), sort_keys=True)
+    distinct = {sig(c) for c in valid} - {sig(seed)}  # size profiles different from the seed's
     best = max(pop, key=lambda p: p["score"])
     with open(os.path.join(OUT, "candidates.jsonl"), "w") as f:
         for c in cands:
             f.write(json.dumps(c) + "\n")
     open(os.path.join(OUT, "best.py"), "w").write(best["code"])
     s = {"target": "Erdos #3 / A003003 r_4(n)", "model": a.model, "eval_n": EVAL_N, "calls": calls,
-         "candidates": len(cands), "valid": len(valid), "stop": stop,
+         "candidates": len(cands), "valid": len(valid), "distinct_valid_not_seed": len(distinct), "stop": stop,
+         "feedback": a.feedback, "guard_overrides": {k: os.environ[k] for k in os.environ if k.startswith("GEMINI_")
+                                                     and k != "GEMINI_API_KEY"},
          "invalid_reasons": sorted({c["reason"] for c in cands if not c["valid"]})[:10],
          "seed": {k: seed.get(k) for k in ("score", "matches", "sizes")},
          "best": {k: best.get(k) for k in ("gen", "score", "matches", "sizes", "beyond")},
          "improved_on_seed": best["score"] > seed["score"],
          "est_usd_paid_tier": round(spent, 6), "price_source": "unverified-from-memory (unknown model: max price)",
          "wall_h": round(wall_h, 4), "gpu_h": 0.0,
-         "valid_per_usd": round(len(valid) / spent, 1) if spent else None,
-         "valid_per_hour": round(len(valid) / wall_h, 1) if wall_h else None,
+         "distinct_valid_per_usd": round(len(distinct) / spent, 1) if spent else None,
+         "distinct_valid_per_hour": round(len(distinct) / wall_h, 1) if wall_h else None,
          "month_spent_usd": gemini_run.month_spent()}
-    s["headline"] = (f"{len(valid)}/{len(cands)} valid; best score {best['score']} (seed {seed['score']}), "
+    s["headline"] = (f"{len(valid)}/{len(cands)} valid ({len(distinct)} distinct, not seed); best score {best['score']} (seed {seed['score']}), "
                      f"matches {best['matches']}/7; est ${s['est_usd_paid_tier']}; stop={stop}")
     json.dump(s, open(os.path.join(OUT, "summary.json"), "w"), indent=1)
     print(json.dumps(s)[:1500])

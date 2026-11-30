@@ -21,7 +21,19 @@ claude = json.load(open(os.path.join(HERE, "claude_answers.json")))
 
 
 def nums(text, k):
-    return [int(v) for v in re.findall(r"-?\d+", text or "")][:k]
+    """Last k integers of the reply, ignoring the labels b0/b1 (the first parser read their digits as answers)."""
+    t = re.sub(r"(?i)\bb[01]\b", " ", text or "")
+    v = [int(x) for x in re.findall(r"-?\d+", t)]
+    return v[-k:] if len(v) >= k else v
+
+
+def possible(it):
+    """Euler items: a convex polyhedron needs 2E >= 3F and 2E >= 3V with E = V+F-2 (6 of 12 items violate this)."""
+    m = re.search(r"(\d+) vertices and (\d+) faces", it["prompt"])
+    if it["task"] != "euler" or not m:
+        return True
+    v, f = int(m.group(1)), int(m.group(2))
+    return 2 * (v + f - 2) >= 3 * f and 2 * (v + f - 2) >= 3 * v
 
 
 os.environ.setdefault("GEMINI_CALLER", "tagcmp")
@@ -37,6 +49,7 @@ for it in items:
     c = nums(claude.get(it["id"]), k)
     rows.append({"id": it["id"], "task": it["task"], "key": key[it["id"]], "gemini": g, "claude": c,
                  "gemini_ok": g == key[it["id"]], "claude_ok": c == key[it["id"]], "http": r.get("http"),
+                 "possible": possible(it), "gemini_text": (r.get("text") or "")[:300],
                  "tokens": r.get("tokens"), "finish": r.get("finish_reason"), "unparsed": len(g) != k})
 wall = time.time() - t0
 json.dump(rows, open(os.path.join(OUT, "rows.json"), "w"), indent=0)
@@ -51,7 +64,12 @@ s = {"model": MODEL, "n": n, "stop": stop, "gemini_acc": round(g_ok / n, 3) if n
      "claude_acc": round(c_ok / n, 3) if n else None,
      "gemini_acc_no_mul": round(sum(x["gemini_ok"] for x in nm) / len(nm), 3) if nm else None,
      "claude_acc_no_mul": round(sum(x["claude_ok"] for x in nm) / len(nm), 3) if nm else None,
-     "by_task": by, "gemini_wrong": [x["id"] for x in rows if not x["gemini_ok"]],
+     "by_task": by, "parser": "last-k, b0/b1 labels removed",
+     "gemini_acc_possible_only": round(sum(x["gemini_ok"] for x in rows if x["possible"]) /
+                                       max(1, sum(x["possible"] for x in rows)), 3),
+     "claude_acc_possible_only": round(sum(x["claude_ok"] for x in rows if x["possible"]) /
+                                       max(1, sum(x["possible"] for x in rows)), 3),
+     "n_impossible_items": sum(not x["possible"] for x in rows), "gemini_wrong": [x["id"] for x in rows if not x["gemini_ok"]],
      "claude_wrong": [x["id"] for x in rows if not x["claude_ok"]],
      "est_usd_paid_tier": round(usd, 6), "price_source": "unverified (unknown model: max price)",
      "wall_s": round(wall, 1), "max_out": MAX_OUT, "n_unparsed": sum(x["unparsed"] for x in rows),
