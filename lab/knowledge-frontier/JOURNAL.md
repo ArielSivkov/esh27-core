@@ -27,3 +27,4 @@
 | 2026-11-30T02:33:41Z | `20261130T023339Z-gemini-ping-30-11-4b7e` | failed | 0.3s | fail | נדחף | GEMINI_API_KEY works: models list and a short text call succeed | models HTTP 200 (65 listed); generate gemini-2.5-flash-lite HTTP 404,… |
 | 2026-11-30T02:33:58Z | `20261130T023356Z-gemini-ping-v2-30-11-62fb` | ok | 0.8s | pass | נדחף | GEMINI_API_KEY works: models list and a short text call on gemini-3.5… | models HTTP 200 (65 listed); generate gemini-3.5-flash-lite HTTP 200,… |
 | 2026-11-30T02:38:30Z | `20261130T023828Z-gemini-ping-30-11-b-a975` | ok | 0.7s | pass | נדחף | GEMINI_API_KEY still works from a fresh session: models list and a sh… | models HTTP 200 (65 listed); generate gemini-3.5-flash-lite HTTP 200,… |
+| 2026-11-30T02:38:40Z | `20261130T023838Z-kaggle-api-ping-30-11-b-e901` | ok | 0.2s | pass | נדחף | The Kaggle API still answers a read-only ListKernels call from a fres… |  |
