@@ -1,0 +1,137 @@
+{
+ "files": 100,
+ "arxiv_doi_works": 134962,
+ "with_strong_subfield": 81254,
+ "matched_to_arxiv_cats": 81254,
+ "top3": {
+  "quant-ph": [
+   [
+    "Atomic and Molecular Physics, and Optics",
+    1576,
+    0.406
+   ],
+   [
+    "Artificial Intelligence",
+    1247,
+    0.321
+   ],
+   [
+    "Statistical and Nonlinear Physics",
+    236,
+    0.061
+   ]
+  ],
+  "physics.bio-ph": [
+   [
+    "Molecular Biology",
+    66,
+    0.173
+   ],
+   [
+    "Condensed Matter Physics",
+    39,
+    0.102
+   ],
+   [
+    "Biomedical Engineering",
+    28,
+    0.073
+   ]
+  ],
+  "cond-mat.stat-mech": [
+   [
+    "Statistical and Nonlinear Physics",
+    333,
+    0.22
+   ],
+   [
+    "Atomic and Molecular Physics, and Optics",
+    288,
+    0.191
+   ],
+   [
+    "Condensed Matter Physics",
+    230,
+    0.152
+   ]
+  ],
+  "q-bio.NC": [
+   [
+    "Cognitive Neuroscience",
+    169,
+    0.49
+   ],
+   [
+    "Artificial Intelligence",
+    37,
+    0.107
+   ],
+   [
+    "Electrical and Electronic Engineering",
+    15,
+    0.043
+   ]
+  ],
+  "math.CO": [
+   [
+    "Discrete Mathematics and Combinatorics",
+    618,
+    0.244
+   ],
+   [
+    "Computational Theory and Mathematics",
+    535,
+    0.211
+   ],
+   [
+    "Geometry and Topology",
+    340,
+    0.134
+   ]
+  ],
+  "math.NT": [
+   [
+    "Algebra and Number Theory",
+    449,
+    0.276
+   ],
+   [
+    "Geometry and Topology",
+    396,
+    0.244
+   ],
+   [
+    "Mathematical Physics",
+    368,
+    0.226
+   ]
+  ],
+  "math.RT": [
+   [
+    "Geometry and Topology",
+    416,
+    0.412
+   ],
+   [
+    "Mathematical Physics",
+    297,
+    0.294
+   ],
+   [
+    "Algebra and Number Theory",
+    114,
+    0.113
+   ]
+  ]
+ },
+ "n_per_focus": {
+  "quant-ph": 3884,
+  "physics.bio-ph": 381,
+  "cond-mat.stat-mech": 1511,
+  "q-bio.NC": 345,
+  "math.CO": 2530,
+  "math.NT": 1625,
+  "math.RT": 1009
+ },
+ "seconds": 137
+}
