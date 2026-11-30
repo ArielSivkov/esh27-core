@@ -1,0 +1,3 @@
+/home/user/esh27-core/lab/knowledge-frontier/infra/weekly_costs.py:37: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  today = dt.datetime.utcnow().date()
+week 2026-11-30: 13 runs; Kaggle GPU <= 0.415 h of 30; Gemini 120 calls <= $0.161477 (month <= 0.646 ILS of 307 cap)
