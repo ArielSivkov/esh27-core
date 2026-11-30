@@ -1,101 +1,108 @@
 {
  "forward_start": "2026-11-28",
  "forward_end": "2026-12-28",
- "data_until": "2026-11-29 04:29:00+00:00",
- "minutes": 1710,
+ "data_until": "2026-11-30 05:00:00+00:00",
+ "minutes": 3181,
  "btc_first": 59887.32,
- "btc_last": 59270.13,
+ "btc_last": 60352.06,
  "bots": {
   "sniper": {
-   "equity": 9459.37,
-   "return_pct": -5.41,
-   "max_dd_pct": -5.48,
+   "equity": 8679.01,
+   "return_pct": -13.21,
+   "max_dd_pct": -13.28,
    "daily_equity": {
     "2026-11-28": 9527.54,
-    "2026-11-29": 9459.37
+    "2026-11-29": 8768.23,
+    "2026-11-30": 8679.01
    },
-   "trades": 31,
-   "win_rate_pct": 19.4,
-   "longs": 21,
-   "shorts": 10
+   "trades": 73,
+   "win_rate_pct": 28.8,
+   "longs": 38,
+   "shorts": 35
   },
   "sniper_mk": {
-   "equity": 9940.88,
-   "return_pct": -0.59,
-   "max_dd_pct": -1.15,
+   "equity": 9755.6,
+   "return_pct": -2.44,
+   "max_dd_pct": -2.68,
    "daily_equity": {
     "2026-11-28": 9948.57,
-    "2026-11-29": 9940.88
+    "2026-11-29": 9761.63,
+    "2026-11-30": 9755.6
    },
-   "trades": 31,
-   "win_rate_pct": 48.4,
-   "longs": 21,
-   "shorts": 10
+   "trades": 73,
+   "win_rate_pct": 46.6,
+   "longs": 38,
+   "shorts": 35
   },
   "breakout": {
-   "equity": 9643.18,
-   "return_pct": -3.57,
-   "max_dd_pct": -3.57,
+   "equity": 9384.49,
+   "return_pct": -6.16,
+   "max_dd_pct": -6.2,
    "daily_equity": {
     "2026-11-28": 9735.45,
-    "2026-11-29": 9643.18
+    "2026-11-29": 9379.67,
+    "2026-11-30": 9384.49
    },
-   "trades": 15,
-   "win_rate_pct": 33.3,
-   "longs": 6,
-   "shorts": 9
+   "trades": 27,
+   "win_rate_pct": 37.0,
+   "longs": 12,
+   "shorts": 15
   },
   "kamikaze_x5": {
-   "equity": 7558.57,
-   "return_pct": -24.41,
-   "max_dd_pct": -24.72,
+   "equity": 4894.56,
+   "return_pct": -51.05,
+   "max_dd_pct": -51.25,
    "daily_equity": {
     "2026-11-28": 7836.55,
-    "2026-11-29": 7558.57
+    "2026-11-29": 5154.24,
+    "2026-11-30": 4894.56
    },
-   "trades": 31,
-   "win_rate_pct": 19.4,
-   "longs": 21,
-   "shorts": 10
+   "trades": 73,
+   "win_rate_pct": 28.8,
+   "longs": 38,
+   "shorts": 35
   },
   "kamikaze_x20": {
-   "equity": 3162.49,
-   "return_pct": -68.38,
-   "max_dd_pct": -68.87,
+   "equity": 521.43,
+   "return_pct": -94.79,
+   "max_dd_pct": -94.87,
    "daily_equity": {
     "2026-11-28": 3666.47,
-    "2026-11-29": 3162.49
+    "2026-11-29": 646.89,
+    "2026-11-30": 521.43
    },
-   "trades": 31,
-   "win_rate_pct": 19.4,
-   "longs": 21,
-   "shorts": 10
+   "trades": 73,
+   "win_rate_pct": 28.8,
+   "longs": 38,
+   "shorts": 35
   },
   "kamikaze_x50": {
-   "equity": 470.26,
-   "return_pct": -95.3,
-   "max_dd_pct": -95.48,
+   "equity": 3.59,
+   "return_pct": -99.96,
+   "max_dd_pct": -99.97,
    "daily_equity": {
     "2026-11-28": 693.86,
-    "2026-11-29": 470.26
+    "2026-11-29": 6.48,
+    "2026-11-30": 3.59
    },
-   "trades": 31,
-   "win_rate_pct": 19.4,
-   "longs": 21,
-   "shorts": 10
+   "trades": 73,
+   "win_rate_pct": 28.8,
+   "longs": 38,
+   "shorts": 35
   },
   "kamikaze_x100": {
-   "equity": 10.18,
-   "return_pct": -99.9,
-   "max_dd_pct": -99.91,
+   "equity": 0.0,
+   "return_pct": -100.0,
+   "max_dd_pct": -100.0,
    "daily_equity": {
     "2026-11-28": 24.11,
-    "2026-11-29": 10.18
+    "2026-11-29": 0.0,
+    "2026-11-30": 0.0
    },
-   "trades": 31,
-   "win_rate_pct": 19.4,
-   "longs": 21,
-   "shorts": 10
+   "trades": 73,
+   "win_rate_pct": 16.4,
+   "longs": 38,
+   "shorts": 35
   },
   "trend_4h": {
    "equity": 10000.0,
@@ -103,19 +110,21 @@
    "max_dd_pct": 0.0,
    "daily_equity": {
     "2026-11-28": 10000.0,
-    "2026-11-29": 10000.0
+    "2026-11-29": 10000.0,
+    "2026-11-30": 10000.0
    },
    "trades": 0
   },
   "evo_zrev": {
-   "equity": 10000.0,
-   "return_pct": 0.0,
+   "equity": 10010.37,
+   "return_pct": 0.1,
    "max_dd_pct": -0.0,
-   "trades": 0,
-   "win_rate_pct": null,
+   "trades": 1,
+   "win_rate_pct": 100.0,
    "daily_equity": {
     "2026-11-28": 10000.0,
-    "2026-11-29": 10000.0
+    "2026-11-29": 10010.37,
+    "2026-11-30": 10010.37
    },
    "genome": {
     "fam": "zrev",
@@ -137,7 +146,8 @@
    "win_rate_pct": null,
    "daily_equity": {
     "2026-11-28": 10000.0,
-    "2026-11-29": 10000.0
+    "2026-11-29": 10000.0,
+    "2026-11-30": 10000.0
    },
    "genome": {
     "fam": "brk",
@@ -159,7 +169,8 @@
    "win_rate_pct": null,
    "daily_equity": {
     "2026-11-28": 10000.0,
-    "2026-11-29": 10000.0
+    "2026-11-29": 10000.0,
+    "2026-11-30": 10000.0
    },
    "genome": {
     "fam": "mom",
@@ -174,12 +185,13 @@
    }
   },
   "buy_hold": {
-   "equity": 9886.05,
-   "return_pct": -1.14,
-   "max_dd_pct": -2.13,
+   "equity": 10066.52,
+   "return_pct": 0.67,
+   "max_dd_pct": -3.21,
    "daily_equity": {
     "2026-11-28": 9894.04,
-    "2026-11-29": 9886.05
+    "2026-11-29": 9998.14,
+    "2026-11-30": 10066.52
    },
    "trades": 1
   }
