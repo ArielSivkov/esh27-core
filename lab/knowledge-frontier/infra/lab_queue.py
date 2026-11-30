@@ -10,6 +10,7 @@ Pending GPU items are paired in queue order: one machine, item A on GPU 0 and it
 (measured 2.003x throughput in run 20261130T020302Z), as one labrun run "q-<a>+<b>". Its criterion is item A's and
 item B's pre-registered criteria joined with "and", each rewritten to read its own s["items"][id]; status shows each
 item's own verdict. A lone GPU item runs by itself. Items run one after another (one Kaggle machine at a time).
+An item with after: [ids] waits until each listed item has a run record (run lab_queue again after them).
 An item is done once a run record with its name exists, whatever the verdict: failures are recorded, not retried,
 unless the item says retry: true. Hypothesis and criterion are fixed by labrun before each command starts.
 """
@@ -103,7 +104,8 @@ def labrun_cmd(name, hyp, success, expr, command, timeout=None):
 
 
 def plan(items, done):
-    pend = [it for it in items if it["id"] not in done or it.get("retry")]
+    pend = [it for it in items if (it["id"] not in done or it.get("retry"))
+            and all(a in done for a in it.get("after", []))]  # "after": run only once these items have records
     steps, gpu = [], [it for it in pend if "kaggle_gpu" in it]
     for it in pend:
         if "cmd" in it:

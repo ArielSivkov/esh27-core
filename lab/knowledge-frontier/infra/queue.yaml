@@ -73,3 +73,27 @@ items:
     success_expr: "s.get('runs', 0) >= 9 and 'gemini-3.5-flash-lite' in s.get('prices_verified', {}) and s.get('cap_share_upper', 1) < 0.01"
     cmd: [python3, weekly_costs.py]
     timeout: 300
+  - id: seal-v1
+    hypothesis: >-
+      SEAL (loop_sci_gpu2.py, Qwen2.5-1.5B, K=4, seed 27, 3 rounds) with frozen set v1 completes on its own T4
+      while seal-v2 runs on the other card
+    success: loop exit 0 and 3 rounds recorded
+    success_expr: "s.get('loop_rc') == 0 and s.get('rounds') == 3"
+    kaggle_gpu: kaggle_jobs/seal_frozen_v1.py
+    timeout: 3600
+  - id: seal-v2
+    hypothesis: the same SEAL run with frozen set v2 (39 impossible Euler items replaced) completes on the other T4
+    success: loop exit 0 and 3 rounds recorded
+    success_expr: "s.get('loop_rc') == 0 and s.get('rounds') == 3"
+    kaggle_gpu: kaggle_jobs/seal_frozen_v2.py
+    timeout: 3600
+  - id: seal-v1v2-compare
+    after: [seal-v1, seal-v2]
+    hypothesis: >-
+      The 39 impossible Euler items did not change SEAL's conclusions: with v2 every promotion decision is the same as
+      with v1 (the Euler answer key V+F-2 is the same rule for possible and impossible items, so the Euler score
+      should move by at most 0.10 in any round)
+    success: both runs have 3 rounds, identical promotion decisions, Euler score difference at most 0.10 in every round
+    success_expr: "s.get('rounds') == [3, 3] and s.get('same_promotions') is True and max([abs(x) for x in s.get('euler_delta', [])] or [9]) <= 0.10"
+    cmd: [python3, ../seal/compare_frozen.py]
+    timeout: 300
