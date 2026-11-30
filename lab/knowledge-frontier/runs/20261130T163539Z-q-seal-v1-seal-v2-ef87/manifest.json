@@ -20,7 +20,7 @@
  ],
  "cwd": "lab/knowledge-frontier/infra",
  "registered_utc": "2026-11-30T16:35:39Z",
- "status": "registered",
+ "status": "failed",
  "git": {
   "commit": "e55251e4cce128ba7d986003ee2fdf781ea6d761",
   "branch": "claude/infra-lab",
@@ -35,5 +35,48 @@
  },
  "env": {
   "LAB_QUEUE_ID": "seal-v1+seal-v2"
- }
+ },
+ "preregistration": {
+  "committed": true,
+  "pushed": true,
+  "commit": "3cca51b933703eed2f3486a24f590e39ce735bd3"
+ },
+ "started_utc": "2026-11-30T16:35:42Z",
+ "log": {
+  "total_bytes": 1589,
+  "full_sha256": "eb78ea3d9e0ccf95e41ab34e712132ccfc1656c3bb7a1a6a3e88a2d553814623",
+  "omitted_bytes": 0,
+  "local_copy": "lab/knowledge-frontier/data/runs/20261130T163539Z-q-seal-v1-seal-v2-ef87/log.full.txt",
+  "bytes": 1589,
+  "sha256": "eb78ea3d9e0ccf95e41ab34e712132ccfc1656c3bb7a1a6a3e88a2d553814623"
+ },
+ "exit_code": 1,
+ "ended_utc": "2026-11-30T17:36:10Z",
+ "wall_s": 3628.068,
+ "cpu_user_s": 0.364,
+ "cpu_sys_s": 0.067,
+ "max_rss_mb": 24.1,
+ "redactions": [],
+ "withheld_files": [],
+ "outputs": [
+  {
+   "path": "outputs/kernel_log.txt",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs/summary.json",
+   "bytes": 113,
+   "sha256": "33bc1ffdde73cb45ea513c80b3036da477b48958afcebfa99ab53141303440ba"
+  }
+ ],
+ "not_committed": [],
+ "summary": {
+  "kernel": "arielsivkov/q-seal-v1-seal-v2",
+  "status": "?",
+  "wall_s": 3627.7,
+  "version": 1,
+  "log_tail": []
+ },
+ "verdict": "error: KeyError: 'items'"
 }
