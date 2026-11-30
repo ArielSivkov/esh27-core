@@ -3,7 +3,7 @@ import os, json, random, itertools, collections, numpy as np, pyarrow.parquet as
 from huggingface_hub import HfApi, hf_hub_download
 R="Mearman/OpenAlex"; m=np.load("primary_map.npz"); W=m["work_id"]; Sf=m["subfield"]
 rw=sorted(f for f in HfApi().list_repo_files(R,repo_type="dataset") if f.startswith("data/works/referenced_works/"))
-random.seed(27); pick=random.sample(rw,20); P=[]
+import sys; K=int(sys.argv[1]) if len(sys.argv)>1 else 20; random.seed(27); pick=random.sample(rw,K); P=[]
 for f in pick:
     p=hf_hub_download(R,f,repo_type="dataset",local_dir="oa_refs"); t=pq.read_table(p); os.remove(p)
     a=t.column("work_id").to_numpy(); b=t.column("referenced_work_id").to_numpy()
@@ -40,4 +40,4 @@ def rep(t):
 res={"citing_works":N,"strong_pairs":len(strong),"triangles":len(rows),"ratio_median":round(float(np.median(ratios)),3),
  "check_A_statmech_biophys_AMO":rep((3109,1304,3107)),"check_C_biophys_cogneuro_AMO":rep((1304,2805,3107)),
  "most_hollow_10":[{"t":[names[x] for x in r[0]],"obs":r[1],"exp":round(r[2],1),"ratio":round(r[3],3)} for r in rows[:10]]}
-print(json.dumps(res,indent=1,ensure_ascii=False)); json.dump(res,open("cite_tri_out.json","w"),indent=1,ensure_ascii=False)
+print(json.dumps(res,indent=1,ensure_ascii=False)); json.dump(res,open(f"cite_tri_out_{K}.json","w"),indent=1,ensure_ascii=False)

@@ -1,0 +1,130 @@
+{
+ "citing_works": 9464325,
+ "strong_pairs": 11122,
+ "triangles": 280777,
+ "ratio_median": 1.732,
+ "check_A_statmech_biophys_AMO": {
+  "triple": [
+   "Biophysics",
+   "Atomic and Molecular Physics, and Optics",
+   "Statistical and Nonlinear Physics"
+  ],
+  "obs": 609,
+  "exp": 620.0,
+  "ratio": 0.982,
+  "percentile_low": 0.262
+ },
+ "check_C_biophys_cogneuro_AMO": {
+  "triple": [
+   "Biophysics",
+   "Cognitive Neuroscience",
+   "Atomic and Molecular Physics, and Optics"
+  ],
+  "obs": 211,
+  "exp": 171.2,
+  "ratio": 1.232,
+  "percentile_low": 0.366
+ },
+ "most_hollow_10": [
+  {
+   "t": [
+    "Management of Technology and Innovation",
+    "Renewable Energy, Sustainability and the Environment",
+    "Biochemistry"
+   ],
+   "obs": 0,
+   "exp": 22.1,
+   "ratio": 0.022
+  },
+  {
+   "t": [
+    "Economics and Econometrics",
+    "Renewable Energy, Sustainability and the Environment",
+    "Toxicology"
+   ],
+   "obs": 0,
+   "exp": 17.2,
+   "ratio": 0.028
+  },
+  {
+   "t": [
+    "Management of Technology and Innovation",
+    "Building and Construction",
+    "Biochemistry"
+   ],
+   "obs": 0,
+   "exp": 15.3,
+   "ratio": 0.032
+  },
+  {
+   "t": [
+    "Modeling and Simulation",
+    "Numerical Analysis",
+    "Transportation"
+   ],
+   "obs": 6,
+   "exp": 163.3,
+   "ratio": 0.04
+  },
+  {
+   "t": [
+    "Statistics, Probability and Uncertainty",
+    "Renewable Energy, Sustainability and the Environment",
+    "Rehabilitation"
+   ],
+   "obs": 0,
+   "exp": 10.3,
+   "ratio": 0.046
+  },
+  {
+   "t": [
+    "Automotive Engineering",
+    "Experimental and Cognitive Psychology",
+    "Orthodontics"
+   ],
+   "obs": 1,
+   "exp": 28.7,
+   "ratio": 0.051
+  },
+  {
+   "t": [
+    "Applied Microbiology and Biotechnology",
+    "Biochemistry",
+    "Critical Care and Intensive Care Medicine"
+   ],
+   "obs": 17,
+   "exp": 278.1,
+   "ratio": 0.063
+  },
+  {
+   "t": [
+    "Electrochemistry",
+    "Energy Engineering and Power Technology",
+    "Pollution"
+   ],
+   "obs": 13,
+   "exp": 206.5,
+   "ratio": 0.065
+  },
+  {
+   "t": [
+    "Media Technology",
+    "Water Science and Technology",
+    "Electronic, Optical and Magnetic Materials"
+   ],
+   "obs": 3,
+   "exp": 52.4,
+   "ratio": 0.066
+  },
+  {
+   "t": [
+    "Cancer Research",
+    "Health Information Management",
+    "Radiological and Ultrasound Technology"
+   ],
+   "obs": 0,
+   "exp": 6.9,
+   "ratio": 0.068
+  }
+ ]
+}
