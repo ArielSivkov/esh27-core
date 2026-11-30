@@ -21,3 +21,4 @@
 | 2026-11-24T01:52:17Z | `20261124T015215Z-free-sources-probe-5962` | ok | 9.2s | pass | נדחף | OEIS data, the Erdős problems database and their Lean statements are … | OEIS 401864 sequences via GitHub; Erdős 1221 problems, 563 open, 240 … |
 | 2026-11-30T01:38:32Z | `20261130T013829Z-host-probe-30-11-9e3c` | ok | 0.5s | fail | נדחף | After Ariel's yes on 30.11, api.kaggle.com and huggingface.co are rea… | 3 reachable, 9 blocked: api.kaggle.com, www.kaggle.com, huggingface.c… |
 | 2026-11-30T01:58:54Z | `20261130T015852Z-kaggle-api-ping-30-11-4454` | ok | 0.2s | pass | נדחף | The Kaggle API answers a read-only ListKernels call from this session… |  |
+| 2026-11-30T01:59:14Z | `20261130T015912Z-kaggle-lean-check-c240` | ok | 92.9s | fail | נדחף | Lean 4 (elan, core library) installs on a Kaggle CPU machine with int… |  |
