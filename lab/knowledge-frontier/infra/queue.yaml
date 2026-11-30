@@ -65,3 +65,11 @@ items:
     cmd: [env, GEMINI_MAX_USD_PER_CALL=0.03, python3, ../evo/evo.py, --calls, "40", --max-out, "1500",
           --max-usd, "0.40", --feedback]
     timeout: 2400
+  - id: weekly-costs-2026-11-30-v2
+    hypothesis: >-
+      Re-priced from tokens with the verified gemini-3.5-flash-lite price ($0.30 / $2.50 per 1M), this week's Gemini
+      cost is below the earlier upper bound and the month stays under 1% of the 307 ILS cap
+    success: report built, prices marked verified, cap share below 1%
+    success_expr: "s.get('runs', 0) >= 9 and 'gemini-3.5-flash-lite' in s.get('prices_verified', {}) and s.get('cap_share_upper', 1) < 0.01"
+    cmd: [python3, weekly_costs.py]
+    timeout: 300

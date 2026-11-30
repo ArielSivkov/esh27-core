@@ -29,14 +29,17 @@ import secretscan  # noqa: E402
 API = "https://generativelanguage.googleapis.com/v1beta/"
 OUT = os.environ.get("LAB_RUN_OUT", ".")
 MAX_USD = float(os.environ.get("GEMINI_MAX_USD_PER_CALL", "0.001"))
-# USD per 1M tokens (input, output), paid tier, text, prompts <= 200k. UNVERIFIED: written from memory of the 2025
-# price list, because ai.google.dev is not reachable from this environment (2026-11-30). Check before trusting any
-# cost figure. Unknown models are priced at the most expensive entry so the guard errs on the safe side.
+# USD per 1M tokens (input, output incl. thinking), paid tier, text, standard. The free tier is free of charge.
+# VERIFIED 2026-11-30 for gemini-3.5-flash-lite from https://aistudio.google.com/docs/pricing (page sha256 prefix 25c38f04bee17764;
+# ai.google.dev/gemini-api/docs/pricing redirects there). The 2.5 entries are from memory (UNVERIFIED) and only
+# serve as the fallback: a model not in this table is priced at the most expensive entry.
 PRICES = {
-    "gemini-2.5-flash-lite": (0.10, 0.40),
-    "gemini-2.5-flash": (0.30, 2.50),
-    "gemini-2.5-pro": (1.25, 10.00),
+    "gemini-3.5-flash-lite": (0.30, 2.50),   # verified, see above
+    "gemini-2.5-flash-lite": (0.10, 0.40),   # unverified
+    "gemini-2.5-flash": (0.30, 2.50),        # unverified
+    "gemini-2.5-pro": (1.25, 10.00),         # unverified
 }
+VERIFIED = {"gemini-3.5-flash-lite": "https://aistudio.google.com/docs/pricing (2026-11-30)"}
 LEDGER = os.environ.get("GEMINI_LEDGER", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                                       "costs", "gemini_ledger.jsonl"))
 CAP_USD = float(os.environ.get("GEMINI_MONTHLY_CAP_ILS", "307")) / float(os.environ.get("GEMINI_ILS_PER_USD", "4.0"))
@@ -162,7 +165,7 @@ def generate(model, prompt, max_out, keep_text=False, temperature=0):
                 "tokens_out": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0), "est_usd": est,
                 "price_known": known, "caller": os.environ.get("GEMINI_CALLER", "cli")})
     r = {"http": code, "model": model, "latency_s": lat, "max_output_tokens": max_out, "price_known": known,
-         "price_source": "unverified-from-memory",
+         "price_source": VERIFIED.get(model.split("/")[-1], "unverified (from memory or fallback)"),
          "price_usd_per_1m": {"input": pin, "output": pout}}
     if code != 200:
         r.update(status="http_error", error=d.get("error"))
