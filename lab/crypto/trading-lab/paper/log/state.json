@@ -58,6 +58,45 @@
    "longs": 21,
    "shorts": 10
   },
+  "kamikaze_x20": {
+   "equity": 3162.49,
+   "return_pct": -68.38,
+   "max_dd_pct": -68.87,
+   "daily_equity": {
+    "2026-11-28": 3666.47,
+    "2026-11-29": 3162.49
+   },
+   "trades": 31,
+   "win_rate_pct": 19.4,
+   "longs": 21,
+   "shorts": 10
+  },
+  "kamikaze_x50": {
+   "equity": 470.26,
+   "return_pct": -95.3,
+   "max_dd_pct": -95.48,
+   "daily_equity": {
+    "2026-11-28": 693.86,
+    "2026-11-29": 470.26
+   },
+   "trades": 31,
+   "win_rate_pct": 19.4,
+   "longs": 21,
+   "shorts": 10
+  },
+  "kamikaze_x100": {
+   "equity": 10.18,
+   "return_pct": -99.9,
+   "max_dd_pct": -99.91,
+   "daily_equity": {
+    "2026-11-28": 24.11,
+    "2026-11-29": 10.18
+   },
+   "trades": 31,
+   "win_rate_pct": 19.4,
+   "longs": 21,
+   "shorts": 10
+  },
   "trend_4h": {
    "equity": 10000.0,
    "return_pct": 0.0,
@@ -67,6 +106,72 @@
     "2026-11-29": 10000.0
    },
    "trades": 0
+  },
+  "evo_zrev": {
+   "equity": 10000.0,
+   "return_pct": 0.0,
+   "max_dd_pct": -0.0,
+   "trades": 0,
+   "win_rate_pct": null,
+   "daily_equity": {
+    "2026-11-28": 10000.0,
+    "2026-11-29": 10000.0
+   },
+   "genome": {
+    "fam": "zrev",
+    "tf": 5,
+    "n": 319,
+    "thr": 4.102233026799939,
+    "tp": 0.0022374177008357287,
+    "sl": 0.028988190930346387,
+    "hold": 37,
+    "dir": 1,
+    "lev": 1.0
+   }
+  },
+  "evo_brk": {
+   "equity": 10000.0,
+   "return_pct": 0.0,
+   "max_dd_pct": -0.0,
+   "trades": 0,
+   "win_rate_pct": null,
+   "daily_equity": {
+    "2026-11-28": 10000.0,
+    "2026-11-29": 10000.0
+   },
+   "genome": {
+    "fam": "brk",
+    "tf": 15,
+    "n": 472,
+    "thr": 3.8904546426514135,
+    "tp": 0.02132689891092487,
+    "sl": 0.0002,
+    "hold": 1015,
+    "dir": 1,
+    "lev": 1.0
+   }
+  },
+  "evo_mom": {
+   "equity": 10000.0,
+   "return_pct": 0.0,
+   "max_dd_pct": -0.0,
+   "trades": 0,
+   "win_rate_pct": null,
+   "daily_equity": {
+    "2026-11-28": 10000.0,
+    "2026-11-29": 10000.0
+   },
+   "genome": {
+    "fam": "mom",
+    "tf": 5,
+    "n": 63,
+    "thr": 2.375024633788135,
+    "tp": 0.03893440138665082,
+    "sl": 0.0009019307748366012,
+    "hold": 257,
+    "dir": -1,
+    "lev": 1.0
+   }
   },
   "buy_hold": {
    "equity": 9886.05,
