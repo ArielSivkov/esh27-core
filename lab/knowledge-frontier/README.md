@@ -37,6 +37,8 @@ scans everything, commits and pushes.
   Kaggle, Anthropic, OpenAI, Google, AWS, Slack, Telegram, private keys, URL passwords, random-looking `key = "..."`)
   and personal data (Israeli phone numbers, e-mail addresses) are redacted in run records and block manual commits.
   A matched value is never printed. The repository is public: everything committed here is public.
+- API keys live only as network secrets that the proxy injects (Kaggle; Gemini since 30.11.2026): no key is readable
+  from the environment of any session or command. `infra/gemini_run.py` sends a placeholder header for the proxy.
 - `infra/hosts.py` names every blocked host; `infra/build_data.py` refuses to run when its source is blocked.
 - `infra/verify.py` fails loudly (exit 1 = a check failed, exit 3 = a check could not run; never 0 with a skip).
   It pins the sha256 of every committed result file, and checks every run record against the

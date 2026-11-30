@@ -11,8 +11,11 @@ ready, and what is still open. Ordered by damage times likelihood, as judged her
 - Ready: secretscan now has an `AQ.` rule and an exact-value rule for secret environment variables; hooks blocked a
   test commit with the real key in a file and in a message (0 commits). gemini_run already works with a key
   injected by the proxy.
-- Open: Ariel moves the key to a network secret (planned 30.11 10:00), then deletes the variable. If the key is ever
-  found in git or a log: revoke it in Google AI Studio first, then clean up.
+- Closed 30.11 (afternoon): the key is a network secret (host generativelanguage.googleapis.com, header
+  x-goog-api-key) and GEMINI_API_KEY is deleted (get_environment: no environment variables; this shell: not set).
+  gemini_run works in proxy mode: run 20261130T161527Z-gemini-ping-proxy-30-11 (key_source proxy, HTTP 200).
+  With no key in any process, the red-team finding "a candidate can read the key from /proc" is closed twice over.
+- Still: if the key is ever found in git or a log, revoke it in Google AI Studio first, then clean up.
 
 ## 2. Spending runs past the cap without anyone noticing
 - FACT: the monthly guard in gemini_run counts `costs/gemini_ledger.jsonl`. Prices for gemini-3.5-flash-lite are not
