@@ -38,3 +38,4 @@
 | 2026-11-30T16:15:28Z | `20261130T161527Z-gemini-ping-proxy-30-11-da19` | ok | 0.8s | pass | נדחף | After the key moved to a network secret (GEMINI_API_KEY deleted), gem… | models HTTP 200 (65 listed); generate gemini-3.5-flash-lite HTTP 200,… |
 | 2026-11-30T16:17:35Z | `20261130T161733Z-q-weekly-costs-2026-11-30-v2-fee0` | ok | 0.1s | pass | נדחף | Re-priced from tokens with the verified gemini-3.5-flash-lite price (… | week 2026-11-30: 17 runs; Kaggle GPU <= 0.415 h of 30; Gemini 198 cal… |
 | 2026-11-30T16:35:42Z | `20261130T163539Z-q-seal-v1-seal-v2-ef87` | failed | 3628.1s | error: KeyError: 'items' | נדחף | [seal-v1] SEAL (loop_sci_gpu2.py, Qwen2.5-1.5B, K=4, seed 27, 3 round… |  |
+| 2026-11-30T17:36:14Z | `20261130T173612Z-q-seal-v1v2-compare-eb65` | ok | 0.0s | fail | נדחף | The 39 impossible Euler items did not change SEAL's conclusions: with… | promotions same=False (None vs None); euler v1 None vs v2 None |

@@ -1,0 +1,1 @@
+{"run": "20261130T163539Z-q-seal-v1-seal-v2-ef87", "rounds": [null, null], "promoted_v1": null, "promoted_v2": null, "same_promotions": false, "euler_v1": null, "euler_v2": null, "euler_delta": [], "max_abs_euler_delta": null, "mean_v1": [], "mean_v2": [], "control_v1": [], "control_v2": [], "headline": "promotions same=False (None vs None); euler v1 None vs v2 None"}
