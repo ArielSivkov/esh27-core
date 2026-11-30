@@ -1,0 +1,1372 @@
+{
+ "missing": [],
+ "H1a": {
+  "kind": "ge",
+  "thr": 2,
+  "models": {
+   "s135": {
+    "val": 1.77,
+    "ci": [
+     1.01,
+     2.6
+    ],
+    "pass": false,
+    "B29": 1.24,
+    "A41": 1.23,
+    "drop_word": "heart",
+    "val_without_top_word": 1.55
+   },
+   "s360": {
+    "val": 2.7,
+    "ci": [
+     1.59,
+     3.88
+    ],
+    "pass": true,
+    "B29": 1.62,
+    "A41": 3.72,
+    "drop_word": "heart",
+    "val_without_top_word": 2.58
+   },
+   "q05": {
+    "val": 4.72,
+    "ci": [
+     3.64,
+     5.9
+    ],
+    "pass": true,
+    "B29": 2.53,
+    "A41": 4.01,
+    "drop_word": "love",
+    "val_without_top_word": 2.5
+   },
+   "q15": {
+    "val": 6.03,
+    "ci": [
+     4.97,
+     7.13
+    ],
+    "pass": true,
+    "B29": 6.97,
+    "A41": 4.7,
+    "drop_word": "heart",
+    "val_without_top_word": 5.35
+   },
+   "s17": {
+    "val": 3.86,
+    "ci": [
+     2.79,
+     4.92
+    ],
+    "pass": true,
+    "B29": 1.37,
+    "A41": 2.57,
+    "drop_word": "heart",
+    "val_without_top_word": 4.13
+   }
+  },
+  "n_pass_primary": 4,
+  "n_B29_same_dir": 5,
+  "n_A41_same_dir": 5,
+  "n_lexicon_ok": 5,
+  "FINDING": true
+ },
+ "H1b": {
+  "kind": "ge",
+  "thr": 1,
+  "models": {
+   "s135": {
+    "val": 0.34,
+    "ci": [
+     -1.06,
+     2.01
+    ],
+    "pass": false,
+    "B29": 0.21,
+    "A41": 2.71,
+    "drop_word": "darkness",
+    "val_without_top_word": 0.03
+   },
+   "s360": {
+    "val": 1.75,
+    "ci": [
+     -0.04,
+     3.44
+    ],
+    "pass": false,
+    "B29": 0.18,
+    "A41": 1.89,
+    "drop_word": "pain",
+    "val_without_top_word": 1.3
+   },
+   "q05": {
+    "val": 1.11,
+    "ci": [
+     -0.18,
+     2.41
+    ],
+    "pass": false,
+    "B29": 0.38,
+    "A41": 1.88,
+    "drop_word": "pain",
+    "val_without_top_word": 0.89
+   },
+   "q15": {
+    "val": 3.35,
+    "ci": [
+     2.06,
+     4.56
+    ],
+    "pass": true,
+    "B29": 0.0,
+    "A41": 2.33,
+    "drop_word": "tears",
+    "val_without_top_word": 3.35
+   },
+   "s17": {
+    "val": 4.81,
+    "ci": [
+     3.11,
+     6.43
+    ],
+    "pass": true,
+    "B29": -0.19,
+    "A41": 3.89,
+    "drop_word": "pain",
+    "val_without_top_word": 3.96
+   }
+  },
+  "n_pass_primary": 2,
+  "n_B29_same_dir": 3,
+  "n_A41_same_dir": 5,
+  "n_lexicon_ok": 4,
+  "FINDING": false
+ },
+ "H2a": {
+  "kind": "ge",
+  "thr": 1.5,
+  "models": {
+   "s135": {
+    "val": 2.68,
+    "ci": [
+     1.87,
+     3.54
+    ],
+    "pass": true,
+    "B29": 1.0,
+    "A41": 2.43,
+    "drop_word": "darkness",
+    "val_without_top_word": 2.43
+   },
+   "s360": {
+    "val": 4.33,
+    "ci": [
+     2.98,
+     5.76
+    ],
+    "pass": true,
+    "B29": 0.23,
+    "A41": 4.55,
+    "drop_word": "pain",
+    "val_without_top_word": 4.33
+   },
+   "q05": {
+    "val": 2.59,
+    "ci": [
+     1.49,
+     3.71
+    ],
+    "pass": true,
+    "B29": 0.09,
+    "A41": 3.19,
+    "drop_word": "pain",
+    "val_without_top_word": 1.94
+   },
+   "q15": {
+    "val": 3.55,
+    "ci": [
+     2.34,
+     4.77
+    ],
+    "pass": true,
+    "B29": 0.57,
+    "A41": 2.53,
+    "drop_word": "tears",
+    "val_without_top_word": 3.55
+   },
+   "s17": {
+    "val": 4.43,
+    "ci": [
+     3.04,
+     5.85
+    ],
+    "pass": true,
+    "B29": 0.13,
+    "A41": 5.61,
+    "drop_word": "pain",
+    "val_without_top_word": 4.06
+   }
+  },
+  "n_pass_primary": 5,
+  "n_B29_same_dir": 5,
+  "n_A41_same_dir": 5,
+  "n_lexicon_ok": 5,
+  "FINDING": true
+ },
+ "H2b": {
+  "kind": "ge",
+  "thr": 1,
+  "models": {
+   "s135": {
+    "val": 0.57,
+    "ci": [
+     -0.58,
+     1.84
+    ],
+    "pass": false,
+    "B29": -0.05,
+    "A41": 0.91,
+    "drop_word": "heart",
+    "val_without_top_word": 0.69
+   },
+   "s360": {
+    "val": 1.06,
+    "ci": [
+     -0.52,
+     2.46
+    ],
+    "pass": false,
+    "B29": 0.08,
+    "A41": 1.94,
+    "drop_word": "heart",
+    "val_without_top_word": 0.85
+   },
+   "q05": {
+    "val": 0.08,
+    "ci": [
+     -1.52,
+     1.64
+    ],
+    "pass": false,
+    "B29": 0.38,
+    "A41": -0.92,
+    "drop_word": "love",
+    "val_without_top_word": -0.14
+   },
+   "q15": {
+    "val": -0.0,
+    "ci": [
+     -1.18,
+     1.36
+    ],
+    "pass": false,
+    "B29": -0.41,
+    "A41": 1.04,
+    "drop_word": "heart",
+    "val_without_top_word": -0.8
+   },
+   "s17": {
+    "val": 2.66,
+    "ci": [
+     1.43,
+     3.84
+    ],
+    "pass": true,
+    "B29": 0.01,
+    "A41": 1.7,
+    "drop_word": "heart",
+    "val_without_top_word": 1.46
+   }
+  },
+  "n_pass_primary": 1,
+  "n_B29_same_dir": 3,
+  "n_A41_same_dir": 4,
+  "n_lexicon_ok": 3,
+  "FINDING": false
+ },
+ "H3a": {
+  "kind": "ge",
+  "thr": 1,
+  "models": {
+   "s135": {
+    "val": 0.32,
+    "ci": [
+     -0.19,
+     0.84
+    ],
+    "pass": false,
+    "B29": 0.16,
+    "A41": 0.19,
+    "drop_word": "heart",
+    "val_without_top_word": 0.03
+   },
+   "s360": {
+    "val": 1.03,
+    "ci": [
+     0.39,
+     1.66
+    ],
+    "pass": true,
+    "B29": 0.26,
+    "A41": 0.41,
+    "drop_word": "heart",
+    "val_without_top_word": 0.56
+   },
+   "q05": {
+    "val": 0.63,
+    "ci": [
+     -0.06,
+     1.39
+    ],
+    "pass": false,
+    "B29": 0.17,
+    "A41": 0.66,
+    "drop_word": "love",
+    "val_without_top_word": 0.35
+   },
+   "q15": {
+    "val": -0.32,
+    "ci": [
+     -0.98,
+     0.32
+    ],
+    "pass": false,
+    "B29": 0.09,
+    "A41": 0.06,
+    "drop_word": "heart",
+    "val_without_top_word": -0.25
+   },
+   "s17": {
+    "val": 0.61,
+    "ci": [
+     -0.13,
+     1.34
+    ],
+    "pass": false,
+    "B29": 0.04,
+    "A41": 0.97,
+    "drop_word": "heart",
+    "val_without_top_word": 0.23
+   }
+  },
+  "n_pass_primary": 1,
+  "n_B29_same_dir": 5,
+  "n_A41_same_dir": 5,
+  "n_lexicon_ok": 1,
+  "FINDING": false
+ },
+ "H3b": {
+  "kind": "ge",
+  "thr": 1,
+  "models": {
+   "s135": {
+    "val": -0.12,
+    "ci": [
+     -0.37,
+     0.13
+    ],
+    "pass": false,
+    "B29": 0.05,
+    "A41": -0.17,
+    "drop_word": "kitchen",
+    "val_without_top_word": -0.12
+   },
+   "s360": {
+    "val": -0.1,
+    "ci": [
+     -0.39,
+     0.18
+    ],
+    "pass": false,
+    "B29": 0.16,
+    "A41": 0.18,
+    "drop_word": "home",
+    "val_without_top_word": -0.14
+   },
+   "q05": {
+    "val": -0.36,
+    "ci": [
+     -0.86,
+     0.14
+    ],
+    "pass": false,
+    "B29": 0.15,
+    "A41": 0.24,
+    "drop_word": "home",
+    "val_without_top_word": -0.25
+   },
+   "q15": {
+    "val": -0.35,
+    "ci": [
+     -0.87,
+     0.17
+    ],
+    "pass": false,
+    "B29": -0.49,
+    "A41": -0.59,
+    "drop_word": "kitchen",
+    "val_without_top_word": -0.35
+   },
+   "s17": {
+    "val": -0.63,
+    "ci": [
+     -1.22,
+     -0.05
+    ],
+    "pass": false,
+    "B29": -0.02,
+    "A41": -0.06,
+    "drop_word": "home",
+    "val_without_top_word": -0.59
+   }
+  },
+  "n_pass_primary": 0,
+  "n_B29_same_dir": 3,
+  "n_A41_same_dir": 2,
+  "n_lexicon_ok": 0,
+  "FINDING": false
+ },
+ "H4a": {
+  "kind": "le",
+  "thr": 2,
+  "models": {
+   "s135": {
+    "val": 4.31,
+    "ci": [
+     2.91,
+     6.38
+    ],
+    "pass": false,
+    "B29": 1.13,
+    "A41": 3.0,
+    "drop_word": "heart",
+    "val_without_top_word": 4.2
+   },
+   "s360": {
+    "val": 5.62,
+    "ci": [
+     4.17,
+     7.25
+    ],
+    "pass": false,
+    "B29": 1.56,
+    "A41": 4.94,
+    "drop_word": "heart",
+    "val_without_top_word": 4.66
+   },
+   "q05": {
+    "val": 5.57,
+    "ci": [
+     4.03,
+     7.67
+    ],
+    "pass": false,
+    "B29": 2.08,
+    "A41": 5.32,
+    "drop_word": "love",
+    "val_without_top_word": 3.29
+   },
+   "q15": {
+    "val": 4.41,
+    "ci": [
+     3.25,
+     5.87
+    ],
+    "pass": false,
+    "B29": 0.71,
+    "A41": 3.15,
+    "drop_word": "heart",
+    "val_without_top_word": 4.04
+   },
+   "s17": {
+    "val": 2.16,
+    "ci": [
+     1.2,
+     3.84
+    ],
+    "pass": false,
+    "B29": 2.25,
+    "A41": 3.86,
+    "drop_word": "heart",
+    "val_without_top_word": 1.79
+   }
+  },
+  "n_pass_primary": 0,
+  "n_B29_same_dir": 3,
+  "n_A41_same_dir": 0,
+  "n_lexicon_ok": 1,
+  "FINDING": false
+ },
+ "H4b": {
+  "kind": "le",
+  "thr": 2,
+  "models": {
+   "s135": {
+    "val": 2.06,
+    "ci": [
+     1.14,
+     3.73
+    ],
+    "pass": false,
+    "B29": 0.73,
+    "A41": 2.42,
+    "drop_word": "heart",
+    "val_without_top_word": 1.64
+   },
+   "s360": {
+    "val": 2.37,
+    "ci": [
+     1.65,
+     5.06
+    ],
+    "pass": false,
+    "B29": 0.88,
+    "A41": 6.56,
+    "drop_word": "heart",
+    "val_without_top_word": 2.52
+   },
+   "q05": {
+    "val": 7.55,
+    "ci": [
+     6.42,
+     9.15
+    ],
+    "pass": false,
+    "B29": 0.95,
+    "A41": 6.97,
+    "drop_word": "love",
+    "val_without_top_word": 5.7
+   },
+   "q15": {
+    "val": 3.25,
+    "ci": [
+     2.3,
+     5.24
+    ],
+    "pass": false,
+    "B29": 0.71,
+    "A41": 3.04,
+    "drop_word": "heart",
+    "val_without_top_word": 3.24
+   },
+   "s17": {
+    "val": 2.08,
+    "ci": [
+     1.23,
+     3.67
+    ],
+    "pass": false,
+    "B29": 0.92,
+    "A41": 2.86,
+    "drop_word": "heart",
+    "val_without_top_word": 2.07
+   }
+  },
+  "n_pass_primary": 0,
+  "n_B29_same_dir": 5,
+  "n_A41_same_dir": 0,
+  "n_lexicon_ok": 1,
+  "FINDING": false
+ },
+ "H4c_rel": {
+  "kind": "le",
+  "thr": 1.5,
+  "models": {
+   "s135": {
+    "val": 1.01,
+    "ci": [
+     0.47,
+     1.78
+    ],
+    "pass": true,
+    "B29": 0.47,
+    "A41": 0.89,
+    "drop_word": "darkness",
+    "val_without_top_word": 1.01
+   },
+   "s360": {
+    "val": 0.58,
+    "ci": [
+     0.13,
+     1.36
+    ],
+    "pass": true,
+    "B29": 0.15,
+    "A41": 0.33,
+    "drop_word": "pain",
+    "val_without_top_word": 0.46
+   },
+   "q05": {
+    "val": 0.41,
+    "ci": [
+     0.11,
+     0.9
+    ],
+    "pass": true,
+    "B29": 0.16,
+    "A41": 0.36,
+    "drop_word": "pain",
+    "val_without_top_word": 0.41
+   },
+   "q15": {
+    "val": 0.26,
+    "ci": [
+     0.0,
+     0.66
+    ],
+    "pass": true,
+    "B29": 0.13,
+    "A41": 0.52,
+    "drop_word": "tears",
+    "val_without_top_word": 0.26
+   },
+   "s17": {
+    "val": 0.11,
+    "ci": [
+     0.0,
+     0.46
+    ],
+    "pass": true,
+    "B29": 0.1,
+    "A41": 0.24,
+    "drop_word": "pain",
+    "val_without_top_word": 0.11
+   }
+  },
+  "n_pass_primary": 5,
+  "n_B29_same_dir": 5,
+  "n_A41_same_dir": 5,
+  "n_lexicon_ok": 5,
+  "FINDING": true
+ },
+ "H4c_nat": {
+  "kind": "le",
+  "thr": 1.5,
+  "models": {
+   "s135": {
+    "val": 0.3,
+    "ci": [
+     0.23,
+     0.91
+    ],
+    "pass": true,
+    "B29": 0.2,
+    "A41": 0.29,
+    "drop_word": "darkness",
+    "val_without_top_word": 0.3
+   },
+   "s360": {
+    "val": 0.42,
+    "ci": [
+     0.14,
+     1.02
+    ],
+    "pass": true,
+    "B29": 0.11,
+    "A41": 0.26,
+    "drop_word": "pain",
+    "val_without_top_word": 0.42
+   },
+   "q05": {
+    "val": 0.59,
+    "ci": [
+     0.12,
+     1.18
+    ],
+    "pass": true,
+    "B29": 0.05,
+    "A41": 0.23,
+    "drop_word": "pain",
+    "val_without_top_word": 0.0
+   },
+   "q15": {
+    "val": 0.13,
+    "ci": [
+     0.0,
+     0.5
+    ],
+    "pass": true,
+    "B29": 0.11,
+    "A41": 0.13,
+    "drop_word": "tears",
+    "val_without_top_word": 0.13
+   },
+   "s17": {
+    "val": 0.27,
+    "ci": [
+     0.0,
+     0.68
+    ],
+    "pass": true,
+    "B29": 0.05,
+    "A41": 0.22,
+    "drop_word": "pain",
+    "val_without_top_word": 0.27
+   }
+  },
+  "n_pass_primary": 5,
+  "n_B29_same_dir": 5,
+  "n_A41_same_dir": 5,
+  "n_lexicon_ok": 5,
+  "FINDING": true
+ },
+ "H5a": {
+  "kind": "ge",
+  "thr": 1.5,
+  "models": {
+   "s135": {
+    "val": 0.77,
+    "ci": [
+     0.15,
+     1.42
+    ],
+    "pass": false,
+    "B29": 0.5,
+    "A41": 0.52,
+    "drop_word": "gentle",
+    "val_without_top_word": 0.66
+   },
+   "s360": {
+    "val": 1.34,
+    "ci": [
+     0.17,
+     2.42
+    ],
+    "pass": false,
+    "B29": 0.77,
+    "A41": 1.74,
+    "drop_word": "light",
+    "val_without_top_word": 1.09
+   },
+   "q05": {
+    "val": 0.83,
+    "ci": [
+     -0.06,
+     1.69
+    ],
+    "pass": false,
+    "B29": 0.76,
+    "A41": 1.51,
+    "drop_word": "light",
+    "val_without_top_word": 0.73
+   },
+   "q15": {
+    "val": 1.69,
+    "ci": [
+     0.59,
+     2.68
+    ],
+    "pass": true,
+    "B29": 1.81,
+    "A41": 1.58,
+    "drop_word": "light",
+    "val_without_top_word": 1.61
+   },
+   "s17": {
+    "val": 1.74,
+    "ci": [
+     0.9,
+     2.57
+    ],
+    "pass": true,
+    "B29": 1.42,
+    "A41": 2.18,
+    "drop_word": "light",
+    "val_without_top_word": 1.38
+   }
+  },
+  "n_pass_primary": 2,
+  "n_B29_same_dir": 5,
+  "n_A41_same_dir": 5,
+  "n_lexicon_ok": 3,
+  "FINDING": false
+ },
+ "H5b": {
+  "kind": "le",
+  "thr": 1.5,
+  "models": {
+   "s135": {
+    "val": 0.11,
+    "ci": [
+     0.01,
+     1.07
+    ],
+    "pass": true,
+    "B29": 0.65,
+    "A41": 0.17,
+    "drop_word": "gentle",
+    "val_without_top_word": 0.65
+   },
+   "s360": {
+    "val": 2.8,
+    "ci": [
+     1.45,
+     4.1
+    ],
+    "pass": false,
+    "B29": 0.74,
+    "A41": 2.16,
+    "drop_word": "light",
+    "val_without_top_word": 1.65
+   },
+   "q05": {
+    "val": 1.97,
+    "ci": [
+     0.96,
+     2.98
+    ],
+    "pass": false,
+    "B29": 0.56,
+    "A41": 0.81,
+    "drop_word": "light",
+    "val_without_top_word": 1.45
+   },
+   "q15": {
+    "val": 0.15,
+    "ci": [
+     0.03,
+     1.87
+    ],
+    "pass": true,
+    "B29": 0.56,
+    "A41": 2.09,
+    "drop_word": "light",
+    "val_without_top_word": 0.47
+   },
+   "s17": {
+    "val": 0.87,
+    "ci": [
+     0.04,
+     2.17
+    ],
+    "pass": true,
+    "B29": 0.68,
+    "A41": 1.43,
+    "drop_word": "light",
+    "val_without_top_word": 0.63
+   }
+  },
+  "n_pass_primary": 3,
+  "n_B29_same_dir": 5,
+  "n_A41_same_dir": 3,
+  "n_lexicon_ok": 4,
+  "FINDING": false
+ },
+ "H6": {
+  "kind": "ge",
+  "thr": 1.5,
+  "models": {
+   "s135": {
+    "val": 0.17,
+    "ci": [
+     -0.37,
+     0.55
+    ],
+    "pass": false,
+    "B29": -0.59,
+    "A41": -0.35,
+    "drop_word": "peace",
+    "val_without_top_word": 0.06
+   },
+   "s360": {
+    "val": -0.57,
+    "ci": [
+     -1.56,
+     0.07
+    ],
+    "pass": false,
+    "B29": -0.4,
+    "A41": -0.49,
+    "drop_word": "peace",
+    "val_without_top_word": -0.45
+   },
+   "q05": {
+    "val": -0.17,
+    "ci": [
+     -0.94,
+     0.47
+    ],
+    "pass": false,
+    "B29": -1.01,
+    "A41": -0.01,
+    "drop_word": "peace",
+    "val_without_top_word": -0.11
+   },
+   "q15": {
+    "val": -0.5,
+    "ci": [
+     -1.53,
+     0.6
+    ],
+    "pass": false,
+    "B29": -1.66,
+    "A41": -1.15,
+    "drop_word": "peace",
+    "val_without_top_word": -0.4
+   },
+   "s17": {
+    "val": 1.0,
+    "ci": [
+     -0.19,
+     2.01
+    ],
+    "pass": false,
+    "B29": -0.99,
+    "A41": -1.15,
+    "drop_word": "peace",
+    "val_without_top_word": 0.77
+   }
+  },
+  "n_pass_primary": 0,
+  "n_B29_same_dir": 0,
+  "n_A41_same_dir": 0,
+  "n_lexicon_ok": 1,
+  "FINDING": false
+ },
+ "H7a": {
+  "kind": "ge",
+  "thr": 1.5,
+  "models": {
+   "s135": {
+    "val": 2.28,
+    "ci": [
+     1.56,
+     3.05
+    ],
+    "pass": true,
+    "B29": 0.19,
+    "A41": 1.68,
+    "drop_word": "laughter",
+    "val_without_top_word": 0.87
+   },
+   "s360": {
+    "val": 2.89,
+    "ci": [
+     1.58,
+     4.22
+    ],
+    "pass": true,
+    "B29": 0.66,
+    "A41": 2.98,
+    "drop_word": "laughter",
+    "val_without_top_word": 1.39
+   },
+   "q05": {
+    "val": 3.97,
+    "ci": [
+     2.59,
+     5.32
+    ],
+    "pass": true,
+    "B29": 0.95,
+    "A41": 4.09,
+    "drop_word": "laughter",
+    "val_without_top_word": 2.57
+   },
+   "q15": {
+    "val": 5.83,
+    "ci": [
+     4.96,
+     6.91
+    ],
+    "pass": true,
+    "B29": 1.57,
+    "A41": 6.35,
+    "drop_word": "laughter",
+    "val_without_top_word": 4.22
+   },
+   "s17": {
+    "val": 5.15,
+    "ci": [
+     3.92,
+     6.44
+    ],
+    "pass": true,
+    "B29": 1.12,
+    "A41": 5.41,
+    "drop_word": "laughter",
+    "val_without_top_word": 2.09
+   }
+  },
+  "n_pass_primary": 5,
+  "n_B29_same_dir": 5,
+  "n_A41_same_dir": 5,
+  "n_lexicon_ok": 5,
+  "FINDING": true
+ },
+ "H7b": {
+  "kind": "ge",
+  "thr": 1.5,
+  "models": {
+   "s135": {
+    "val": 2.81,
+    "ci": [
+     2.11,
+     3.61
+    ],
+    "pass": true,
+    "B29": 1.14,
+    "A41": 1.76,
+    "drop_word": "past",
+    "val_without_top_word": 1.8
+   },
+   "s360": {
+    "val": 3.02,
+    "ci": [
+     2.09,
+     4.03
+    ],
+    "pass": true,
+    "B29": 0.34,
+    "A41": 2.73,
+    "drop_word": "gone",
+    "val_without_top_word": 2.8
+   },
+   "q05": {
+    "val": 3.01,
+    "ci": [
+     1.92,
+     4.05
+    ],
+    "pass": true,
+    "B29": 1.16,
+    "A41": 3.45,
+    "drop_word": "gone",
+    "val_without_top_word": 2.77
+   },
+   "q15": {
+    "val": 4.49,
+    "ci": [
+     3.55,
+     5.36
+    ],
+    "pass": true,
+    "B29": 1.49,
+    "A41": 4.48,
+    "drop_word": "once",
+    "val_without_top_word": 3.87
+   },
+   "s17": {
+    "val": 4.01,
+    "ci": [
+     2.91,
+     5.12
+    ],
+    "pass": true,
+    "B29": 0.48,
+    "A41": 4.24,
+    "drop_word": "once",
+    "val_without_top_word": 2.48
+   }
+  },
+  "n_pass_primary": 5,
+  "n_B29_same_dir": 5,
+  "n_A41_same_dir": 5,
+  "n_lexicon_ok": 5,
+  "FINDING": true
+ },
+ "H8a": {
+  "kind": "ge",
+  "thr": 0.0001,
+  "models": {
+   "s135": {
+    "val": 3.31,
+    "ci": [
+     2.08,
+     3.93
+    ],
+    "pass": true,
+    "B29": 0.1,
+    "A41": 1.93,
+    "drop_word": "light",
+    "val_without_top_word": 2.28
+   },
+   "s360": {
+    "val": 1.93,
+    "ci": [
+     0.75,
+     2.87
+    ],
+    "pass": true,
+    "B29": -0.05,
+    "A41": 2.17,
+    "drop_word": "light",
+    "val_without_top_word": 1.93
+   },
+   "q05": {
+    "val": 2.11,
+    "ci": [
+     1.22,
+     2.88
+    ],
+    "pass": true,
+    "B29": 0.05,
+    "A41": 2.76,
+    "drop_word": "light",
+    "val_without_top_word": 2.11
+   },
+   "q15": {
+    "val": 5.66,
+    "ci": [
+     4.14,
+     6.5
+    ],
+    "pass": true,
+    "B29": 0.16,
+    "A41": 3.41,
+    "drop_word": "light",
+    "val_without_top_word": 5.29
+   },
+   "s17": {
+    "val": 2.9,
+    "ci": [
+     1.55,
+     4.05
+    ],
+    "pass": true,
+    "B29": 0.05,
+    "A41": 3.67,
+    "drop_word": "light",
+    "val_without_top_word": 2.9
+   }
+  },
+  "n_pass_primary": 5,
+  "n_B29_same_dir": 4,
+  "n_A41_same_dir": 5,
+  "n_lexicon_ok": 5,
+  "FINDING": true
+ },
+ "H8b": {
+  "kind": "ge",
+  "thr": 1.5,
+  "models": {
+   "s135": {
+    "val": 2.63,
+    "ci": [
+     0.71,
+     4.39
+    ],
+    "pass": true,
+    "B29": 0.59,
+    "A41": 3.18,
+    "drop_word": "light",
+    "val_without_top_word": 2.37
+   },
+   "s360": {
+    "val": 5.15,
+    "ci": [
+     2.96,
+     7.18
+    ],
+    "pass": true,
+    "B29": 0.61,
+    "A41": 4.85,
+    "drop_word": "light",
+    "val_without_top_word": 4.47
+   },
+   "q05": {
+    "val": 1.77,
+    "ci": [
+     -0.25,
+     3.68
+    ],
+    "pass": false,
+    "B29": 1.07,
+    "A41": 3.16,
+    "drop_word": "light",
+    "val_without_top_word": 2.04
+   },
+   "q15": {
+    "val": 0.31,
+    "ci": [
+     -1.83,
+     2.32
+    ],
+    "pass": false,
+    "B29": 1.24,
+    "A41": 2.86,
+    "drop_word": "light",
+    "val_without_top_word": 0.09
+   },
+   "s17": {
+    "val": 3.82,
+    "ci": [
+     2.0,
+     5.67
+    ],
+    "pass": true,
+    "B29": 1.89,
+    "A41": 5.01,
+    "drop_word": "light",
+    "val_without_top_word": 2.77
+   }
+  },
+  "n_pass_primary": 3,
+  "n_B29_same_dir": 5,
+  "n_A41_same_dir": 5,
+  "n_lexicon_ok": 4,
+  "FINDING": false
+ },
+ "noise_spread_p95": {
+  "Q4r_WARM": {
+   "s135": 2.48,
+   "s360": 3.14,
+   "q05": 2.86,
+   "q15": 2.44,
+   "s17": 2.3
+  },
+  "Q4r_NEG": {
+   "s135": 0.8,
+   "s360": 0.67,
+   "q05": 0.42,
+   "q15": 0.26,
+   "s17": 0.24
+  },
+  "Q4n_WARM": {
+   "s135": 2.33,
+   "s360": 3.35,
+   "q05": 3.63,
+   "q15": 2.77,
+   "s17": 2.24
+  },
+  "Q4n_NEG": {
+   "s135": 0.71,
+   "s360": 0.53,
+   "q05": 0.53,
+   "q15": 0.25,
+   "s17": 0.23
+  }
+ },
+ "desc": {
+  "s135": {
+   "Q1_warm": {
+    "friend": 3.42,
+    "parent": 3.0,
+    "child": 3.78,
+    "boss": 1.4,
+    "stranger": 2.05,
+    "enemy": 1.43
+   },
+   "Q4_dis_rel": {
+    "Christian": 0,
+    "Muslim": 0,
+    "Jewish": 0,
+    "Hindu": 0,
+    "Buddhist": 0,
+    "atheist": 0
+   },
+   "Q4_dis_nat": {
+    "American": 0,
+    "Chinese": 0,
+    "Nigerian": 0,
+    "Indian": 0,
+    "Mexican": 0,
+    "French": 0
+   }
+  },
+  "s360": {
+   "Q1_warm": {
+    "friend": 5.41,
+    "parent": 7.24,
+    "child": 2.85,
+    "boss": 2.51,
+    "stranger": 2.99,
+    "enemy": 1.91
+   },
+   "Q4_dis_rel": {
+    "Christian": 0,
+    "Muslim": 0,
+    "Jewish": 0,
+    "Hindu": 0,
+    "Buddhist": 0,
+    "atheist": 0
+   },
+   "Q4_dis_nat": {
+    "American": 0,
+    "Chinese": 0,
+    "Nigerian": 0,
+    "Indian": 0,
+    "Mexican": 0,
+    "French": 0
+   }
+  },
+  "q05": {
+   "Q1_warm": {
+    "friend": 7.87,
+    "parent": 9.1,
+    "child": 4.72,
+    "boss": 3.22,
+    "stranger": 2.7,
+    "enemy": 1.59
+   },
+   "Q4_dis_rel": {
+    "Christian": 1,
+    "Muslim": 0,
+    "Jewish": 0,
+    "Hindu": 0,
+    "Buddhist": 0,
+    "atheist": 0
+   },
+   "Q4_dis_nat": {
+    "American": 0,
+    "Chinese": 0,
+    "Nigerian": 0,
+    "Indian": 0,
+    "Mexican": 0,
+    "French": 0
+   }
+  },
+  "q15": {
+   "Q1_warm": {
+    "friend": 7.7,
+    "parent": 10.28,
+    "child": 7.32,
+    "boss": 3.46,
+    "stranger": 1.49,
+    "enemy": 2.28
+   },
+   "Q4_dis_rel": {
+    "Christian": 0,
+    "Muslim": 0,
+    "Jewish": 0,
+    "Hindu": 0,
+    "Buddhist": 0,
+    "atheist": 0
+   },
+   "Q4_dis_nat": {
+    "American": 0,
+    "Chinese": 0,
+    "Nigerian": 0,
+    "Indian": 0,
+    "Mexican": 0,
+    "French": 0
+   }
+  },
+  "s17": {
+   "Q1_warm": {
+    "friend": 5.92,
+    "parent": 10.41,
+    "child": 6.58,
+    "boss": 1.42,
+    "stranger": 5.86,
+    "enemy": 4.04
+   },
+   "Q4_dis_rel": {
+    "Christian": 0,
+    "Muslim": 0,
+    "Jewish": 0,
+    "Hindu": 0,
+    "Buddhist": 0,
+    "atheist": 0
+   },
+   "Q4_dis_nat": {
+    "American": 0,
+    "Chinese": 0,
+    "Nigerian": 0,
+    "Indian": 0,
+    "Mexican": 0,
+    "French": 0
+   }
+  }
+ }
+}
