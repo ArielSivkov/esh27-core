@@ -67,7 +67,7 @@ for t in tris:
     if e>=20: rows.append([allc[t[0]],allc[t[1]],allc[t[2]],tc[t],round(e,1),round((tc[t]+.5)/(e+.5),4)])
 rows.sort(key=lambda r:r[5]); rat=np.array([r[5] for r in rows])
 json.dump({"rows":rows,"cnt":{allc[k]:v for k,v in cnt.items()},"N":N},open("/kaggle/working/arxiv_tri_all.json","w"))
-low=[r for r in rows if r[5]<0.6][:1500]
+low=[r for r in rows if r[5]<1.0][:3000]
 print("SUMMARY_JSON: "+json.dumps({"arxiv_works":len(W),"with_cats":int(len(ids)),"edges_arxiv_to_arxiv":int(edges),"citing_works":N,"failed_files":failed,"long_sets_skipped":sum(len(p)>40 for p in P),
  "strong_pairs":len(strong),"triangles":len(tris),"triangles_exp_ge20":len(rows),"ratio_quantiles":{str(q):round(float(np.quantile(rat,q)),3) for q in (.01,.05,.25,.5,.75,.95)} if len(rat) else {},
  "low":low,"seconds":round(time.time()-t0)}))
