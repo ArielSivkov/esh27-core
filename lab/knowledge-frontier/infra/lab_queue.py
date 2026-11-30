@@ -146,8 +146,8 @@ def save_ledger():
         subprocess.run(["git", "add", led], cwd=HERE, check=True)
         msg = "costs: Gemini ledger after queue run (month est. $%s)" % __import__("gemini_run").month_spent()
         tr = labrun.trailer()
-        subprocess.run(["git", "commit", "-q", "-m", msg + (("\n\n" + tr) if tr else ""), "--", led], cwd=HERE)
-        subprocess.run([sys.executable, os.path.join(HERE, "labrun.py"), "sync"], cwd=HERE)
+        subprocess.run(["git", "commit", "-q", "-m", msg + tr, "--", led], cwd=HERE)
+        labrun.push("gemini ledger")
 
 
 def status(items):
