@@ -1,0 +1,32 @@
+'npx hardhat clean' running (wd: /home/user/esh27-core/lab/crypto/stage3-testnet)
+'npx hardhat clean --global' running (wd: /home/user/esh27-core/lab/crypto/stage3-testnet)
+'npx hardhat compile --force' running (wd: /home/user/esh27-core/lab/crypto/stage3-testnet)
+INFO:Detectors:
+Detector: weak-prng
+BridgeGate._windowAdd(BridgeGate.Window,uint64,uint256) (contracts/BridgeGate.sol#112-116) uses a weak PRNG: "i = hour % 24 (contracts/BridgeGate.sol#113)" 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#weak-PRNG
+INFO:Detectors:
+Detector: uninitialized-state
+LedgerAnchor.anchors (contracts/LedgerAnchor.sol#11) is never initialized. It is used in:
+	- LedgerAnchor.anchor(bytes32,bytes32,uint64) (contracts/LedgerAnchor.sol#29-36)
+	- LedgerAnchor.count(bytes32) (contracts/LedgerAnchor.sol#38)
+	- LedgerAnchor.latest(bytes32) (contracts/LedgerAnchor.sol#40-44)
+	- LedgerAnchor.at(bytes32,uint256) (contracts/LedgerAnchor.sol#46)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-state-variables
+INFO:Detectors:
+Detector: unused-return
+BridgeGate.claim(uint256,uint256,uint256,bytes) (contracts/BridgeGate.sol#79-104) ignores return value by (rec,err,None) = ECDSA.tryRecover(digest,sig) (contracts/BridgeGate.sol#90)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+INFO:Detectors:
+Detector: timestamp
+BridgeGate.claim(uint256,uint256,uint256,bytes) (contracts/BridgeGate.sol#79-104) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > deadline (contracts/BridgeGate.sol#86)
+BridgeGate._windowSum(BridgeGate.Window,uint64) (contracts/BridgeGate.sol#106-110) uses timestamp for comparisons
+	Dangerous comparisons:
+	- w.hourOf[i] + 24 > hour (contracts/BridgeGate.sol#108)
+BridgeGate._windowAdd(BridgeGate.Window,uint64,uint256) (contracts/BridgeGate.sol#112-116) uses timestamp for comparisons
+	Dangerous comparisons:
+	- w.hourOf[i] != hour (contracts/BridgeGate.sol#114)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:. analyzed (49 contracts with 102 detectors), 6 result(s) found

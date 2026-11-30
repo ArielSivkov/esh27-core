@@ -16,7 +16,7 @@ contract BridgeGate is Ownable, Pausable, ReentrancyGuard, EIP712 {
 
     IERC20 public immutable token;
     address public signer;              // מפתח השרת (testnet). לעולם לא סוכן.
-    address public guardian;
+    address public immutable guardian;
     bool public enabled;                // המתג. false עד אישור עו"ד + אריאל.
 
     uint256 public perUserDailyCap;
@@ -33,7 +33,7 @@ contract BridgeGate is Ownable, Pausable, ReentrancyGuard, EIP712 {
 
     event Enabled(bool on);
     event Claimed(address indexed user, uint256 amount, uint256 nonce);
-    event SignerChanged(address signer);
+    event SignerChanged(address indexed signer);
     event CapsChanged(uint256 perUser, uint256 global);
     event KycSet(address indexed user, bool allowed);
 
