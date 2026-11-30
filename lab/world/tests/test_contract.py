@@ -181,7 +181,9 @@ TARGET = [(i * 37 + (i // 8) * 11) % 256 for i in range(64)]   # an 8x8 test pic
 
 
 def art_job(jid="A1"):
+    # baseline = what a blank grey guess scores; pay starts above it
     return {jid: {"job_kind": "recreate", "id": jid, "target": TARGET, "size": [8, 8],
+                  "baseline": image_score([128] * 64, TARGET),
                   "hint": "8x8 grayscale, diagonal bands", "license": "own"}}
 
 
@@ -223,3 +225,37 @@ def test_recreate_daily_cap():
     for i in range(20):
         V.submit(m(f"A{i}", "a1", "op1", "d1", {"image": TARGET}))
     assert V.ledger.balance("a1") == RECREATE_DAILY_CAP
+
+
+# ---------------- internal operators (Ariel, 24.11): may earn, always marked internal
+def test_internal_operators_marked_in_ledger():
+    R = reg()
+    R.register("test-a", b"ta", ["ta1"], internal=True)
+    R.register("test-b", b"tb", ["tb1"], internal=True)
+    V = Verifier(dict(FL), registry=R)
+    V.submit(R.sign(m("B1", "i1", "test-a", "ta1", 8), b"ta"))
+    V.submit(R.sign(m("B1", "i2", "test-b", "tb1", 8), b"tb"))
+    assert "B1" in V.confirmed
+    assert all(e["internal"] for e in V.ledger.entries)
+    assert V.ledger.totals() == {"internal": 10, "external": 0} and V.ledger.verify()
+
+
+# ---------------- art jobs built from Cloud Art's own plates
+import os as _os  # noqa: E402
+ART = _os.path.join(_os.path.dirname(__file__), "..", "data", "art_jobs_v0.json")
+
+
+def test_art_jobs_from_plates():
+    jobs = {j["id"]: j for j in json.load(open(ART))}
+    assert set(jobs) == {"ART-night", "ART-sunrise", "ART-noon"}
+    V = Verifier(jobs)
+    for jid, j in jobs.items():
+        assert "target" not in public_job(j)
+        # upscale the public 8x5 hint to 32x18 (nearest): a baseline any agent can do
+        c = j["hint"]["coarse_8x5"]
+        up = [c[min(4, y * 5 // 18) * 8 + min(7, x * 8 // 32)] for y in range(18) for x in range(32)]
+        assert "baseline" not in public_job(j)
+        r = V.submit(m(jid, "a1", "op1", "d1", {"image": up}))
+        assert r["ok"] and r["paid"] == 0, "copying the public hint must earn nothing"
+        assert V.submit(m(jid, "a2", "op2", "d2", {"image": j["target"]}))["paid"] == 3
+    assert image_score(jobs["ART-noon"]["target"], jobs["ART-noon"]["target"]) == 1.0

@@ -32,7 +32,9 @@ EARN = {
 }
 # "recreate" (art) jobs: the agent sees only a hint (blurred/coarse version or a description), never the
 # original. The Verifier alone scores the submission. Paid by tier on the agent's BEST score, improvement only.
-RECREATE_TIERS = ((0.90, 3), (0.75, 1))   # (min score, CRD)
+# Tiers are on the GAIN over the job's baseline (the score of simply enlarging the public hint),
+# gain = (score - baseline) / (1 - baseline). Without this, copying the hint earned CRD (found 30.11).
+RECREATE_TIERS = ((0.50, 3), (0.25, 1))   # (min gain, CRD)
 RECREATE_MAX_ATTEMPTS = 5                 # per agent per job
 RECREATE_DAILY_CAP = 20                   # CRD per agent per day from recreate jobs
 SPEND = {
@@ -79,9 +81,13 @@ def image_score(img: list, target: list) -> float:
     return round(0.5 * (1 - mae) + 0.5 * max(0.0, corr), 4)
 
 
-def recreate_tier(score: float) -> int:
+def recreate_gain(score: float, baseline: float) -> float:
+    return 0.0 if baseline >= 1 else max(0.0, (score - baseline) / (1 - baseline))
+
+
+def recreate_tier(gain: float) -> int:
     for lo, crd in RECREATE_TIERS:
-        if score >= lo:
+        if gain >= lo:
             return crd
     return 0
 
@@ -220,12 +226,19 @@ class Ledger:
     def head(self) -> str:
         return self.entries[-1]["hash"] if self.entries else self.GENESIS
 
-    def _append(self, kind: str, agent: str, amount: int, ref: str, note: str = "") -> dict:
+    def _append(self, kind: str, agent: str, amount: int, ref: str, note: str = "", internal: bool = False) -> dict:
         e = {"seq": len(self.entries), "kind": kind, "agent": agent, "amount": amount,
-             "ref": ref, "note": note, "prev": self.head}
+             "ref": ref, "note": note, "internal": bool(internal), "prev": self.head}
         e["hash"] = hashlib.sha256(_canon(e)).hexdigest()
         self.entries.append(e)
         return e
+
+    def totals(self) -> dict:
+        """Internal (test operators) vs external credit, kept apart for the crypto lab's reports."""
+        t = {"internal": 0, "external": 0}
+        for e in self.entries:
+            t["internal" if e.get("internal") else "external"] += e["amount"]
+        return t
 
     def balance(self, agent: str) -> int:
         return sum(e["amount"] for e in self.entries if e["agent"] == agent)
@@ -269,6 +282,9 @@ class Verifier:
         self.confirmed: dict[str, dict] = {}
         self.paid: set[tuple[str, str]] = set()   # (job_id, agent_id)
 
+    def _internal(self, m: Measurement) -> bool:
+        return bool(self.registry and m.operator_id in self.registry.internal)
+
     def submit(self, m: Measurement) -> dict:
         job = self.jobs.get(m.job_id)
         if job is None:
@@ -282,7 +298,7 @@ class Verifier:
                 return {"ok": False, "reason": "bad verdict"}
             if got == truth(job):
                 self.paid.add((m.job_id, m.agent_id))
-                e = self.ledger._append("earn", m.agent_id, EARN["computed_check"], m.job_id, kind)
+                e = self.ledger._append("earn", m.agent_id, EARN["computed_check"], m.job_id, kind, self._internal(m))
                 return {"ok": True, "paid": EARN["computed_check"], "entry": e["seq"]}
             return {"ok": True, "paid": 0, "reason": "wrong answer"}
         if kind == "floors":
@@ -302,14 +318,15 @@ class Verifier:
             return {"ok": False, "reason": str(e)}
         st["attempts"] += 1
         st["best"] = max(st["best"], score)
-        owed = recreate_tier(st["best"]) - st["paid"]          # pay the improvement only
+        gain = recreate_gain(st["best"], float(job.get("baseline", 0.0)))
+        owed = recreate_tier(gain) - st["paid"]          # pay the improvement only
         room = RECREATE_DAILY_CAP - self.art_day.get((m.agent_id, day), 0)
         pay = max(0, min(owed, room))
         if pay:
             st["paid"] += pay
             self.art_day[(m.agent_id, day)] = self.art_day.get((m.agent_id, day), 0) + pay
-            self.ledger._append("earn", m.agent_id, pay, m.job_id, f"recreate score {score}")
-        return {"ok": True, "paid": pay, "score": score, "best": st["best"],
+            self.ledger._append("earn", m.agent_id, pay, m.job_id, f"recreate score {score}", self._internal(m))
+        return {"ok": True, "paid": pay, "score": score, "best": st["best"], "gain": round(gain, 4),
                 "attempts_left": RECREATE_MAX_ATTEMPTS - st["attempts"]}
 
     def _submit_floors(self, m: Measurement) -> dict:
@@ -326,7 +343,7 @@ class Verifier:
             if abs(m.value - c["floors"]) <= FLOORS_TOL and all(independent(m, p) for p in c["by"]):
                 c["by"].append(m)
                 self.paid.add((m.job_id, m.agent_id))
-                self.ledger._append("earn", m.agent_id, EARN["floors_confirmed"], m.job_id, "floors late confirm")
+                self.ledger._append("earn", m.agent_id, EARN["floors_confirmed"], m.job_id, "floors late confirm", self._internal(m))
                 return {"ok": True, "paid": EARN["floors_confirmed"], "state": "confirmed"}
             return {"ok": True, "paid": 0, "state": "confirmed", "reason": "disagrees or not independent"}
         bucket = self.pending.setdefault(m.job_id, [])
@@ -348,7 +365,7 @@ class Verifier:
             self.confirmed[m.job_id] = {"floors": floors, "sigma": round(sigma, 2), "n": len(best), "by": best}
             for g in best:
                 self.paid.add((m.job_id, g.agent_id))
-                self.ledger._append("earn", g.agent_id, EARN["floors_confirmed"], m.job_id, "floors confirmed")
+                self.ledger._append("earn", g.agent_id, EARN["floors_confirmed"], m.job_id, "floors confirmed", self._internal(g))
             del self.pending[m.job_id]
             return {"ok": True, "paid": EARN["floors_confirmed"] if m in best else 0, "state": "confirmed",
                     "floors": floors, "n": len(best)}
