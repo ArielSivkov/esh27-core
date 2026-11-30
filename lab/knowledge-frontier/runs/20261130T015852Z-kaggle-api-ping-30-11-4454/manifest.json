@@ -13,7 +13,7 @@
  ],
  "cwd": "lab/knowledge-frontier",
  "registered_utc": "2026-11-30T01:58:52Z",
- "status": "registered",
+ "status": "ok",
  "git": {
   "commit": "3d9f8dfe30c543272a9e17a554a604c7d1b38797",
   "branch": "claude/infra-lab",
@@ -26,5 +26,42 @@
   "mem_gb": 15.7,
   "gpu": "none"
  },
- "env": {}
+ "env": {},
+ "preregistration": {
+  "committed": true,
+  "pushed": true,
+  "commit": "db3f474f7943d04103dd173d41048d36c2c5389e"
+ },
+ "started_utc": "2026-11-30T01:58:54Z",
+ "log": {
+  "total_bytes": 70,
+  "full_sha256": "2402de2590740a5cdfdc936d8f11879b7568250fc550dad6d50018efc5c03821",
+  "omitted_bytes": 0,
+  "local_copy": "lab/knowledge-frontier/data/runs/20261130T015852Z-kaggle-api-ping-30-11-4454/log.full.txt",
+  "bytes": 70,
+  "sha256": "2402de2590740a5cdfdc936d8f11879b7568250fc550dad6d50018efc5c03821"
+ },
+ "exit_code": 0,
+ "ended_utc": "2026-11-30T01:58:55Z",
+ "wall_s": 0.232,
+ "cpu_user_s": 0.068,
+ "cpu_sys_s": 0.004,
+ "max_rss_mb": 23.8,
+ "redactions": [],
+ "withheld_files": [],
+ "outputs": [
+  {
+   "path": "outputs/summary.json",
+   "bytes": 75,
+   "sha256": "d2d3b3f2c3bf1bfc8104c89095a072656ffb8be5d30dde8ce763ef22b8f42acb"
+  }
+ ],
+ "not_committed": [],
+ "summary": {
+  "http": 200,
+  "kernels_listed": 1,
+  "latency_s": 0.17,
+  "api_ok": true
+ },
+ "verdict": "pass"
 }
