@@ -1,0 +1,33 @@
+{
+ "kernel": "arielsivkov/topo-arxiv-cite-tri",
+ "status": "COMPLETE",
+ "wall_s": 2529.5,
+ "version": 1,
+ "arxiv_works": 2805938,
+ "with_cats": 2805934,
+ "edges_arxiv_to_arxiv": 881968,
+ "citing_works": 264517,
+ "failed_files": 0,
+ "long_sets_skipped": 0,
+ "strong_pairs": 726,
+ "triangles": 2580,
+ "triangles_exp_ge20": 2416,
+ "ratio_quantiles": {
+  "0.01": 0.367,
+  "0.05": 0.526,
+  "0.25": 0.784,
+  "0.5": 0.956,
+  "0.75": 1.097,
+  "0.95": 2.027
+ },
+ "seconds": 2448,
+ "check_math.CO+math.NT+math.RT": {
+  "obs": 66,
+  "exp": 379.3,
+  "ratio": 0.1751,
+  "rank_from_most_hollow": 2,
+  "of": 2416
+ },
+ "check_other_two": "not among triangles with ratio<1.0 and exp>=20: either not hollow or untestable (cannot tell from summary)",
+ "note": "full list of low-ratio triangles kept out of the public repo; it stays in the private Kaggle kernel output (arxiv_tri_all.json)"
+}
