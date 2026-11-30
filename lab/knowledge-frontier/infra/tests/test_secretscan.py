@@ -51,6 +51,17 @@ class TestEnvValues(unittest.TestCase):
             else: os.environ["GEMINI_API_KEY"] = old
 
 
+class TestEnvPlaceholder(unittest.TestCase):
+    def test_placeholder_env_value_is_not_a_secret(self):
+        old = os.environ.get("GH_TOKEN")
+        os.environ["GH_TOKEN"] = "proxy-" + "injected"
+        try:
+            self.assertEqual(secretscan.find('X = "proxy-' + 'injected"'), [])
+        finally:
+            if old is None: os.environ.pop("GH_TOKEN")
+            else: os.environ["GH_TOKEN"] = old
+
+
 class TestScanner(unittest.TestCase):
     def test_every_kind_is_caught(self):
         for kind, sample in POSITIVE.items():

@@ -94,7 +94,8 @@ SECRET_ENV = ("GEMINI_API_KEY", "GOOGLE_API_KEY", "KAGGLE_KEY", "KAGGLE_API_TOKE
 
 
 def _env_values():
-    return [v for v in (os.environ.get(k, "").strip() for k in SECRET_ENV) if len(v) >= 12]
+    # a placeholder the network proxy replaces (e.g. "proxy-injected") is not a secret
+    return [v for v in (os.environ.get(k, "").strip() for k in SECRET_ENV) if len(v) >= 12 and not PLACEHOLDER.match(v)]
 
 
 def _digest(value):

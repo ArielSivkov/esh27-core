@@ -5,6 +5,10 @@
     python gemini_run.py ping [--model M]                         # models + one short generate call
 
 The key is read from $GEMINI_API_KEY and sent only in the x-goog-api-key header (never in a URL).
+Proxy mode: when GEMINI_API_KEY is unset or a placeholder (dummy, proxy, changeme, ...), the header carries the
+placeholder "proxy-injected" and the session's network proxy replaces it with the network secret for
+generativelanguage.googleapis.com. If no secret is configured either, Google answers 400/401/403 and the tool
+stops with a clear "no key" message (status no_key).
 It is never printed, logged or written: every response and error text passes through secretscan.safe()
 before it is shown or stored, and the summary records only whether a key was present.
 Results go to $LAB_RUN_OUT/summary.json: HTTP status, latency, token counts from usageMetadata and an
@@ -44,14 +48,30 @@ class NoKey(SystemExit):
     pass
 
 
-def key():
+PROXY_PLACEHOLDER = "proxy-injected"
+NO_KEY_MSG = ("gemini_run: no Gemini key: GEMINI_API_KEY is unset or a placeholder and the network proxy did not "
+              "inject one. Add a network secret for generativelanguage.googleapis.com (header x-goog-api-key), "
+              "or set GEMINI_API_KEY, and run again.")
+
+
+def key_source():
     k = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not k:
-        write_summary({"status": "no_key", "key_present": False,
-                       "error": "GEMINI_API_KEY is not set in this environment; nothing was sent"})
-        raise NoKey("gemini_run: GEMINI_API_KEY is not set. Set it (better: a network secret for "
-                    "generativelanguage.googleapis.com, header x-goog-api-key) and run again.")
-    return k
+    return "env" if k and not secretscan.PLACEHOLDER.match(k) else "proxy"
+
+
+def key():
+    return os.environ["GEMINI_API_KEY"].strip() if key_source() == "env" else PROXY_PLACEHOLDER
+
+
+def no_key_stop(code, err):
+    write_summary({"status": "no_key", "key_source": key_source(), "http": code, "error": err})
+    raise NoKey(NO_KEY_MSG)
+
+
+def is_key_error(code, d):
+    e = str(d.get("error", ""))
+    return code in (400, 401, 403) and ("API key" in e or "API_KEY" in e or "UNAUTHENTICATED" in e
+                                        or "PERMISSION_DENIED" in e and key_source() == "proxy")
 
 
 def call(path, body=None, timeout=60):
@@ -63,7 +83,10 @@ def call(path, body=None, timeout=60):
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, json.loads(r.read().decode() or "{}"), round(time.time() - t, 3)
     except urllib.error.HTTPError as e:
-        return e.code, {"error": secretscan.safe(e.read().decode(errors="replace"))[:600]}, round(time.time() - t, 3)
+        d = {"error": secretscan.safe(e.read().decode(errors="replace"))[:600]}
+        if is_key_error(e.code, d):
+            no_key_stop(e.code, d["error"])
+        return e.code, d, round(time.time() - t, 3)
     except urllib.error.URLError as e:
         return None, {"error": secretscan.safe(str(e.reason))[:300]}, round(time.time() - t, 3)
 
@@ -167,19 +190,18 @@ def main():
     q = sub.add_parser("ping")
     q.add_argument("--model", default=DEFAULT_MODEL)
     a = p.parse_args()
-    key()  # fail fast and clearly before anything is sent
     if a.cmd == "models":
         code, models, lat, err = list_models()
-        write_summary({"http": code, "key_present": True, "latency_s": lat, "n_models": len(models), "error": err,
+        write_summary({"http": code, "key_source": key_source(), "latency_s": lat, "n_models": len(models), "error": err,
                        "generate_models": sorted(m["name"] for m in models if "generateContent" in m["methods"])})
         return 0 if code == 200 and models else 1
     if a.cmd == "generate":
         r = generate(a.model, a.prompt, a.max_output_tokens)
-        write_summary({"key_present": True, **r})
+        write_summary({"key_source": key_source(), **r})
         return 0 if r.get("status") == "ok" else 1
     code, models, lat, err = list_models()
     names = sorted(m["name"] for m in models if "generateContent" in m["methods"])
-    s = {"key_present": True, "models": {"http": code, "latency_s": lat, "n_models": len(models),
+    s = {"key_source": key_source(), "models": {"http": code, "latency_s": lat, "n_models": len(models),
                                          "n_generate": len(names), "error": err,
                                          "default_available": f"models/{a.model}" in names,
                                          "generate_models": names}}
