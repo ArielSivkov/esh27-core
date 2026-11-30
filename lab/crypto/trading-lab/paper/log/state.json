@@ -1,0 +1,82 @@
+{
+ "forward_start": "2026-11-28",
+ "forward_end": "2026-12-28",
+ "data_until": "2026-11-29 04:29:00+00:00",
+ "minutes": 1710,
+ "btc_first": 59887.32,
+ "btc_last": 59270.13,
+ "bots": {
+  "sniper": {
+   "equity": 9459.37,
+   "return_pct": -5.41,
+   "max_dd_pct": -5.48,
+   "daily_equity": {
+    "2026-11-28": 9527.54,
+    "2026-11-29": 9459.37
+   },
+   "trades": 31,
+   "win_rate_pct": 19.4,
+   "longs": 21,
+   "shorts": 10
+  },
+  "sniper_mk": {
+   "equity": 9940.88,
+   "return_pct": -0.59,
+   "max_dd_pct": -1.15,
+   "daily_equity": {
+    "2026-11-28": 9948.57,
+    "2026-11-29": 9940.88
+   },
+   "trades": 31,
+   "win_rate_pct": 48.4,
+   "longs": 21,
+   "shorts": 10
+  },
+  "breakout": {
+   "equity": 9643.18,
+   "return_pct": -3.57,
+   "max_dd_pct": -3.57,
+   "daily_equity": {
+    "2026-11-28": 9735.45,
+    "2026-11-29": 9643.18
+   },
+   "trades": 15,
+   "win_rate_pct": 33.3,
+   "longs": 6,
+   "shorts": 9
+  },
+  "kamikaze_x5": {
+   "equity": 7558.57,
+   "return_pct": -24.41,
+   "max_dd_pct": -24.72,
+   "daily_equity": {
+    "2026-11-28": 7836.55,
+    "2026-11-29": 7558.57
+   },
+   "trades": 31,
+   "win_rate_pct": 19.4,
+   "longs": 21,
+   "shorts": 10
+  },
+  "trend_4h": {
+   "equity": 10000.0,
+   "return_pct": 0.0,
+   "max_dd_pct": 0.0,
+   "daily_equity": {
+    "2026-11-28": 10000.0,
+    "2026-11-29": 10000.0
+   },
+   "trades": 0
+  },
+  "buy_hold": {
+   "equity": 9886.05,
+   "return_pct": -1.14,
+   "max_dd_pct": -2.13,
+   "daily_equity": {
+    "2026-11-28": 9894.04,
+    "2026-11-29": 9886.05
+   },
+   "trades": 1
+  }
+ }
+}
