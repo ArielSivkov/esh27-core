@@ -1,0 +1,39 @@
+{
+ "schema": 2,
+ "run_id": "20261130T163539Z-q-seal-v1-seal-v2-ef87",
+ "name": "q-seal-v1+seal-v2",
+ "hypothesis": "[seal-v1] SEAL (loop_sci_gpu2.py, Qwen2.5-1.5B, K=4, seed 27, 3 rounds) with frozen set v1 completes on its own T4 while seal-v2 runs on the other card || [seal-v2] the same SEAL run with frozen set v2 (39 impossible Euler items replaced) completes on the other T4",
+ "success_criterion": "[seal-v1] loop exit 0 and 3 rounds recorded || [seal-v2] loop exit 0 and 3 rounds recorded",
+ "success_expr": "(s['items']['seal-v1'].get('loop_rc') == 0 and s['items']['seal-v1'].get('rounds') == 3) and (s['items']['seal-v2'].get('loop_rc') == 0 and s['items']['seal-v2'].get('rounds') == 3)",
+ "command": [
+  "/usr/local/bin/python3",
+  "/home/user/esh27-core/lab/knowledge-frontier/infra/kaggle_run.py",
+  "run",
+  "--slug",
+  "q-seal-v1-seal-v2",
+  "--script",
+  "/tmp/qpair-e_k8ufmf.py",
+  "--gpu",
+  "--internet",
+  "--timeout",
+  "3600"
+ ],
+ "cwd": "lab/knowledge-frontier/infra",
+ "registered_utc": "2026-11-30T16:35:39Z",
+ "status": "registered",
+ "git": {
+  "commit": "e55251e4cce128ba7d986003ee2fdf781ea6d761",
+  "branch": "claude/infra-lab",
+  "modified_tracked_files": 0
+ },
+ "machine": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "mem_gb": 15.7,
+  "gpu": "none"
+ },
+ "env": {
+  "LAB_QUEUE_ID": "seal-v1+seal-v2"
+ }
+}
