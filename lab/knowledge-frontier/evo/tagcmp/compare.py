@@ -10,6 +10,7 @@ import gemini_run  # noqa: E402
 
 OUT = os.environ.get("LAB_RUN_OUT", ".")
 MODEL = os.environ.get("MODEL", gemini_run.DEFAULT_MODEL)
+MAX_OUT = int(os.environ.get("TAGCMP_MAX_OUT", "16"))
 items = json.load(open(os.path.join(HERE, "items.json")))
 key = {}
 test = json.load(open(os.path.join(HERE, "..", "..", "seal", "frozen_sets_sci.json")))["test"]
@@ -27,7 +28,7 @@ os.environ.setdefault("GEMINI_CALLER", "tagcmp")
 rows, usd, t0, stop = [], 0.0, time.time(), None
 for it in items:
     k = len(key[it["id"]])
-    r = gemini_run.generate(MODEL, it["prompt"], 16)
+    r = gemini_run.generate(MODEL, it["prompt"], MAX_OUT)
     if r.get("status") in ("refused_budget", "refused_monthly_cap") or r.get("http") == 429:
         stop = r.get("status") if r.get("http") != 429 else "quota_429"
         break
@@ -36,7 +37,7 @@ for it in items:
     c = nums(claude.get(it["id"]), k)
     rows.append({"id": it["id"], "task": it["task"], "key": key[it["id"]], "gemini": g, "claude": c,
                  "gemini_ok": g == key[it["id"]], "claude_ok": c == key[it["id"]], "http": r.get("http"),
-                 "tokens": r.get("tokens")})
+                 "tokens": r.get("tokens"), "finish": r.get("finish_reason"), "unparsed": len(g) != k})
 wall = time.time() - t0
 json.dump(rows, open(os.path.join(OUT, "rows.json"), "w"), indent=0)
 by = {}
@@ -53,7 +54,8 @@ s = {"model": MODEL, "n": n, "stop": stop, "gemini_acc": round(g_ok / n, 3) if n
      "by_task": by, "gemini_wrong": [x["id"] for x in rows if not x["gemini_ok"]],
      "claude_wrong": [x["id"] for x in rows if not x["claude_ok"]],
      "est_usd_paid_tier": round(usd, 6), "price_source": "unverified (unknown model: max price)",
-     "wall_s": round(wall, 1), "claude_mul_contaminated": True}
+     "wall_s": round(wall, 1), "max_out": MAX_OUT, "n_unparsed": sum(x["unparsed"] for x in rows),
+     "n_max_tokens": sum(x.get("finish") == "MAX_TOKENS" for x in rows), "claude_mul_contaminated": True}
 s["headline"] = (f"Gemini {g_ok}/{n}, Claude {c_ok}/{n} (no-mul: Gemini {s['gemini_acc_no_mul']}, Claude "
                  f"{s['claude_acc_no_mul']}); est ${s['est_usd_paid_tier']}")
 json.dump(s, open(os.path.join(OUT, "summary.json"), "w"), indent=1)

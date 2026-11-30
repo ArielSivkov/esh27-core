@@ -32,3 +32,11 @@ items:
     success_expr: "s.get('n') == 50 and s.get('gemini_acc', 0) >= 0.9 and s.get('claude_acc', 0) - s.get('gemini_acc', 0) <= 0.05"
     cmd: [python3, ../evo/tagcmp/compare.py]
     timeout: 900
+  - id: tagcmp-50-max64
+    hypothesis: >-
+      Gemini's 3 empty/short answers in tagcmp-50 came from the 16-token output limit: with 64 tokens no answer is
+      cut off (finish MAX_TOKENS) or unparsed, and accuracy rises from 0.80 to at least 0.86
+    success: no MAX_TOKENS and no unparsed answers, Gemini accuracy >= 0.86
+    success_expr: "s.get('n') == 50 and s.get('n_max_tokens') == 0 and s.get('n_unparsed') == 0 and s.get('gemini_acc', 0) >= 0.86"
+    cmd: [env, TAGCMP_MAX_OUT=64, python3, ../evo/tagcmp/compare.py]
+    timeout: 900
