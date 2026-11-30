@@ -24,3 +24,11 @@ items:
     success_expr: "s.get('n_visible') == 1 and 'T4' in (s.get('device') or '') and s.get('tflops', 0) > 0"
     kaggle_gpu: kaggle_jobs/gpu_probe.py
     timeout: 1500
+  - id: tagcmp-50
+    hypothesis: >-
+      On 50 items with a computational key (SEAL frozen test: 13 mul, 13 betti, 12 euler, 12 gcd),
+      gemini-3.5-flash-lite is at least 90% correct, at most 5 points below Claude's pre-committed answers
+    success: Gemini accuracy >= 0.90 and Claude minus Gemini <= 0.05, all 50 items answered
+    success_expr: "s.get('n') == 50 and s.get('gemini_acc', 0) >= 0.9 and s.get('claude_acc', 0) - s.get('gemini_acc', 0) <= 0.05"
+    cmd: [python3, ../evo/tagcmp/compare.py]
+    timeout: 900
