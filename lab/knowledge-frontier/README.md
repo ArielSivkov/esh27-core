@@ -48,6 +48,10 @@ scans everything, commits and pushes.
   and commits that imitate labrun. They cannot tell a run that labrun really executed from one written by hand
   with labrun-style commits, nor detect a rewritten history. Proving who made a record needs signed commits
   or an external append-only log (open item for the black-team report).
+- `seal/frozen_sets_sci.json` (v1) stays pinned and byte-reproducible for past runs, but 39 of its 80 Euler test items
+  describe no convex polyhedron. New experiments use `seal/frozen_sets_sci_v2.json` (built by `seal/make_frozen_v2.py`,
+  pinned): identical except those 39 items, replaced by valid ones. To use it in a SEAL loop, copy it to the loop's
+  output folder as `frozen_sets_sci.json` before the first round.
 - `seal/arms_results.md` is closed (fully pinned since 24.11.2026). New results go into run records only.
 - Tests: `infra/tests/test_secretscan.py`, `test_labrun.py` (30 push/rebase/hook/failure scenarios against a local
   bare repository), `test_verify.py` (tamper drills), `test_bootstrap.py` (empty machine, stale and diverged

@@ -210,6 +210,11 @@
     "file": "seal/arms_results.md",
     "sha256": "debd86273de60006818d2f560750b3c1fc2318d0d611c21b2af98d5bc975e9b3",
     "note": "closed on 24.11.2026: new results go into run records (runs/, JOURNAL.md), not into this file"
+   },
+   {
+    "file": "seal/frozen_sets_sci_v2.json",
+    "sha256": "ce06f0614b6e93e405ba7eac1d761a4963f6b74511d006814dd78f2a23b2a494",
+    "source": "seal/make_frozen_v2.py from the pinned v1 file: 39 impossible Euler test items replaced (30.11.2026)"
    }
   ]
  }

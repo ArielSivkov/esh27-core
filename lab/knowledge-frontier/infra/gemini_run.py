@@ -39,6 +39,10 @@ PRICES = {
     "gemini-2.5-flash": (0.30, 2.50),        # unverified
     "gemini-2.5-pro": (1.25, 10.00),         # unverified
 }
+# Rate limits (https://aistudio.google.com/docs/rate-limits, read 2026-11-30, page sha256 prefix ba7031645d01b8b8):
+# limits apply per Google Cloud project, not per key; requests per day reset at midnight Pacific time; per-model
+# free-tier RPM/RPD for gemini-3.5-flash-lite are NOT on the page (shown per account in AI Studio). Paid Tier 1:
+# $250 billing cap and a $10 spend limit per 10 minutes; a 429 RESOURCE_EXHAUSTED means a limit was hit.
 VERIFIED = {"gemini-3.5-flash-lite": "https://aistudio.google.com/docs/pricing (2026-11-30)"}
 LEDGER = os.environ.get("GEMINI_LEDGER", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                                       "costs", "gemini_ledger.jsonl"))
