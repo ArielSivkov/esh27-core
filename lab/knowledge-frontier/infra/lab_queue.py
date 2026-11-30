@@ -10,7 +10,7 @@ Pending GPU items are paired in queue order: one machine, item A on GPU 0 and it
 (measured 2.003x throughput in run 20261130T020302Z), as one labrun run "q-<a>+<b>". Its criterion is item A's and
 item B's pre-registered criteria joined with "and", each rewritten to read its own s["items"][id]; status shows each
 item's own verdict. A lone GPU item runs by itself. Items run one after another (one Kaggle machine at a time).
-An item with after: [ids] waits until each listed item has a run record (run lab_queue again after them).
+An item with after: [ids] waits until each listed item has a run record whose own criterion PASSED.
 An item is done once a run record with its name exists, whatever the verdict: failures are recorded, not retried,
 unless the item says retry: true. Hypothesis and criterion are fixed by labrun before each command starts.
 """
@@ -103,9 +103,22 @@ def labrun_cmd(name, hyp, success, expr, command, timeout=None):
     return c + ["--"] + command
 
 
+def passed(m, iid):
+    """True when item iid's own pre-registered criterion passed in run record m."""
+    s = m.get("summary") or {}
+    if "+" in m.get("name", ""):
+        s = (s.get("items") or {}).get(iid)
+        if not s:
+            return False
+        it = {x["id"]: x for x in load()}.get(iid)
+        return it is not None and labrun.evaluate(it["success_expr"], {"summary": s, "exit_code": s.get("rc"),
+                                                                       "wall_s": m.get("wall_s")}) == "pass"
+    return m.get("verdict") == "pass"
+
+
 def plan(items, done):
     pend = [it for it in items if (it["id"] not in done or it.get("retry"))
-            and all(a in done for a in it.get("after", []))]  # "after": run only once these items have records
+            and all(a in done and passed(done[a], a) for a in it.get("after", []))]  # "after": deps must have PASSED
     steps, gpu = [], [it for it in pend if "kaggle_gpu" in it]
     for it in pend:
         if "cmd" in it:

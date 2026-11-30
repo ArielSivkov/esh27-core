@@ -55,7 +55,7 @@ def run(a):
     while time.time() - t0 < a.timeout:
         time.sleep(30)
         _, s = call("GetKernelSessionStatus", {"userName": USER, "kernelSlug": a.slug})
-        status = s.get("status", "?")
+        status = s.get("status", "QUEUED")  # proto3 JSON omits the default enum value: an empty answer means QUEUED
         seen_running |= status in ("RUNNING", "QUEUED")
         print(time.strftime("%H:%M:%S"), status, flush=True)
         if status not in ("RUNNING", "QUEUED", "?") and seen_running:
@@ -68,7 +68,8 @@ def run(a):
         log = str(o.get("log", ""))
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "kernel_log.txt"), "w").write(log)
-    summ = {"kernel": f"{USER}/{a.slug}", "status": status, "wall_s": wall, "version": d.get("versionNumber")}
+    summ = {"kernel": f"{USER}/{a.slug}", "status": status, "wall_s": wall, "version": d.get("versionNumber"),
+            "never_started": not log.strip() and status == "QUEUED"}
     for line in log.splitlines():
         if line.startswith("SUMMARY_JSON:"):
             try: summ.update(json.loads(line[len("SUMMARY_JSON:"):]))
