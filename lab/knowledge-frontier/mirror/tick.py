@@ -8,6 +8,7 @@ GPU = [f"add_{k}_{kd}_{s}" for s in ("A29","A41") for k in ("s17","q15","q05","s
 slug = lambda n: n.replace("_", "-")
 def status(n):
     c, s = K.call("GetKernelSessionStatus", {"userName": K.USER, "kernelSlug": slug(n)})
+    if c == 429 or c >= 500: return "UNKNOWN"
     if c != 200 or s.get("error"): return "NONE"
     return s.get("status", "QUEUED").replace("KERNEL_WORKER_STATUS_", "")
 def collect(n):
@@ -27,12 +28,17 @@ def push(n, gpu):
                      "kernelType": "notebook", "isPrivate": True, "enableGpu": gpu, "enableInternet": True})
     return code == 200 and not d.get("error"), str(d)[:120]
 for names, gpu, cap in ((CPU, False, 5), (GPU, True, 2)):
-    st = {n: status(n) for n in names}; done = []; running = [n for n, s in st.items() if s in ("RUNNING", "QUEUED")]
+    st = {}
+    for n in names:
+        lp = f"runs/{n}/kernel_log.txt"
+        if os.path.exists(lp) and "SUMMARY_JSON" in open(lp, errors="ignore").read(): st[n] = "COMPLETE"
+        else: st[n] = status(n); time.sleep(1)
+    done = []; running = [n for n, s in st.items() if s in ("RUNNING", "QUEUED")]
     for n, s in st.items():
         if s == "COMPLETE" and collect(n): done.append(n)
     started = []; failed = {}
     for n, s in st.items():
-        if n in done or n in running: continue
+        if n in done or n in running or s == "UNKNOWN": continue
         if s in ("ERROR", "CANCEL_ACKNOWLEDGED") and os.path.exists(f"runs/{n}/error_seen"): continue
         if len(running) + len(started) >= cap: break
         ok, msg = push(n, gpu)
