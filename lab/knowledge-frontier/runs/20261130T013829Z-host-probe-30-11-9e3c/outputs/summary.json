@@ -1,0 +1,94 @@
+{
+ "checked_utc": "2026-11-30T01:38:32Z",
+ "results": [
+  {
+   "host": "github.com",
+   "state": "reachable",
+   "http": 200,
+   "ms": 117
+  },
+  {
+   "host": "pypi.org",
+   "state": "reachable",
+   "http": 200,
+   "ms": 95
+  },
+  {
+   "host": "api.kaggle.com",
+   "state": "blocked-by-proxy",
+   "detail": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)",
+   "ms": 299
+  },
+  {
+   "host": "www.kaggle.com",
+   "state": "blocked-by-proxy",
+   "detail": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)",
+   "ms": 298
+  },
+  {
+   "host": "huggingface.co",
+   "state": "blocked-by-proxy",
+   "detail": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)",
+   "ms": 292
+  },
+  {
+   "host": "export.arxiv.org",
+   "state": "blocked-by-proxy",
+   "detail": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)",
+   "ms": 284
+  },
+  {
+   "host": "api.openalex.org",
+   "state": "blocked-by-proxy",
+   "detail": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)",
+   "ms": 276
+  },
+  {
+   "host": "oeis.org",
+   "state": "blocked-by-proxy",
+   "detail": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)",
+   "ms": 337
+  },
+  {
+   "host": "www.erdosproblems.com",
+   "state": "blocked-by-proxy",
+   "detail": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)",
+   "ms": 9
+  },
+  {
+   "host": "download.pytorch.org",
+   "state": "blocked-by-proxy",
+   "detail": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)",
+   "ms": 7
+  },
+  {
+   "host": "release.lean-lang.org",
+   "state": "blocked-by-proxy",
+   "detail": "Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)",
+   "ms": 8
+  },
+  {
+   "host": "raw.githubusercontent.com",
+   "state": "reachable",
+   "http": 200,
+   "ms": 134
+  }
+ ],
+ "reachable": [
+  "github.com",
+  "pypi.org",
+  "raw.githubusercontent.com"
+ ],
+ "blocked": [
+  "api.kaggle.com",
+  "www.kaggle.com",
+  "huggingface.co",
+  "export.arxiv.org",
+  "api.openalex.org",
+  "oeis.org",
+  "www.erdosproblems.com",
+  "download.pytorch.org",
+  "release.lean-lang.org"
+ ],
+ "headline": "3 reachable, 9 blocked: api.kaggle.com, www.kaggle.com, huggingface.co, export.arxiv.org, api.openalex.org, oeis.org, www.erdosproblems.com, download.pytorch.org, release.lean-lang.org"
+}
