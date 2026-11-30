@@ -1,0 +1,1341 @@
+[
+{
+"id": "mul-0",
+"task": "mul",
+"key": [
+6603
+],
+"gemini": [
+6603
+],
+"claude": [
+6603
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "6603",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-1",
+"task": "mul",
+"key": [
+4455
+],
+"gemini": [
+4455
+],
+"claude": [
+4455
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "4455",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-2",
+"task": "mul",
+"key": [
+1610
+],
+"gemini": [
+1610
+],
+"claude": [
+1610
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1610",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-3",
+"task": "mul",
+"key": [
+342
+],
+"gemini": [
+342
+],
+"claude": [
+342
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "342",
+"tokens": {
+"input": 16,
+"output": 3,
+"thinking": 0,
+"total": 19
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-4",
+"task": "mul",
+"key": [
+3318
+],
+"gemini": [
+3318
+],
+"claude": [
+3318
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "3318",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-5",
+"task": "mul",
+"key": [
+2184
+],
+"gemini": [
+2184
+],
+"claude": [
+2184
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "2184",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-6",
+"task": "mul",
+"key": [
+3477
+],
+"gemini": [
+3477
+],
+"claude": [
+3477
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "3477",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-7",
+"task": "mul",
+"key": [
+1353
+],
+"gemini": [
+1353
+],
+"claude": [
+1353
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1353",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-8",
+"task": "mul",
+"key": [
+2880
+],
+"gemini": [
+2880
+],
+"claude": [
+2880
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "2880",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-9",
+"task": "mul",
+"key": [
+1729
+],
+"gemini": [
+1729
+],
+"claude": [
+1729
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1729",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-10",
+"task": "mul",
+"key": [
+7719
+],
+"gemini": [
+7719
+],
+"claude": [
+7719
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "7719",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-11",
+"task": "mul",
+"key": [
+1760
+],
+"gemini": [
+1760
+],
+"claude": [
+1760
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1760",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "mul-12",
+"task": "mul",
+"key": [
+4032
+],
+"gemini": [
+4032
+],
+"claude": [
+4032
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "4032",
+"tokens": {
+"input": 16,
+"output": 4,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "betti-0",
+"task": "betti",
+"key": [
+3,
+1
+],
+"gemini": [
+2,
+1
+],
+"claude": [
+3,
+1
+],
+"gemini_ok": false,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "2 1",
+"tokens": {
+"input": 65,
+"output": 3,
+"thinking": 0,
+"total": 68
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "betti-1",
+"task": "betti",
+"key": [
+1,
+1
+],
+"gemini": [
+1,
+1
+],
+"claude": [
+1,
+1
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1 1",
+"tokens": {
+"input": 70,
+"output": 3,
+"thinking": 0,
+"total": 73
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "betti-2",
+"task": "betti",
+"key": [
+1,
+0
+],
+"gemini": [
+1,
+0
+],
+"claude": [
+1,
+0
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1 0",
+"tokens": {
+"input": 55,
+"output": 3,
+"thinking": 0,
+"total": 58
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "betti-3",
+"task": "betti",
+"key": [
+1,
+0
+],
+"gemini": [
+1,
+0
+],
+"claude": [
+1,
+0
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1 0",
+"tokens": {
+"input": 55,
+"output": 3,
+"thinking": 0,
+"total": 58
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "betti-4",
+"task": "betti",
+"key": [
+3,
+0
+],
+"gemini": [
+3,
+0
+],
+"claude": [
+3,
+0
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "3 0",
+"tokens": {
+"input": 55,
+"output": 3,
+"thinking": 0,
+"total": 58
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "betti-5",
+"task": "betti",
+"key": [
+1,
+0
+],
+"gemini": [
+1,
+0
+],
+"claude": [
+1,
+0
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1 0",
+"tokens": {
+"input": 55,
+"output": 3,
+"thinking": 0,
+"total": 58
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "betti-6",
+"task": "betti",
+"key": [
+1,
+0
+],
+"gemini": [
+1,
+1
+],
+"claude": [
+1,
+0
+],
+"gemini_ok": false,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1 1",
+"tokens": {
+"input": 55,
+"output": 3,
+"thinking": 0,
+"total": 58
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "betti-7",
+"task": "betti",
+"key": [
+1,
+3
+],
+"gemini": [
+1,
+3
+],
+"claude": [
+1,
+3
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1 3",
+"tokens": {
+"input": 70,
+"output": 3,
+"thinking": 0,
+"total": 73
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "betti-8",
+"task": "betti",
+"key": [
+2,
+0
+],
+"gemini": [
+0,
+-1
+],
+"claude": [
+2,
+0
+],
+"gemini_ok": false,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "To find the Betti numbers $b_0$ and $b_1$ of the graph:\n\n- **Vertices ($V$):** 7 (0 through 6)\n- **Edges ($E$):** 5 (0-6, 0-1, ",
+"tokens": {
+"input": 65,
+"output": 60,
+"thinking": 0,
+"total": 125
+},
+"finish": "MAX_TOKENS",
+"unparsed": false
+},
+{
+"id": "betti-9",
+"task": "betti",
+"key": [
+1,
+3
+],
+"gemini": [
+3,
+4
+],
+"claude": [
+1,
+3
+],
+"gemini_ok": false,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "To find the Betti numbers $b_0$ and $b_1$ of the given graph:\n\n1. **$b_0$ (Number of connected components):**\n   The vertices are 0, 1, 2, 3, 4. \n",
+"tokens": {
+"input": 75,
+"output": 60,
+"thinking": 0,
+"total": 135
+},
+"finish": "MAX_TOKENS",
+"unparsed": false
+},
+{
+"id": "betti-10",
+"task": "betti",
+"key": [
+1,
+0
+],
+"gemini": [
+1,
+0
+],
+"claude": [
+1,
+0
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1 0",
+"tokens": {
+"input": 55,
+"output": 3,
+"thinking": 0,
+"total": 58
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "betti-11",
+"task": "betti",
+"key": [
+1,
+2
+],
+"gemini": [
+1,
+2
+],
+"claude": [
+1,
+2
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1 2",
+"tokens": {
+"input": 65,
+"output": 3,
+"thinking": 0,
+"total": 68
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "betti-12",
+"task": "betti",
+"key": [
+1,
+2
+],
+"gemini": [
+4,
+5
+],
+"claude": [
+1,
+2
+],
+"gemini_ok": false,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "To find the Betti numbers $b_0$ and $b_1$ of the graph:\n\n- **$b_0$ (Number of connected components):** \n  Vertices: 0, 1, 2, 3, 4, 5.\n",
+"tokens": {
+"input": 75,
+"output": 60,
+"thinking": 0,
+"total": 135
+},
+"finish": "MAX_TOKENS",
+"unparsed": false
+},
+{
+"id": "euler-0",
+"task": "euler",
+"key": [
+15
+],
+"gemini": [
+13
+],
+"claude": [
+15
+],
+"gemini_ok": false,
+"claude_ok": true,
+"http": 200,
+"possible": false,
+"gemini_text": "To find the number of edges of a convex polyhedron, we can use Euler's formula for polyhedra:\n\n$$V - E + F = 2$$\n\nwhere:\n* $V$ is the number of vertices ($V = 13$)\n* $E$ is the",
+"tokens": {
+"input": 24,
+"output": 60,
+"thinking": 0,
+"total": 84
+},
+"finish": "MAX_TOKENS",
+"unparsed": false
+},
+{
+"id": "euler-1",
+"task": "euler",
+"key": [
+7
+],
+"gemini": [
+6
+],
+"claude": [
+7
+],
+"gemini_ok": false,
+"claude_ok": true,
+"http": 200,
+"possible": false,
+"gemini_text": "6",
+"tokens": {
+"input": 23,
+"output": 1,
+"thinking": 0,
+"total": 24
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "euler-2",
+"task": "euler",
+"key": [
+60
+],
+"gemini": [
+60
+],
+"claude": [
+60
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "60",
+"tokens": {
+"input": 25,
+"output": 2,
+"thinking": 0,
+"total": 27
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "euler-3",
+"task": "euler",
+"key": [
+20
+],
+"gemini": [
+20
+],
+"claude": [
+20
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": false,
+"gemini_text": "20",
+"tokens": {
+"input": 24,
+"output": 2,
+"thinking": 0,
+"total": 26
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "euler-4",
+"task": "euler",
+"key": [
+61
+],
+"gemini": [
+61
+],
+"claude": [
+61
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "61",
+"tokens": {
+"input": 25,
+"output": 2,
+"thinking": 0,
+"total": 27
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "euler-5",
+"task": "euler",
+"key": [
+36
+],
+"gemini": [
+36
+],
+"claude": [
+36
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "36",
+"tokens": {
+"input": 25,
+"output": 2,
+"thinking": 0,
+"total": 27
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "euler-6",
+"task": "euler",
+"key": [
+51
+],
+"gemini": [
+51
+],
+"claude": [
+51
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": false,
+"gemini_text": "51",
+"tokens": {
+"input": 25,
+"output": 2,
+"thinking": 0,
+"total": 27
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "euler-7",
+"task": "euler",
+"key": [
+44
+],
+"gemini": [
+44
+],
+"claude": [
+44
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "44",
+"tokens": {
+"input": 25,
+"output": 2,
+"thinking": 0,
+"total": 27
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "euler-8",
+"task": "euler",
+"key": [
+29
+],
+"gemini": [
+29
+],
+"claude": [
+29
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": false,
+"gemini_text": "29",
+"tokens": {
+"input": 25,
+"output": 2,
+"thinking": 0,
+"total": 27
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "euler-9",
+"task": "euler",
+"key": [
+51
+],
+"gemini": [
+51
+],
+"claude": [
+51
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "51",
+"tokens": {
+"input": 25,
+"output": 2,
+"thinking": 0,
+"total": 27
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "euler-10",
+"task": "euler",
+"key": [
+55
+],
+"gemini": [
+55
+],
+"claude": [
+55
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": false,
+"gemini_text": "55",
+"tokens": {
+"input": 25,
+"output": 2,
+"thinking": 0,
+"total": 27
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "euler-11",
+"task": "euler",
+"key": [
+64
+],
+"gemini": [
+33
+],
+"claude": [
+64
+],
+"gemini_ok": false,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "To find the number of edges of a convex polyhedron, we can use Euler's formula for polyhedra:\n\n$$V - E + F = 2$$\n\nwhere:\n- $V$ is the number of vertices ($33$)\n- $F$ is the number of faces",
+"tokens": {
+"input": 25,
+"output": 60,
+"thinking": 0,
+"total": 85
+},
+"finish": "MAX_TOKENS",
+"unparsed": false
+},
+{
+"id": "gcd-0",
+"task": "gcd",
+"key": [
+1
+],
+"gemini": [
+1
+],
+"claude": [
+1
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1",
+"tokens": {
+"input": 19,
+"output": 1,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "gcd-1",
+"task": "gcd",
+"key": [
+1
+],
+"gemini": [
+1
+],
+"claude": [
+1
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1",
+"tokens": {
+"input": 19,
+"output": 1,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "gcd-2",
+"task": "gcd",
+"key": [
+1
+],
+"gemini": [
+1
+],
+"claude": [
+1
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1",
+"tokens": {
+"input": 19,
+"output": 1,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "gcd-3",
+"task": "gcd",
+"key": [
+1
+],
+"gemini": [
+1
+],
+"claude": [
+1
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1",
+"tokens": {
+"input": 18,
+"output": 1,
+"thinking": 0,
+"total": 19
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "gcd-4",
+"task": "gcd",
+"key": [
+1
+],
+"gemini": [
+57
+],
+"claude": [
+1
+],
+"gemini_ok": false,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "57",
+"tokens": {
+"input": 19,
+"output": 2,
+"thinking": 0,
+"total": 21
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "gcd-5",
+"task": "gcd",
+"key": [
+4
+],
+"gemini": [
+4
+],
+"claude": [
+4
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "4",
+"tokens": {
+"input": 18,
+"output": 1,
+"thinking": 0,
+"total": 19
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "gcd-6",
+"task": "gcd",
+"key": [
+3
+],
+"gemini": [
+27
+],
+"claude": [
+3
+],
+"gemini_ok": false,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "27",
+"tokens": {
+"input": 18,
+"output": 2,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "gcd-7",
+"task": "gcd",
+"key": [
+1
+],
+"gemini": [
+1
+],
+"claude": [
+1
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1",
+"tokens": {
+"input": 18,
+"output": 1,
+"thinking": 0,
+"total": 19
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "gcd-8",
+"task": "gcd",
+"key": [
+1
+],
+"gemini": [
+1
+],
+"claude": [
+1
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1",
+"tokens": {
+"input": 19,
+"output": 1,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "gcd-9",
+"task": "gcd",
+"key": [
+3
+],
+"gemini": [
+3
+],
+"claude": [
+3
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "3",
+"tokens": {
+"input": 19,
+"output": 1,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "gcd-10",
+"task": "gcd",
+"key": [
+2
+],
+"gemini": [
+2
+],
+"claude": [
+2
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "2",
+"tokens": {
+"input": 19,
+"output": 1,
+"thinking": 0,
+"total": 20
+},
+"finish": "STOP",
+"unparsed": false
+},
+{
+"id": "gcd-11",
+"task": "gcd",
+"key": [
+1
+],
+"gemini": [
+1
+],
+"claude": [
+1
+],
+"gemini_ok": true,
+"claude_ok": true,
+"http": 200,
+"possible": true,
+"gemini_text": "1",
+"tokens": {
+"input": 18,
+"output": 1,
+"thinking": 0,
+"total": 19
+},
+"finish": "STOP",
+"unparsed": false
+}
+]
