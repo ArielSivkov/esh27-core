@@ -94,6 +94,6 @@ items:
       with v1 (the Euler answer key V+F-2 is the same rule for possible and impossible items, so the Euler score
       should move by at most 0.10 in any round)
     success: both runs have 3 rounds, identical promotion decisions, Euler score difference at most 0.10 in every round
-    success_expr: "s.get('rounds') == [3, 3] and s.get('same_promotions') is True and max([abs(x) for x in s.get('euler_delta', [])] or [9]) <= 0.10"
+    success_expr: "s.get('rounds') == [3, 3] and s.get('same_promotions') is True and (s.get('max_abs_euler_delta') if s.get('max_abs_euler_delta') is not None else 9) <= 0.10"
     cmd: [python3, ../seal/compare_frozen.py]
     timeout: 300
