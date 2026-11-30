@@ -12,7 +12,7 @@
  ],
  "cwd": "lab/knowledge-frontier/infra",
  "registered_utc": "2026-11-30T16:15:27Z",
- "status": "registered",
+ "status": "ok",
  "git": {
   "commit": "4f7919d2263c32ea1a90d11d18d5daa90f476669",
   "branch": "claude/infra-lab",
@@ -25,5 +25,131 @@
   "mem_gb": 15.7,
   "gpu": "none"
  },
- "env": {}
+ "env": {},
+ "preregistration": {
+  "committed": true,
+  "pushed": true,
+  "commit": "972a34bac1a2a838f2dccdc611ffc0d9d378bccb"
+ },
+ "started_utc": "2026-11-30T16:15:28Z",
+ "log": {
+  "total_bytes": 2001,
+  "full_sha256": "e61dd5dae2b45eb964e0dc00715261b5d84a534dfb0f01117032d367fa56eb21",
+  "omitted_bytes": 0,
+  "local_copy": "lab/knowledge-frontier/data/runs/20261130T161527Z-gemini-ping-proxy-30-11-da19/log.full.txt",
+  "bytes": 2001,
+  "sha256": "e61dd5dae2b45eb964e0dc00715261b5d84a534dfb0f01117032d367fa56eb21"
+ },
+ "exit_code": 0,
+ "ended_utc": "2026-11-30T16:15:29Z",
+ "wall_s": 0.767,
+ "cpu_user_s": 0.066,
+ "cpu_sys_s": 0.018,
+ "max_rss_mb": 25.0,
+ "tracked_changes": {
+  "files": [
+   "lab/knowledge-frontier/costs/gemini_ledger.jsonl"
+  ],
+  "diff_bytes": 978
+ },
+ "redactions": [],
+ "withheld_files": [],
+ "outputs": [
+  {
+   "path": "outputs/summary.json",
+   "bytes": 2767,
+   "sha256": "970ec52d1a90b6b63ea8b6454a9643331f844c9c84581b653c244612e3b4ff47"
+  }
+ ],
+ "not_committed": [],
+ "summary": {
+  "key_source": "proxy",
+  "models": {
+   "http": 200,
+   "latency_s": 0.244,
+   "n_models": 65,
+   "n_generate": 49,
+   "error": null,
+   "default_available": true,
+   "generate_models": [
+    "models/antigravity-preview-05-2026",
+    "models/antigravity-preview-09-2026",
+    "models/antigravity-preview-latest",
+    "models/deep-research-max-preview-04-2026",
+    "models/deep-research-preview-04-2026",
+    "models/gemini-2.5-computer-use-preview-10-2025",
+    "models/gemini-2.5-flash",
+    "models/gemini-2.5-flash-image",
+    "models/gemini-2.5-flash-lite",
+    "models/gemini-2.5-flash-preview-tts",
+    "models/gemini-2.5-pro",
+    "models/gemini-2.5-pro-preview-tts",
+    "models/gemini-3-flash-preview",
+    "models/gemini-3-pro-image",
+    "models/gemini-3-pro-image-preview",
+    "models/gemini-3.1-flash-image",
+    "models/gemini-3.1-flash-image-preview",
+    "models/gemini-3.1-flash-lite",
+    "models/gemini-3.1-flash-lite-image",
+    "models/gemini-3.1-flash-lite-preview",
+    "models/gemini-3.1-flash-tts-preview",
+    "models/gemini-3.1-pro-preview",
+    "models/gemini-3.1-pro-preview-customtools",
+    "models/gemini-3.5-flash",
+    "models/gemini-3.5-flash-lite",
+    "models/gemini-3.5-transcribe",
+    "models/gemini-3.6-flash",
+    "models/gemini-3.7-flash",
+    "models/gemini-3.8-flash",
+    "models/gemini-3.8-flash-lite-tts",
+    "models/gemini-3.8-flash-tts",
+    "models/gemini-4-argon",
+    "models/gemini-4-carbon",
+    "models/gemini-4-hydrogen",
+    "models/gemini-4-neon",
+    "models/gemini-flash-latest",
+    "models/gemini-flash-lite-latest",
+    "models/gemini-nano-banana-2.1",
+    "models/gemini-omni-1.1-flash",
+    "models/gemini-omni-1.2-flash",
+    "models/gemini-omni-flash-preview",
+    "models/gemini-pro-latest",
+    "models/gemini-robotics-er-2-preview",
+    "models/gemma-4-26b-a4b-it",
+    "models/gemma-4-31b-it",
+    "models/lyria-3-clip-preview",
+    "models/lyria-3-pro-preview",
+    "models/lyria-3.5",
+    "models/nano-banana-pro-preview"
+   ]
+  },
+  "generate": {
+   "http": 200,
+   "model": "gemini-3.5-flash-lite",
+   "latency_s": 0.447,
+   "max_output_tokens": 64,
+   "price_known": false,
+   "price_source": "unverified-from-memory",
+   "price_usd_per_1m": {
+    "input": 1.25,
+    "output": 10.0
+   },
+   "status": "ok",
+   "text": "A prime number is a whole number greater than 1 whose only divisors are 1 and itself.",
+   "text_chars": 85,
+   "finish_reason": "STOP",
+   "model_version": "gemini-3.5-flash-lite",
+   "tokens": {
+    "input": 12,
+    "output": 20,
+    "thinking": 0,
+    "total": 32
+   },
+   "est_cost_usd_paid_tier": 0.000215,
+   "month_spent_usd": 0.574894
+  },
+  "ok": true,
+  "headline": "models HTTP 200 (65 listed); generate gemini-3.5-flash-lite HTTP 200, 85 chars, tokens {'input': 12, 'output': 20, 'thinking': 0, 'total': 32}, est $0.000215 at paid price"
+ },
+ "verdict": "pass"
 }
