@@ -1,0 +1,42 @@
+{
+ "citing_arxiv_works": 25819,
+ "strong_pairs": 27,
+ "triangles": 27,
+ "ratio_median_sample2000": 0.998,
+ "checks": {
+  "cond-mat.stat-mech+physics.bio-ph+quant-ph": {
+   "pairs": [
+    2,
+    54,
+    0
+   ],
+   "obs": 0,
+   "exp": NaN,
+   "ratio": NaN,
+   "pct_lower_in_sample": 0.0
+  },
+  "math.CO+math.NT+math.RT": {
+   "pairs": [
+    38,
+    41,
+    46
+   ],
+   "obs": 0,
+   "exp": 9.8,
+   "ratio": 0.049,
+   "pct_lower_in_sample": 0.0
+  },
+  "physics.bio-ph+q-bio.NC+quant-ph": {
+   "pairs": [
+    0,
+    0,
+    0
+   ],
+   "obs": 0,
+   "exp": NaN,
+   "ratio": NaN,
+   "pct_lower_in_sample": 0.0
+  }
+ },
+ "seconds": 1885
+}
