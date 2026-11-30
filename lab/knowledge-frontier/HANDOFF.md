@@ -76,3 +76,27 @@ Kav put them live as an exception to the freeze; Ariel approved it directly in K
 - The worker esh27-world serves the agent files from commit eb90c53 on branch ccr-c82f544e-jba5ik.
 - To turn them off for one viewer, add ?agents=0. To roll back fully, use worker version c3331acf.
 - When the base commit is updated, merge eb90c53 into twin-world and remove the worker injection.
+
+## Update 30.11 04:45 (after /clear in this same session)
+- All scheduled tasks were off from 24.11 22:35 to 30.11.
+- Ariel decided:
+  - (1) Topology: 4 shifts a day, minimum Claude tokens and maximum cloud compute. If it is heavy, go down to 2.
+  - (2) Funding reminder: yes.
+  - (3) Love experiment "colleague" check: yes.
+  - (4) Re-enable whatever is relevant and update the sessions.
+- Enabled:
+  - Session-2 topology shifts: trig_01UQy63MV9mGREmWi23oJozR, trig_014T9PGrRPMEjyJJ1XNwhFVY, trig_015MHBfsgUKeSTLzcoiM2veQ, trig_01UEvdCm7t8ZhBv4PwtjYBUq.
+  - Funding reminder: trig_01QCPEGhXybZFVQDbgM5b8xa.
+  - Eliezer evening: trig_016YVz62rT78unMGD7s16CwW.
+  - Devorah evening: trig_01Sx5kRoDJfNKss1CdKHkHCx.
+  - World pipeline: trig_018LSxQX9coeXabxkefdtmHe, moved from hourly to every 3h.
+  - Weekly assets map: trig_012E9tsmYEiBejeGvHoFhbXW.
+- Prompts can only be edited from the session they post into. Models·2 was asked to rewrite its shift prompts: cheap gate, Kaggle with 2xT4 via labrun, Gemini for bulk text, no subagents.
+- Not enabled:
+  - Eliezer morning trig_01QPsynLmR78tZ58GvWGfDUL: the permission classifier denied it.
+  - Interior lab trig_01MJvjX8TmNmDtDFdAerutZT and the Neshef meetings: ACCESS_DENIED, trusted device.
+  - Twin engine 3h trig_019Lpa7mqdmjwhCF5jMapLJb and 27news hourly: heavy, waiting for Ariel.
+- New infra session: session_013gymVRUsadjtFv5upqwZNz.
+  - Branch claude/infra-lab, lab/knowledge-frontier/infra/{labrun,kaggle_run,gemini_run}.py.
+  - Kaggle 2xT4 in parallel gives x2.0 throughput.
+  - GEMINI_API_KEY is an env var on "ESH27 Lab research". Better to move it to Network secrets.
