@@ -20,7 +20,7 @@
  ],
  "cwd": "lab/knowledge-frontier/infra",
  "registered_utc": "2026-11-30T02:50:13Z",
- "status": "registered",
+ "status": "ok",
  "git": {
   "commit": "4b4aa8cb381efcab63e4e060ac0a6223d3f466a1",
   "branch": "claude/infra-lab",
@@ -35,5 +35,89 @@
  },
  "env": {
   "LAB_QUEUE_ID": "gpu-probe-a+gpu-probe-b"
- }
+ },
+ "preregistration": {
+  "committed": true,
+  "pushed": true,
+  "commit": "0c9526dbf2976d7017206593e65cee2f92bb9b67"
+ },
+ "started_utc": "2026-11-30T02:50:14Z",
+ "log": {
+  "total_bytes": 2259,
+  "full_sha256": "4f2453f0e2ed4c7e6dd239165fb4b2ad2a6e2a2c7ef51b4945e2691bf8aa6e89",
+  "omitted_bytes": 0,
+  "local_copy": "lab/knowledge-frontier/data/runs/20261130T025013Z-q-gpu-probe-a-gpu-probe-b-98db/log.full.txt",
+  "bytes": 2259,
+  "sha256": "4f2453f0e2ed4c7e6dd239165fb4b2ad2a6e2a2c7ef51b4945e2691bf8aa6e89"
+ },
+ "exit_code": 0,
+ "ended_utc": "2026-11-30T02:52:17Z",
+ "wall_s": 123.137,
+ "cpu_user_s": 0.063,
+ "cpu_sys_s": 0.013,
+ "max_rss_mb": 24.2,
+ "redactions": [],
+ "withheld_files": [],
+ "outputs": [
+  {
+   "path": "outputs/kernel_log.txt",
+   "bytes": 1702,
+   "sha256": "71ddce1e8ffa37d761085cc802140000b43f55734aeb5ed1ed2a0997a079720a"
+  },
+  {
+   "path": "outputs/summary.json",
+   "bytes": 2368,
+   "sha256": "be23f4d5a7c489264c23d044681e04308fef32abb33d3b080ee8196220b0cf78"
+  }
+ ],
+ "not_committed": [],
+ "summary": {
+  "kernel": "arielsivkov/q-gpu-probe-a-gpu-probe-b",
+  "status": "COMPLETE",
+  "wall_s": 122.9,
+  "version": 1,
+  "items": {
+   "gpu-probe-a": {
+    "rc": 0,
+    "wall_s": 78.2,
+    "log_tail": [
+     "SUMMARY_JSON: {\"visible\": \"0\", \"n_visible\": 1, \"device\": \"Tesla T4\", \"tflops\": 22.65}"
+    ],
+    "visible": "0",
+    "n_visible": 1,
+    "device": "Tesla T4",
+    "tflops": 22.65
+   },
+   "gpu-probe-b": {
+    "rc": 0,
+    "wall_s": 78.2,
+    "log_tail": [
+     "SUMMARY_JSON: {\"visible\": \"1\", \"n_visible\": 1, \"device\": \"Tesla T4\", \"tflops\": 23.0}"
+    ],
+    "visible": "1",
+    "n_visible": 1,
+    "device": "Tesla T4",
+    "tflops": 23.0
+   }
+  },
+  "pair_wall_s": 78.2,
+  "log_tail": [
+   "0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.",
+   "0.00s - Debugger warning: It seems that frozen modules are being used, which may",
+   "0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off",
+   "0.00s - to python to disable frozen modules.",
+   "0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.",
+   "setup-done",
+   "SUMMARY_JSON: {\"items\": {\"gpu-probe-a\": {\"rc\": 0, \"wall_s\": 78.2, \"log_tail\": [\"SUMMARY_JSON: {\\\"visible\\\": \\\"0\\\", \\\"n_visible\\\": 1, \\\"device\\\": \\\"Tesla T4\\\", \\\"tflops\\\": 22.65}\"], \"visible\": \"0\", \"n_visible\": 1, \"device\": \"Tesla T4\", \"tflops\": 22.65}, \"gpu-probe-b\": {\"rc\": 0, \"wall_s\": 78.2, \"log_tail\": [\"SUMMARY_JSON: {\\\"visible\\\": \\\"1\\\", \\\"n_visible\\\": 1, \\\"device\\\": \\\"Tesla T4\\\", \\\"tflops\\\": 23.0}\"], \"visible\": \"1\", \"n_visible\": 1, \"device\": \"Tesla T4\", \"tflops\": 23.0}}, \"pair_wall_s\": 78.2}",
+   "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'",
+   "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)",
+   "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'",
+   "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text",
+   "[NbConvertApp] Converting notebook __notebook__.ipynb to notebook",
+   "[NbConvertApp] Writing 5930 bytes to __notebook__.ipynb",
+   "[NbConvertApp] Converting notebook __notebook__.ipynb to html",
+   "[NbConvertApp] Writing 283141 bytes to __results__.html"
+  ]
+ },
+ "verdict": "pass"
 }
