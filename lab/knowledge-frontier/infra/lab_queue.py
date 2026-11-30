@@ -138,6 +138,18 @@ def run_step(step, dry):
     return subprocess.run(cmd, cwd=HERE, env=dict(os.environ, LAB_QUEUE_ID="+".join(it["id"] for it in step))).returncode
 
 
+def save_ledger():
+    """Commit and push the Gemini cost ledger, so the monthly cap survives a lost container."""
+    led = os.path.join(HERE, "..", "costs", "gemini_ledger.jsonl")
+    if os.path.exists(led) and subprocess.run(["git", "status", "--porcelain", led], capture_output=True,
+                                              text=True, cwd=HERE).stdout.strip():
+        subprocess.run(["git", "add", led], cwd=HERE, check=True)
+        msg = "costs: Gemini ledger after queue run (month est. $%s)" % __import__("gemini_run").month_spent()
+        tr = labrun.trailer()
+        subprocess.run(["git", "commit", "-q", "-m", msg + (("\n\n" + tr) if tr else ""), "--", led], cwd=HERE)
+        subprocess.run([sys.executable, os.path.join(HERE, "labrun.py"), "sync"], cwd=HERE)
+
+
 def status(items):
     done = records()
     for it in items:
@@ -172,6 +184,8 @@ def main():
         if a.max and k >= a.max:
             break
         rcs.append(run_step(st, a.dry_run))
+    if not a.dry_run:
+        save_ledger()
     return 0 if all(rc == 0 for rc in rcs) else 1
 
 
