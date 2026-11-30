@@ -74,19 +74,22 @@ const CORS = { "access-control-allow-origin": "*", "content-type": "application/
 
 export default {
   async scheduled(ev, env, ctx) {
-    if (env.ENABLED !== "1" || (await env.KAV.get("off"))) return;
+    try { if (env.ENABLED !== "1" || (await env.KAV.get("off"))) return; }
+    catch (e) { return; }   // מכסת ה-KV היומית של החשבון נגמרה: מדלגים על השעה הזו בלי לקרוס
     const T = await (await fetch(TARGETS_URL, { cf: { cacheTtl: 86400, cacheEverything: true } })).json();
     const now = new Date(ev.scheduledTime || Date.now()).toISOString();
-    let st = JSON.parse((await env.KAV.get("state")) || "null") || initState(T, now);
+    let raw; try { raw = await env.KAV.get("state"); } catch (e) { return; }   // בלי קריאה לא כותבים, כדי לא לדרוס את המצב
+    let st = JSON.parse(raw || "null") || initState(T, now);
     tick(st, T, now);
     if (st.ticks % 24 === 1) { try { likut(st, await (await fetch("https://kav.esh27.com/kav.json")).json(), now); } catch (e) { likut(st, null, now); } }
-    await env.KAV.put("state", JSON.stringify(st));
+    try { await env.KAV.put("state", JSON.stringify(st)); } catch (e) { /* מכסה: השעה הזו לא נשמרת */ }
   },
   async fetch(req, env) {
     const u = new URL(req.url);
     if (req.method !== "GET") return new Response("read only", { status: 405 });
     if (u.pathname === "/state") {
-      const s = await env.KAV.get("state");
+      let s; try { s = await env.KAV.get("state"); }
+      catch (e) { return new Response(JSON.stringify({ ok: false, msg: "האחסון לא זמין כרגע (מכסה יומית). קַו ימשיך כשהמכסה תתחדש." }), { headers: CORS }); }
       if (!s) return new Response(JSON.stringify({ ok: false, msg: "עוד לא עברה שעה ראשונה" }), { headers: CORS });
       const st = JSON.parse(s); delete st.visited;
       return new Response(JSON.stringify({ ok: true, enabled: env.ENABLED === "1", ...st, log: st.log.slice(-40) }), { headers: CORS });
