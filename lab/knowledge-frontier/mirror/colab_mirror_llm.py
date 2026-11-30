@@ -84,7 +84,7 @@ def tri(nn,lab):
                         "rank_in_math_only":mo.index(r)+1,"math_only_of":len(mo)})
     rat=np.array([r[5] for r in rows])
     return {"strong_pairs":len(strong),"triangles_testable":len(rows),"ratio_median":round(float(np.median(rat)),3) if len(rat) else None,"mathCO_NT_RT":chk},rows
-def analyse(E,g):
+def analyse(E,g,do_tri=True):
     nn=knn(E,K); Z=centers(E,y); S=cosm(Z); pur=float((y[nn]==y[:,None]).mean())
     shuf=max(float((ys[nn]==ys[:,None]).mean()) for ys in (g.permutation(y) for _ in range(20)))
     idc=[twonn(E[y==c]) for c in range(C)]; ctl=[twonn(E[g.choice(N,NPER,replace=False)]) for _ in range(50)]
@@ -94,7 +94,7 @@ def analyse(E,g):
         phs={"real":pr,"shuffle_h1_total_max":round(max(sh),4),"gauss_h1_total_mean":round(float(np.mean(ga)),4),"gauss_h1_total_p95":round(float(np.quantile(ga,.95)),4),
              "frac_gauss_ge_real":float(np.mean([v>=pr["h1_total"] for v in ga]))}
     except Exception as e: phs={"error":repr(e)[:200]}
-    ts,rows=tri(nn,y)
+    ts,rows=tri(nn,y) if do_tri else ({"skipped":"non-primary layer"},[])
     return S,idc,rows,{"knn_purity":round(pur,4),"shuffle_max":round(shuf,4),"H1_pass":pur>shuf,
         "intrinsic_dim_median":round(float(np.median(idc)),2),"intrinsic_dim_range":[round(min(idc),2),round(max(idc),2)],
         "control_dim_median":round(float(np.median(ctl)),2),"control_dim_range":[round(min(ctl),2),round(max(ctl),2)],"ph":phs,"triangles":ts}
@@ -104,7 +104,7 @@ if dev=="cuda": SUM["gpu"]=torch.cuda.get_device_name(0)
 def save():
     json.dump(OUT,open(OUTP,"w")); json.dump(SUM,open(OUTP.replace(".json","_summary.json"),"w"))
 def record(key,E):
-    S,idc,rows,s=analyse(E,np.random.default_rng(SEED)); OUT["maps"][key]=np.round(S,4).tolist(); OUT["idim"][key]=[round(v,3) for v in idc]
+    S,idc,rows,s=analyse(E,np.random.default_rng(SEED),do_tri=("@" not in key or key.endswith(f"@{PRIMARY}"))); OUT["maps"][key]=np.round(S,4).tolist(); OUT["idim"][key]=[round(v,3) for v in idc]
     OUT["tri_rows"][key]=rows; SUM["maps"][key]=s; save(); log("done",key,s["knn_purity"],s["shuffle_max"])
 from sentence_transformers import SentenceTransformer
 for name in EMB:
