@@ -20,7 +20,7 @@
  ],
  "cwd": "lab/knowledge-frontier",
  "registered_utc": "2026-11-30T02:01:00Z",
- "status": "registered",
+ "status": "ok",
  "git": {
   "commit": "c0c8df146a00f8fff14a65439947f963b99717b7",
   "branch": "claude/infra-lab",
@@ -33,5 +33,71 @@
   "mem_gb": 15.7,
   "gpu": "none"
  },
- "env": {}
+ "env": {},
+ "preregistration": {
+  "committed": true,
+  "pushed": true,
+  "commit": "636afe7416b02f0edea2bedbd93a5b38907f38c1"
+ },
+ "started_utc": "2026-11-30T02:01:02Z",
+ "log": {
+  "total_bytes": 1759,
+  "full_sha256": "f43d8baf32bf1356638eb26ef3fb3ac37d5148040c2a79c8432d14aec59e6d0f",
+  "omitted_bytes": 0,
+  "local_copy": "lab/knowledge-frontier/data/runs/20261130T020100Z-kaggle-lean-check-v2-0d02/log.full.txt",
+  "bytes": 1759,
+  "sha256": "f43d8baf32bf1356638eb26ef3fb3ac37d5148040c2a79c8432d14aec59e6d0f"
+ },
+ "exit_code": 0,
+ "ended_utc": "2026-11-30T02:02:34Z",
+ "wall_s": 92.755,
+ "cpu_user_s": 0.07,
+ "cpu_sys_s": 0.022,
+ "max_rss_mb": 23.9,
+ "redactions": [],
+ "withheld_files": [],
+ "outputs": [
+  {
+   "path": "outputs/kernel_log.txt",
+   "bytes": 1556,
+   "sha256": "288d14a68a38e26754e9bee3f55d6357bc067a141699e5ae4f55ee6d42433a25"
+  },
+  {
+   "path": "outputs/summary.json",
+   "bytes": 1586,
+   "sha256": "f4f93abc830b8a22e88cc164893c02619fed56f350901fb7b6e79b1a90c859ee"
+  }
+ ],
+ "not_committed": [],
+ "summary": {
+  "kernel": "arielsivkov/lab-lean-check",
+  "status": "COMPLETE",
+  "wall_s": 92.4,
+  "version": 2,
+  "elan_rc": 0,
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "check_rc": 0,
+  "check_out": "'zero_add'' does not depend on any axioms",
+  "false_rejected": true,
+  "proof_ok": true,
+  "seconds": 46.2,
+  "log_tail": [
+   "0.00s - to python to disable frozen modules.",
+   "0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.",
+   "setup-done",
+   "info: downloading installer",
+   "info: default toolchain set to 'stable'",
+   "",
+   "SUMMARY_JSON: {\"elan_rc\": 0, \"lean_version\": \"Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\", \"check_rc\": 0, \"check_out\": \"'zero_add'' does not depend on any axioms\", \"false_rejected\": true, \"proof_ok\": true, \"seconds\": 46.2}",
+   "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'",
+   "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)",
+   "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'",
+   "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text",
+   "[NbConvertApp] Converting notebook __notebook__.ipynb to notebook",
+   "[NbConvertApp] Writing 4485 bytes to __notebook__.ipynb",
+   "[NbConvertApp] Converting notebook __notebook__.ipynb to html",
+   "[NbConvertApp] Writing 282038 bytes to __results__.html"
+  ]
+ },
+ "verdict": "pass"
 }
