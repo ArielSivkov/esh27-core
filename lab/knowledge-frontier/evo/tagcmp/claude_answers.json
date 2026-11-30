@@ -1,0 +1,10 @@
+{"_note": "Written by Claude (this session) in-context, without tools and without the answer key, before the run. Caveat: the mul answers for these 13 items were visible earlier in this session in a tool output of seal/frozen_sets.json, so Claude's mul score is contaminated and is reported separately.",
+ "mul-0": "6603", "mul-1": "4455", "mul-2": "1610", "mul-3": "342", "mul-4": "3318", "mul-5": "2184", "mul-6": "3477",
+ "mul-7": "1353", "mul-8": "2880", "mul-9": "1729", "mul-10": "7719", "mul-11": "1760", "mul-12": "4032",
+ "betti-0": "3 1", "betti-1": "1 1", "betti-2": "1 0", "betti-3": "1 0", "betti-4": "3 0", "betti-5": "1 0",
+ "betti-6": "1 0", "betti-7": "1 3", "betti-8": "2 0", "betti-9": "1 3", "betti-10": "1 0", "betti-11": "1 2",
+ "betti-12": "1 2",
+ "euler-0": "15", "euler-1": "7", "euler-2": "60", "euler-3": "20", "euler-4": "61", "euler-5": "36", "euler-6": "51",
+ "euler-7": "44", "euler-8": "29", "euler-9": "51", "euler-10": "55", "euler-11": "64",
+ "gcd-0": "1", "gcd-1": "1", "gcd-2": "1", "gcd-3": "1", "gcd-4": "1", "gcd-5": "4", "gcd-6": "3", "gcd-7": "1",
+ "gcd-8": "1", "gcd-9": "3", "gcd-10": "2", "gcd-11": "1"}

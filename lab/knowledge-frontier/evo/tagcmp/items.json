@@ -1,0 +1,252 @@
+[
+{
+"id": "mul-0",
+"task": "mul",
+"prompt": "What is 93*71? Reply with only the number."
+},
+{
+"id": "mul-1",
+"task": "mul",
+"prompt": "What is 99*45? Reply with only the number."
+},
+{
+"id": "mul-2",
+"task": "mul",
+"prompt": "What is 46*35? Reply with only the number."
+},
+{
+"id": "mul-3",
+"task": "mul",
+"prompt": "What is 19*18? Reply with only the number."
+},
+{
+"id": "mul-4",
+"task": "mul",
+"prompt": "What is 42*79? Reply with only the number."
+},
+{
+"id": "mul-5",
+"task": "mul",
+"prompt": "What is 52*42? Reply with only the number."
+},
+{
+"id": "mul-6",
+"task": "mul",
+"prompt": "What is 57*61? Reply with only the number."
+},
+{
+"id": "mul-7",
+"task": "mul",
+"prompt": "What is 33*41? Reply with only the number."
+},
+{
+"id": "mul-8",
+"task": "mul",
+"prompt": "What is 40*72? Reply with only the number."
+},
+{
+"id": "mul-9",
+"task": "mul",
+"prompt": "What is 19*91? Reply with only the number."
+},
+{
+"id": "mul-10",
+"task": "mul",
+"prompt": "What is 83*93? Reply with only the number."
+},
+{
+"id": "mul-11",
+"task": "mul",
+"prompt": "What is 20*88? Reply with only the number."
+},
+{
+"id": "mul-12",
+"task": "mul",
+"prompt": "What is 64*63? Reply with only the number."
+},
+{
+"id": "betti-0",
+"task": "betti",
+"prompt": "A graph has vertices 0..6 and edges 2-5, 1-5, 1-2, 3-5, 0-5. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-1",
+"task": "betti",
+"prompt": "A graph has vertices 0..5 and edges 2-5, 0-1, 0-4, 0-2, 1-4, 2-3. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-2",
+"task": "betti",
+"prompt": "A graph has vertices 0..3 and edges 1-2, 0-3, 1-3. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-3",
+"task": "betti",
+"prompt": "A graph has vertices 0..3 and edges 0-1, 1-2, 2-3. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-4",
+"task": "betti",
+"prompt": "A graph has vertices 0..5 and edges 0-3, 3-4, 1-5. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-5",
+"task": "betti",
+"prompt": "A graph has vertices 0..3 and edges 1-2, 0-1, 2-3. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-6",
+"task": "betti",
+"prompt": "A graph has vertices 0..3 and edges 0-3, 1-3, 0-2. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-7",
+"task": "betti",
+"prompt": "A graph has vertices 0..3 and edges 1-3, 2-3, 1-2, 0-2, 0-3, 0-1. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-8",
+"task": "betti",
+"prompt": "A graph has vertices 0..6 and edges 0-6, 0-1, 2-3, 1-3, 3-5. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-9",
+"task": "betti",
+"prompt": "A graph has vertices 0..4 and edges 1-3, 1-4, 2-3, 0-3, 0-1, 0-2, 3-4. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-10",
+"task": "betti",
+"prompt": "A graph has vertices 0..3 and edges 0-1, 1-3, 1-2. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-11",
+"task": "betti",
+"prompt": "A graph has vertices 0..3 and edges 0-1, 0-2, 0-3, 1-2, 1-3. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "betti-12",
+"task": "betti",
+"prompt": "A graph has vertices 0..5 and edges 1-5, 4-5, 1-3, 1-2, 2-3, 0-2, 1-4. Give its Betti numbers b0 (connected components) and b1 (independent cycles). Reply with only two numbers: b0 b1."
+},
+{
+"id": "euler-0",
+"task": "euler",
+"prompt": "A convex polyhedron has 13 vertices and 4 faces. How many edges? Reply with only the number."
+},
+{
+"id": "euler-1",
+"task": "euler",
+"prompt": "A convex polyhedron has 4 vertices and 5 faces. How many edges? Reply with only the number."
+},
+{
+"id": "euler-2",
+"task": "euler",
+"prompt": "A convex polyhedron has 39 vertices and 23 faces. How many edges? Reply with only the number."
+},
+{
+"id": "euler-3",
+"task": "euler",
+"prompt": "A convex polyhedron has 8 vertices and 14 faces. How many edges? Reply with only the number."
+},
+{
+"id": "euler-4",
+"task": "euler",
+"prompt": "A convex polyhedron has 35 vertices and 28 faces. How many edges? Reply with only the number."
+},
+{
+"id": "euler-5",
+"task": "euler",
+"prompt": "A convex polyhedron has 16 vertices and 22 faces. How many edges? Reply with only the number."
+},
+{
+"id": "euler-6",
+"task": "euler",
+"prompt": "A convex polyhedron has 37 vertices and 16 faces. How many edges? Reply with only the number."
+},
+{
+"id": "euler-7",
+"task": "euler",
+"prompt": "A convex polyhedron has 23 vertices and 23 faces. How many edges? Reply with only the number."
+},
+{
+"id": "euler-8",
+"task": "euler",
+"prompt": "A convex polyhedron has 20 vertices and 11 faces. How many edges? Reply with only the number."
+},
+{
+"id": "euler-9",
+"task": "euler",
+"prompt": "A convex polyhedron has 29 vertices and 24 faces. How many edges? Reply with only the number."
+},
+{
+"id": "euler-10",
+"task": "euler",
+"prompt": "A convex polyhedron has 40 vertices and 17 faces. How many edges? Reply with only the number."
+},
+{
+"id": "euler-11",
+"task": "euler",
+"prompt": "A convex polyhedron has 33 vertices and 33 faces. How many edges? Reply with only the number."
+},
+{
+"id": "gcd-0",
+"task": "gcd",
+"prompt": "What is gcd(135,239)? Reply with only the number."
+},
+{
+"id": "gcd-1",
+"task": "gcd",
+"prompt": "What is gcd(147,290)? Reply with only the number."
+},
+{
+"id": "gcd-2",
+"task": "gcd",
+"prompt": "What is gcd(396,151)? Reply with only the number."
+},
+{
+"id": "gcd-3",
+"task": "gcd",
+"prompt": "What is gcd(26,137)? Reply with only the number."
+},
+{
+"id": "gcd-4",
+"task": "gcd",
+"prompt": "What is gcd(329,381)? Reply with only the number."
+},
+{
+"id": "gcd-5",
+"task": "gcd",
+"prompt": "What is gcd(80,236)? Reply with only the number."
+},
+{
+"id": "gcd-6",
+"task": "gcd",
+"prompt": "What is gcd(27,375)? Reply with only the number."
+},
+{
+"id": "gcd-7",
+"task": "gcd",
+"prompt": "What is gcd(77,314)? Reply with only the number."
+},
+{
+"id": "gcd-8",
+"task": "gcd",
+"prompt": "What is gcd(160,137)? Reply with only the number."
+},
+{
+"id": "gcd-9",
+"task": "gcd",
+"prompt": "What is gcd(153,246)? Reply with only the number."
+},
+{
+"id": "gcd-10",
+"task": "gcd",
+"prompt": "What is gcd(282,134)? Reply with only the number."
+},
+{
+"id": "gcd-11",
+"task": "gcd",
+"prompt": "What is gcd(274,93)? Reply with only the number."
+}
+]
