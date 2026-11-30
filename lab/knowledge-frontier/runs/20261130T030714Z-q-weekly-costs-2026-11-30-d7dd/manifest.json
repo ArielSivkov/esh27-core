@@ -1,0 +1,30 @@
+{
+ "schema": 2,
+ "run_id": "20261130T030714Z-q-weekly-costs-2026-11-30-d7dd",
+ "name": "q-weekly-costs-2026-11-30",
+ "hypothesis": "The weekly report can be built from records alone: every run this week has a GPU-hour and Gemini cost line, and the month's Gemini estimate stays far below the 307 ILS cap (under 1%)",
+ "success_criterion": "report covers at least the 9 runs of 30.11 and the month's cap share is below 1%",
+ "success_expr": "s.get('runs', 0) >= 9 and len(s.get('per_run', [])) == s.get('runs') and s.get('cap_share_upper', 1) < 0.01",
+ "command": [
+  "python3",
+  "weekly_costs.py"
+ ],
+ "cwd": "lab/knowledge-frontier/infra",
+ "registered_utc": "2026-11-30T03:07:14Z",
+ "status": "registered",
+ "git": {
+  "commit": "ba9e854032d60c865676c339c6676486359683f4",
+  "branch": "claude/infra-lab",
+  "modified_tracked_files": 0
+ },
+ "machine": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "mem_gb": 15.7,
+  "gpu": "none"
+ },
+ "env": {
+  "LAB_QUEUE_ID": "weekly-costs-2026-11-30"
+ }
+}
