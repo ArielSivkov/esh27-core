@@ -20,7 +20,7 @@
  ],
  "cwd": "lab/knowledge-frontier/infra",
  "registered_utc": "2026-11-30T03:14:27Z",
- "status": "registered",
+ "status": "ok",
  "git": {
   "commit": "673aa9c2c764059f628a248f365b3613c4bee79c",
   "branch": "claude/infra-lab",
@@ -35,5 +35,118 @@
  },
  "env": {
   "LAB_QUEUE_ID": "evo-r4-v2"
- }
+ },
+ "preregistration": {
+  "committed": true,
+  "pushed": true,
+  "commit": "b5b4b2245d5b50157f9aef251212a3ff9fe44e8d"
+ },
+ "started_utc": "2026-11-30T03:14:28Z",
+ "log": {
+  "total_bytes": 2391,
+  "full_sha256": "ee472991cf3dc0e4ab85bc5553cdbba477c9e53b2e033ca464a6abb0e1232098",
+  "omitted_bytes": 0,
+  "local_copy": "lab/knowledge-frontier/data/runs/20261130T031427Z-q-evo-r4-v2-38bf/log.full.txt",
+  "bytes": 2391,
+  "sha256": "ee472991cf3dc0e4ab85bc5553cdbba477c9e53b2e033ca464a6abb0e1232098"
+ },
+ "exit_code": 0,
+ "ended_utc": "2026-11-30T03:16:08Z",
+ "wall_s": 100.09,
+ "cpu_user_s": 31.462,
+ "cpu_sys_s": 0.158,
+ "max_rss_mb": 25.2,
+ "redactions": [],
+ "withheld_files": [],
+ "outputs": [
+  {
+   "path": "outputs/best.py",
+   "bytes": 3742,
+   "sha256": "443b7f11949179fa163de95beac622d4bfba03f0395243a8dbbcca0933baa905"
+  },
+  {
+   "path": "outputs/candidates.jsonl",
+   "bytes": 103289,
+   "sha256": "ad936ae9c1b948c4af1553760dfcf877b1c437ad4d1ef08821d7d7fcf100e7c4"
+  },
+  {
+   "path": "outputs/summary.json",
+   "bytes": 1238,
+   "sha256": "90b6fab3c06e84d083cbad8188e3b55549b6feb3eae2de94e02fd68cd9ff3c77"
+  }
+ ],
+ "not_committed": [],
+ "summary": {
+  "target": "Erdos #3 / A003003 r_4(n)",
+  "model": "gemini-3.5-flash-lite",
+  "eval_n": [
+   20,
+   40,
+   60,
+   80,
+   100,
+   120,
+   142,
+   200,
+   300
+  ],
+  "calls": 27,
+  "candidates": 27,
+  "valid": 25,
+  "distinct_valid_not_seed": 11,
+  "stop": "max_usd",
+  "feedback": true,
+  "guard_overrides": {
+   "GEMINI_MAX_USD_PER_CALL": "0.03",
+   "GEMINI_CALLER": "evo"
+  },
+  "invalid_reasons": [
+   "contains a 4-term AP at n=20"
+  ],
+  "seed": {
+   "score": 0.8807,
+   "matches": 1,
+   "sizes": {
+    "20": 12,
+    "40": 19,
+    "60": 27,
+    "80": 32,
+    "100": 38,
+    "120": 44,
+    "142": 47,
+    "200": 65,
+    "300": 86
+   }
+  },
+  "best": {
+   "gen": 15,
+   "score": 0.953,
+   "matches": 1,
+   "sizes": {
+    "20": 12,
+    "40": 21,
+    "60": 29,
+    "80": 35,
+    "100": 41,
+    "120": 48,
+    "142": 54,
+    "200": 69,
+    "300": 91
+   },
+   "beyond": {
+    "200": 69,
+    "300": 91
+   }
+  },
+  "improved_on_seed": true,
+  "est_usd_paid_tier": 0.407134,
+  "price_source": "unverified-from-memory (unknown model: max price)",
+  "wall_h": 0.0278,
+  "gpu_h": 0.0,
+  "distinct_valid_per_usd": 27.0,
+  "distinct_valid_per_hour": 395.9,
+  "month_spent_usd": 0.574679,
+  "headline": "25/27 valid (11 distinct, not seed); best score 0.953 (seed 0.8807), matches 1/7; est $0.407134; stop=max_usd"
+ },
+ "verdict": "pass"
 }

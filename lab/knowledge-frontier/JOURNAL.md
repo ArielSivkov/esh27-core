@@ -34,3 +34,4 @@
 | 2026-11-30T03:05:59Z | `20261130T030557Z-q-tagcmp-50-max64-35bb` | ok | 22.3s | fail | נדחף | Gemini's 3 empty/short answers in tagcmp-50 came from the 16-token ou… | Gemini 42/50, Claude 50/50 (no-mul: Gemini 0.784, Claude 1.0); est $0… |
 | 2026-11-30T03:07:16Z | `20261130T030714Z-q-weekly-costs-2026-11-30-d7dd` | ok | 0.1s | pass | נדחף | The weekly report can be built from records alone: every run this wee… | week 2026-11-30: 13 runs; Kaggle GPU <= 0.415 h of 30; Gemini 120 cal… |
 | 2026-11-30T03:14:02Z | `20261130T031400Z-q-tagcmp-50-v3-5443` | ok | 22.5s | fail | נדחף | After the red-team fixes (last-k parser ignoring the b0/b1 labels, ra… | Gemini 40/50, Claude 50/50 (no-mul: Gemini 0.73, Claude 1.0); est $0.… |
+| 2026-11-30T03:14:28Z | `20261130T031427Z-q-evo-r4-v2-38bf` | ok | 100.1s | pass | נדחף | Telling the model why recent candidates were rejected (feedback) and … | 25/27 valid (11 distinct, not seed); best score 0.953 (seed 0.8807), … |
