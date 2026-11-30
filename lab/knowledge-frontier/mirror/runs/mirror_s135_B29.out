@@ -1,0 +1,2 @@
+SaveKernel 429 {"error": "{\"error\":{\"code\":429,\"message\":\"Too many requests\",\"status\":\"RESOURCE_EXHAUSTED\"}}"}
+{"status": "push_failed", "http": 429, "detail": "{'error': '{\"error\":{\"code\":429,\"message\":\"Too many requests\",\"status\":\"RESOURCE_EXHAUSTED\"}}'}"}
