@@ -1,0 +1,38 @@
+{
+ "schema": 2,
+ "run_id": "20261130T020302Z-seal-2xt4-parallel-throughput-aa6e",
+ "name": "seal 2xT4 parallel throughput",
+ "hypothesis": "Two independent SEAL runs (Qwen2.5-1.5B, 3 rounds) on two T4s at once finish in about the same wall time as one run alone, so throughput rises about 2x",
+ "success_criterion": "both parallel runs complete and throughput speedup (2 x solo time / parallel time) is at least 1.8",
+ "success_expr": "s.get('gpus',0)>=2 and 'mean_final' in s.get('parA',{}) and 'mean_final' in s.get('parB',{}) and s.get('speedup_throughput',0)>=1.8",
+ "command": [
+  ".venv/bin/python",
+  "-I",
+  "infra/kaggle_run.py",
+  "run",
+  "--slug",
+  "lab-seal-2gpu",
+  "--script",
+  "infra/kaggle_jobs/seal_2gpu.py",
+  "--gpu",
+  "--internet",
+  "--timeout",
+  "3900"
+ ],
+ "cwd": "lab/knowledge-frontier",
+ "registered_utc": "2026-11-30T02:03:02Z",
+ "status": "registered",
+ "git": {
+  "commit": "19855dca2814233ae9e88b67b77db95cc8165827",
+  "branch": "claude/infra-lab",
+  "modified_tracked_files": 0
+ },
+ "machine": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "mem_gb": 15.7,
+  "gpu": "none"
+ },
+ "env": {}
+}
