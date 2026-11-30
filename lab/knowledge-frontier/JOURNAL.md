@@ -31,3 +31,4 @@
 | 2026-11-30T02:49:32Z | `20261130T024929Z-q-evo-r4-pilot-a4f9` | ok | 38.8s | fail | נדחף | gemini-3.5-flash-lite, mutating the best programs, writes valid 4-AP-… | 7/20 valid; best score 0.8807 (seed 0.8807), matches 1/7; est $0.1518… |
 | 2026-11-30T02:50:14Z | `20261130T025013Z-q-gpu-probe-a-gpu-probe-b-98db` | ok | 123.1s | pass | נדחף | [gpu-probe-a] a job in a queue pair sees exactly one T4 (its own card… |  |
 | 2026-11-30T03:01:44Z | `20261130T030142Z-q-tagcmp-50-0e2b` | ok | 21.6s | fail | נדחף | On 50 items with a computational key (SEAL frozen test: 13 mul, 13 be… | Gemini 40/50, Claude 50/50 (no-mul: Gemini 0.73, Claude 1.0); est $0.… |
+| 2026-11-30T03:05:59Z | `20261130T030557Z-q-tagcmp-50-max64-35bb` | ok | 22.3s | fail | נדחף | Gemini's 3 empty/short answers in tagcmp-50 came from the 16-token ou… | Gemini 42/50, Claude 50/50 (no-mul: Gemini 0.784, Claude 1.0); est $0… |

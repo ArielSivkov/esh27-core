@@ -13,7 +13,7 @@
  ],
  "cwd": "lab/knowledge-frontier/infra",
  "registered_utc": "2026-11-30T03:05:57Z",
- "status": "registered",
+ "status": "ok",
  "git": {
   "commit": "075ce75e691fbdd19da982f9bcc947d4e7efefc3",
   "branch": "claude/infra-lab",
@@ -28,5 +28,97 @@
  },
  "env": {
   "LAB_QUEUE_ID": "tagcmp-50-max64"
- }
+ },
+ "preregistration": {
+  "committed": true,
+  "pushed": true,
+  "commit": "7c71c6590809d06c1c8a0a32325fe70826c90ba2"
+ },
+ "started_utc": "2026-11-30T03:05:59Z",
+ "log": {
+  "total_bytes": 754,
+  "full_sha256": "a06749ccc23e12e490b37e0277b89dc7ad0e28caadda431307f8db33a96a3fa1",
+  "omitted_bytes": 0,
+  "local_copy": "lab/knowledge-frontier/data/runs/20261130T030557Z-q-tagcmp-50-max64-35bb/log.full.txt",
+  "bytes": 754,
+  "sha256": "a06749ccc23e12e490b37e0277b89dc7ad0e28caadda431307f8db33a96a3fa1"
+ },
+ "exit_code": 0,
+ "ended_utc": "2026-11-30T03:06:21Z",
+ "wall_s": 22.266,
+ "cpu_user_s": 0.247,
+ "cpu_sys_s": 0.047,
+ "max_rss_mb": 24.8,
+ "tracked_changes": {
+  "files": [
+   "lab/knowledge-frontier/costs/gemini_ledger.jsonl"
+  ],
+  "diff_bytes": 9598
+ },
+ "redactions": [],
+ "withheld_files": [],
+ "outputs": [
+  {
+   "path": "outputs/rows.json",
+   "bytes": 12326,
+   "sha256": "7bea220bbb44b9362f7d080b98470f59e93f898c30ec8eb8ac976e4da2cd9f4a"
+  },
+  {
+   "path": "outputs/summary.json",
+   "bytes": 855,
+   "sha256": "e6e2bf79e3719394b8f045d55c01dc1649229743f5c8fb1ee0ffbf9ad7c162b4"
+  }
+ ],
+ "not_committed": [],
+ "summary": {
+  "model": "gemini-3.5-flash-lite",
+  "n": 50,
+  "stop": null,
+  "gemini_acc": 0.84,
+  "claude_acc": 1.0,
+  "gemini_acc_no_mul": 0.784,
+  "claude_acc_no_mul": 1.0,
+  "by_task": {
+   "mul": {
+    "n": 13,
+    "gemini": 13,
+    "claude": 13
+   },
+   "betti": {
+    "n": 13,
+    "gemini": 8,
+    "claude": 13
+   },
+   "euler": {
+    "n": 12,
+    "gemini": 11,
+    "claude": 12
+   },
+   "gcd": {
+    "n": 12,
+    "gemini": 10,
+    "claude": 12
+   }
+  },
+  "gemini_wrong": [
+   "betti-0",
+   "betti-1",
+   "betti-6",
+   "betti-8",
+   "betti-12",
+   "euler-1",
+   "gcd-4",
+   "gcd-6"
+  ],
+  "claude_wrong": [],
+  "est_usd_paid_tier": 0.006058,
+  "price_source": "unverified (unknown model: max price)",
+  "wall_s": 22.2,
+  "max_out": 64,
+  "n_unparsed": 0,
+  "n_max_tokens": 5,
+  "claude_mul_contaminated": true,
+  "headline": "Gemini 42/50, Claude 50/50 (no-mul: Gemini 0.784, Claude 1.0); est $0.006058"
+ },
+ "verdict": "fail"
 }
