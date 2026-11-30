@@ -11,7 +11,7 @@
  ],
  "cwd": "lab/knowledge-frontier/infra",
  "registered_utc": "2026-11-30T16:17:33Z",
- "status": "registered",
+ "status": "ok",
  "git": {
   "commit": "5b75b1add3f46aa80109c7bb4d6dcff362c3571b",
   "branch": "claude/infra-lab",
@@ -26,5 +26,227 @@
  },
  "env": {
   "LAB_QUEUE_ID": "weekly-costs-2026-11-30-v2"
- }
+ },
+ "preregistration": {
+  "committed": true,
+  "pushed": true,
+  "commit": "240473073aeb177aff50c8861e5b943ca57a8bc7"
+ },
+ "started_utc": "2026-11-30T16:17:35Z",
+ "log": {
+  "total_bytes": 428,
+  "full_sha256": "60e0ec35df0819360fbb1ac13fe3b4276d93100a180ace84cd43fa9a5adff047",
+  "omitted_bytes": 0,
+  "local_copy": "lab/knowledge-frontier/data/runs/20261130T161733Z-q-weekly-costs-2026-11-30-v2-fee0/log.full.txt",
+  "bytes": 428,
+  "sha256": "60e0ec35df0819360fbb1ac13fe3b4276d93100a180ace84cd43fa9a5adff047"
+ },
+ "exit_code": 0,
+ "ended_utc": "2026-11-30T16:17:35Z",
+ "wall_s": 0.081,
+ "cpu_user_s": 0.062,
+ "cpu_sys_s": 0.016,
+ "max_rss_mb": 20.4,
+ "tracked_changes": {
+  "files": [
+   "lab/knowledge-frontier/costs/weekly_2026-11-30.md"
+  ],
+  "diff_bytes": 2531
+ },
+ "redactions": [],
+ "withheld_files": [],
+ "outputs": [
+  {
+   "path": "outputs/summary.json",
+   "bytes": 4333,
+   "sha256": "1b6e2c0ff9854c43a0863d4013cbd7a810c3fa92545d2c7c44ca02a1cbd7b943"
+  },
+  {
+   "path": "outputs/weekly_2026-11-30.md",
+   "bytes": 2509,
+   "sha256": "faef46c11deed3a83520443b955562f282f540943dd97b3c710d188ad33ea039"
+  }
+ ],
+ "not_committed": [],
+ "summary": {
+  "week_start": "2026-11-30",
+  "runs": 17,
+  "kaggle_gpu_h_upper": 0.415,
+  "kaggle_gpu_h_quota": 30.0,
+  "kaggle_gpu_share_upper": 0.0138,
+  "gemini_calls_week": 198,
+  "gemini_tokens_week": {
+   "in": 95419,
+   "out": 45562
+  },
+  "gemini_usd_week_upper": 0.142531,
+  "gemini_usd_month_upper": 0.142531,
+  "ils_per_usd_assumed": 4.0,
+  "gemini_ils_month_upper": 0.57,
+  "cap_ils_month": 307.0,
+  "cap_share_upper": 0.001857,
+  "credit_ils": 484.94,
+  "credit_left_ils_lower": 484.37,
+  "prices_verified": {
+   "gemini-3.5-flash-lite": "https://aistudio.google.com/docs/pricing (2026-11-30)"
+  },
+  "claude_tokens": "not measured from this session",
+  "per_run": [
+   {
+    "run_id": "20261130T013829Z-host-probe-30-11-9e3c",
+    "verdict": "fail",
+    "status": "ok",
+    "wall_s": 0.529,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 0,
+    "gemini_usd_upper": 0
+   },
+   {
+    "run_id": "20261130T015852Z-kaggle-api-ping-30-11-4454",
+    "verdict": "pass",
+    "status": "ok",
+    "wall_s": 0.232,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 0,
+    "gemini_usd_upper": 0
+   },
+   {
+    "run_id": "20261130T015912Z-kaggle-lean-check-c240",
+    "verdict": "fail",
+    "status": "ok",
+    "wall_s": 92.906,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 0,
+    "gemini_usd_upper": 0
+   },
+   {
+    "run_id": "20261130T020100Z-kaggle-lean-check-v2-0d02",
+    "verdict": "pass",
+    "status": "ok",
+    "wall_s": 92.755,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 0,
+    "gemini_usd_upper": 0
+   },
+   {
+    "run_id": "20261130T020302Z-seal-2xt4-parallel-throughput-aa6e",
+    "verdict": "pass",
+    "status": "ok",
+    "wall_s": 1370.063,
+    "kaggle_gpu_h_upper": 0.3806,
+    "gemini_calls": 0,
+    "gemini_usd_upper": 0
+   },
+   {
+    "run_id": "20261130T023339Z-gemini-ping-30-11-4b7e",
+    "verdict": "fail",
+    "status": "failed",
+    "wall_s": 0.334,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 0,
+    "gemini_usd_upper": 0
+   },
+   {
+    "run_id": "20261130T023356Z-gemini-ping-v2-30-11-62fb",
+    "verdict": "pass",
+    "status": "ok",
+    "wall_s": 0.75,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 0,
+    "gemini_usd_upper": 0
+   },
+   {
+    "run_id": "20261130T023828Z-gemini-ping-30-11-b-a975",
+    "verdict": "pass",
+    "status": "ok",
+    "wall_s": 0.666,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 0,
+    "gemini_usd_upper": 0
+   },
+   {
+    "run_id": "20261130T023838Z-kaggle-api-ping-30-11-b-e901",
+    "verdict": "pass",
+    "status": "ok",
+    "wall_s": 0.166,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 0,
+    "gemini_usd_upper": 0
+   },
+   {
+    "run_id": "20261130T024929Z-q-evo-r4-pilot-a4f9",
+    "verdict": "fail",
+    "status": "ok",
+    "wall_s": 38.833,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 20,
+    "gemini_usd_upper": 0.151842
+   },
+   {
+    "run_id": "20261130T025013Z-q-gpu-probe-a-gpu-probe-b-98db",
+    "verdict": "pass",
+    "status": "ok",
+    "wall_s": 123.137,
+    "kaggle_gpu_h_upper": 0.0342,
+    "gemini_calls": 0,
+    "gemini_usd_upper": 0
+   },
+   {
+    "run_id": "20261130T030142Z-q-tagcmp-50-0e2b",
+    "verdict": "fail",
+    "status": "ok",
+    "wall_s": 21.615,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 50,
+    "gemini_usd_upper": 0.003577
+   },
+   {
+    "run_id": "20261130T030557Z-q-tagcmp-50-max64-35bb",
+    "verdict": "fail",
+    "status": "ok",
+    "wall_s": 22.266,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 50,
+    "gemini_usd_upper": 0.006058
+   },
+   {
+    "run_id": "20261130T030714Z-q-weekly-costs-2026-11-30-d7dd",
+    "verdict": "pass",
+    "status": "ok",
+    "wall_s": 0.068,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 0,
+    "gemini_usd_upper": 0
+   },
+   {
+    "run_id": "20261130T031400Z-q-tagcmp-50-v3-5443",
+    "verdict": "fail",
+    "status": "ok",
+    "wall_s": 22.461,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 51,
+    "gemini_usd_upper": 0.011104
+   },
+   {
+    "run_id": "20261130T031427Z-q-evo-r4-v2-38bf",
+    "verdict": "pass",
+    "status": "ok",
+    "wall_s": 100.09,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 27,
+    "gemini_usd_upper": 0.407134
+   },
+   {
+    "run_id": "20261130T161527Z-gemini-ping-proxy-30-11-da19",
+    "verdict": "pass",
+    "status": "ok",
+    "wall_s": 0.767,
+    "kaggle_gpu_h_upper": 0.0,
+    "gemini_calls": 1,
+    "gemini_usd_upper": 0.000215
+   }
+  ],
+  "headline": "week 2026-11-30: 17 runs; Kaggle GPU <= 0.415 h of 30; Gemini 198 calls <= $0.142531 (month <= 0.57 ILS of 307 cap)"
+ },
+ "verdict": "pass"
 }
