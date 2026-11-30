@@ -1,0 +1,26 @@
+# Experiment queue (read by infra/lab_queue.py). Hypothesis and criterion are written here BEFORE the run;
+# labrun commits them before the command starts. Items run in order; kaggle_gpu items are paired on one T4x2
+# machine (GPU 0 / GPU 1). An item with a run record is done, pass or fail; add "retry: true" to run it again.
+# success_expr uses labrun's syntax: s (summary.json), rc (exit code), wall_s.
+items:
+  - id: evo-r4-pilot
+    hypothesis: >-
+      gemini-3.5-flash-lite, mutating the best programs, writes valid 4-AP-free constructions for A003003
+      (Erdos #3): at least 5 of 20 candidates pass the checker and the best beats the greedy seed (score 0.8807)
+    success: at least 5 valid candidates and best score above the seed
+    success_expr: "s.get('valid', 0) >= 5 and s.get('improved_on_seed') is True"
+    cmd: [env, GEMINI_MAX_USD_PER_CALL=0.03, python3, ../evo/evo.py, --calls, "20", --max-out, "1500",
+          --max-usd, "0.30"]
+    timeout: 1800
+  - id: gpu-probe-a
+    hypothesis: a job in a queue pair sees exactly one T4 (its own card)
+    success: one visible GPU, a T4, nonzero throughput
+    success_expr: "s.get('n_visible') == 1 and 'T4' in (s.get('device') or '') and s.get('tflops', 0) > 0"
+    kaggle_gpu: kaggle_jobs/gpu_probe.py
+    timeout: 1500
+  - id: gpu-probe-b
+    hypothesis: the second job of the pair runs at the same time on the other T4
+    success: one visible GPU, a T4, nonzero throughput
+    success_expr: "s.get('n_visible') == 1 and 'T4' in (s.get('device') or '') and s.get('tflops', 0) > 0"
+    kaggle_gpu: kaggle_jobs/gpu_probe.py
+    timeout: 1500

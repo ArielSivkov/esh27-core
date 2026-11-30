@@ -12,6 +12,10 @@ estimated cost at paid-tier list prices (PRICES below; the free tier costs nothi
 
 Spending guard: a call whose worst-case cost (prompt estimate + max output tokens at list price) exceeds
 $GEMINI_MAX_USD_PER_CALL (default 0.001) is refused before it is sent.
+Monthly cap: every sent call is appended to costs/gemini_ledger.jsonl (tokens and estimated USD, no text, no key).
+A call is refused when this month's estimated total would pass GEMINI_STOP_FRACTION (default 0.9) of the monthly
+cap of GEMINI_MONTHLY_CAP_ILS (default 307) converted at GEMINI_ILS_PER_USD (default 4.0, deliberately high so the
+cap in USD is low). Estimates use the price table below, so they are only as good as that table.
 """
 import argparse, json, os, sys, time, urllib.error, urllib.request
 
@@ -29,6 +33,10 @@ PRICES = {
     "gemini-2.5-flash": (0.30, 2.50),
     "gemini-2.5-pro": (1.25, 10.00),
 }
+LEDGER = os.environ.get("GEMINI_LEDGER", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                      "costs", "gemini_ledger.jsonl"))
+CAP_USD = float(os.environ.get("GEMINI_MONTHLY_CAP_ILS", "307")) / float(os.environ.get("GEMINI_ILS_PER_USD", "4.0"))
+STOP_FRACTION = float(os.environ.get("GEMINI_STOP_FRACTION", "0.9"))
 DEFAULT_MODEL = "gemini-3.5-flash-lite"  # 2.5-flash-lite is closed to new users (404, run gemini-ping-30-11)
 
 
@@ -76,6 +84,26 @@ def price(model):
     return max(PRICES.values(), key=lambda p: p[1]), False
 
 
+def month_spent(month=None):
+    month = month or time.strftime("%Y-%m", time.gmtime())
+    total = 0.0
+    if os.path.exists(LEDGER):
+        for line in open(LEDGER):
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            if e.get("ts", "").startswith(month):
+                total += float(e.get("est_usd", 0))
+    return round(total, 6)
+
+
+def ledger_add(entry):
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    with open(LEDGER, "a") as f:
+        f.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **entry}) + "\n")
+
+
 def list_models():
     models, token, code, lat = [], None, None, 0.0
     for _ in range(10):
@@ -92,14 +120,24 @@ def list_models():
     return code, models, round(lat, 3), None
 
 
-def generate(model, prompt, max_out):
+def generate(model, prompt, max_out, keep_text=False, temperature=0):
     (pin, pout), known = price(model)
     worst = (len(prompt) / 2 * pin + max_out * pout) / 1e6  # ~2 chars/token is a pessimistic prompt estimate
     if worst > MAX_USD:
         return {"status": "refused_budget", "model": model, "worst_case_usd": round(worst, 6), "limit_usd": MAX_USD}
+    spent = month_spent()
+    if spent + worst > STOP_FRACTION * CAP_USD:
+        return {"status": "refused_monthly_cap", "model": model, "month_spent_usd": spent,
+                "stop_at_usd": round(STOP_FRACTION * CAP_USD, 4)}
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"maxOutputTokens": max_out, "temperature": 0}}
+            "generationConfig": {"maxOutputTokens": max_out, "temperature": temperature}}
     code, d, lat = call(f"models/{model}:generateContent", body)
+    u = d.get("usageMetadata", {}) if code == 200 else {}
+    est = round((u.get("promptTokenCount", 0) * pin + (u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0))
+                 * pout) / 1e6, 8)
+    ledger_add({"model": model, "http": code, "tokens_in": u.get("promptTokenCount", 0),
+                "tokens_out": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0), "est_usd": est,
+                "price_known": known, "caller": os.environ.get("GEMINI_CALLER", "cli")})
     r = {"http": code, "model": model, "latency_s": lat, "max_output_tokens": max_out, "price_known": known,
          "price_source": "unverified-from-memory",
          "price_usd_per_1m": {"input": pin, "output": pout}}
@@ -108,13 +146,14 @@ def generate(model, prompt, max_out):
         return r
     cands = d.get("candidates") or [{}]
     text = "".join(p.get("text", "") for p in (cands[0].get("content") or {}).get("parts", []))
-    u = d.get("usageMetadata", {})
     tin, tout = u.get("promptTokenCount", 0), u.get("candidatesTokenCount", 0)
     tthink = u.get("thoughtsTokenCount", 0)  # thinking tokens are billed as output
     r.update(status="ok", text=text[:500], text_chars=len(text), finish_reason=cands[0].get("finishReason"),
              model_version=d.get("modelVersion"), tokens={"input": tin, "output": tout, "thinking": tthink,
                                                           "total": u.get("totalTokenCount")},
-             est_cost_usd_paid_tier=round((tin * pin + (tout + tthink) * pout) / 1e6, 8))
+             est_cost_usd_paid_tier=est, month_spent_usd=round(spent + est, 6))
+    if keep_text:
+        r["text_full"] = text
     return r
 
 
