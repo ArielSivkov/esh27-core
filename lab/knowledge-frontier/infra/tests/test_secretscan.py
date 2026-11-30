@@ -18,6 +18,7 @@ POSITIVE = {
     "huggingface-token": J(["h", "f_", rnd(34)]),
     "anthropic-key": J(["sk-", "ant-", rnd(40)]),
     "google-api-key": J(["AI", "za", rnd(35)]),
+    "google-auth-key": J(["AQ", ".", rnd(50, string.ascii_letters + string.digits + "_-")]),
     "aws-access-key": J(["AK", "IA", rnd(16, string.ascii_uppercase + string.digits)]),
     "kaggle-json-key": J(['{"username": "u", "ke', 'y": "', rnd(32, "0123456789abcdef"), '"}']),
     "kaggle-env-key": J(["KAGGLE", "_KEY=", rnd(32, "0123456789abcdef")]),
@@ -35,6 +36,19 @@ NEGATIVE = [
     '{"key": "not-a-hex-key"}', "sha256 62dc5c5cbec42ae8fc2e91a2f640e99af1260494f885ae7b173c347b4ed6fa1a",
     "loss 0.523 step 0523456789x", "@property def x(self): pass", "npm i @scope/pkg@1.2.3",
 ]
+
+
+class TestEnvValues(unittest.TestCase):
+    def test_exact_env_value_redacted_in_any_context(self):
+        fake = rnd(41, string.ascii_letters + string.digits + "._-")
+        old = os.environ.get("GEMINI_API_KEY")
+        os.environ["GEMINI_API_KEY"] = fake
+        try:
+            for t in (fake, '{"key": "%s"}' % fake, "x-goog-api-key: " + fake, "a" + fake + "b"):
+                self.assertNotIn(fake, secretscan.safe(t))
+        finally:
+            if old is None: os.environ.pop("GEMINI_API_KEY")
+            else: os.environ["GEMINI_API_KEY"] = old
 
 
 class TestScanner(unittest.TestCase):

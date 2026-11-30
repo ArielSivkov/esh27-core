@@ -36,6 +36,7 @@ SECRET = [
     ("anthropic-key", re.compile(r"(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\-]{20,}")),
     ("openai-key", re.compile(r"(?<![A-Za-z0-9])sk-(?:proj-|svcacct-)?[A-Za-z0-9_\-]{32,}")),
     ("google-api-key", re.compile(r"(?<![A-Za-z0-9])AIza[0-9A-Za-z_\-]{35}")),
+    ("google-auth-key", re.compile(r"(?<![A-Za-z0-9])AQ\.[A-Za-z0-9_\-]{40,}")),  # newer Gemini/Google API key format
     ("google-oauth-secret", re.compile(r"(?<![A-Za-z0-9])GOCSPX-[A-Za-z0-9_\-]{20,}")),
     ("aws-access-key", re.compile(r"(?<![A-Za-z0-9])(?:AKIA|ASIA)[0-9A-Z]{16}(?![A-Za-z0-9])")),
     ("aws-secret-key", re.compile(r"(?i)aws_secret_access_key['\"]?\s*[:=]\s*['\"]?([A-Za-z0-9/+=]{40})(?![A-Za-z0-9/+=])")),
@@ -86,6 +87,16 @@ EMAIL_ALLOW = re.compile(r"(?i)^(?:git|noreply|no-reply|do-not-reply|donotreply)
 PLACEHOLDER = re.compile(r"(?i)^(?:proxy|redacted|changeme|example|placeholder|dummy|test|xxx|your|<|\$\{|\$\(|\$[a-z_]|\*\*\*|%\()")
 
 
+# Secrets held in this environment's variables: their exact values are redacted wherever they appear, whatever
+# their format. Only the values are compared in memory; nothing about them is printed or stored.
+SECRET_ENV = ("GEMINI_API_KEY", "GOOGLE_API_KEY", "KAGGLE_KEY", "KAGGLE_API_TOKEN", "HF_TOKEN",
+              "HUGGING_FACE_HUB_TOKEN", "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GITHUB_TOKEN", "GH_TOKEN")
+
+
+def _env_values():
+    return [v for v in (os.environ.get(k, "").strip() for k in SECRET_ENV) if len(v) >= 12]
+
+
 def _digest(value):
     return hashlib.sha256(value.encode("utf-8", "surrogateescape")).hexdigest()[:16]
 
@@ -129,6 +140,11 @@ def find(text, allow=frozenset()):
         if (kind, _digest(text[s:e])) not in allow:
             hits.append((s, e, text.count("\n", 0, s) + 1, kind, cat))
 
+    for v in _env_values():
+        i = text.find(v)
+        while i != -1:
+            add("env-secret-value", "secret", i, i + len(v))
+            i = text.find(v, i + len(v))
     for kind, rx in SECRET:
         for m in rx.finditer(text):
             g = [i for i in range(1, (rx.groups or 0) + 1) if m.group(i) is not None and kind not in ("private-key",)]
