@@ -29,7 +29,7 @@ PRICES = {
     "gemini-2.5-flash": (0.30, 2.50),
     "gemini-2.5-pro": (1.25, 10.00),
 }
-DEFAULT_MODEL = "gemini-2.5-flash-lite"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"  # 2.5-flash-lite is closed to new users (404, run gemini-ping-30-11)
 
 
 class NoKey(SystemExit):
