@@ -1,0 +1,39 @@
+{
+ "kernel": "arielsivkov/lab-seal-2gpu",
+ "status": "COMPLETE",
+ "wall_s": 1369.8,
+ "version": 1,
+ "gpus": 2,
+ "solo_s": 650.1,
+ "solo": {
+  "mean_final": 0.491,
+  "rounds": 3
+ },
+ "parallel_s": 649.2,
+ "parA": {
+  "mean_final": 0.5,
+  "rounds": 3
+ },
+ "parB": {
+  "mean_final": 0.497,
+  "rounds": 3
+ },
+ "speedup_throughput": 2.003,
+ "log_tail": [
+  "",
+  "Fetching 10 files: 100%|██████████| 10/10 [00:18<00:00,  1.82s/it]",
+  "",
+  "",
+  "Fetching 10 files: 100%|██████████| 10/10 [00:18<00:00,  1.82s/it]",
+  "solo 650.1",
+  "SUMMARY_JSON: {\"gpus\": 2, \"solo_s\": 650.1, \"solo\": {\"mean_final\": 0.491, \"rounds\": 3}, \"parallel_s\": 649.2, \"parA\": {\"mean_final\": 0.5, \"rounds\": 3}, \"parB\": {\"mean_final\": 0.497, \"rounds\": 3}, \"speedup_throughput\": 2.003}",
+  "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'",
+  "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)",
+  "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'",
+  "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text",
+  "[NbConvertApp] Converting notebook __notebook__.ipynb to notebook",
+  "[NbConvertApp] Writing 14181 bytes to __notebook__.ipynb",
+  "[NbConvertApp] Converting notebook __notebook__.ipynb to html",
+  "[NbConvertApp] Writing 296133 bytes to __results__.html"
+ ]
+}

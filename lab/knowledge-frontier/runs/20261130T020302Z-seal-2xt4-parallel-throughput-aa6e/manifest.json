@@ -21,7 +21,7 @@
  ],
  "cwd": "lab/knowledge-frontier",
  "registered_utc": "2026-11-30T02:03:02Z",
- "status": "registered",
+ "status": "ok",
  "git": {
   "commit": "19855dca2814233ae9e88b67b77db95cc8165827",
   "branch": "claude/infra-lab",
@@ -34,5 +34,80 @@
   "mem_gb": 15.7,
   "gpu": "none"
  },
- "env": {}
+ "env": {},
+ "preregistration": {
+  "committed": true,
+  "pushed": true,
+  "commit": "d5aad65e00148e4249da8da62db80eb76759748e"
+ },
+ "started_utc": "2026-11-30T02:03:04Z",
+ "log": {
+  "total_bytes": 2315,
+  "full_sha256": "d5872cc86dc3dde7cbd37a97ecbe5dda9516933255576c916585476e498ea55f",
+  "omitted_bytes": 0,
+  "local_copy": "lab/knowledge-frontier/data/runs/20261130T020302Z-seal-2xt4-parallel-throughput-aa6e/log.full.txt",
+  "bytes": 2315,
+  "sha256": "d5872cc86dc3dde7cbd37a97ecbe5dda9516933255576c916585476e498ea55f"
+ },
+ "exit_code": 0,
+ "ended_utc": "2026-11-30T02:25:54Z",
+ "wall_s": 1370.063,
+ "cpu_user_s": 0.22,
+ "cpu_sys_s": 0.03,
+ "max_rss_mb": 23.9,
+ "redactions": [],
+ "withheld_files": [],
+ "outputs": [
+  {
+   "path": "outputs/kernel_log.txt",
+   "bytes": 2785,
+   "sha256": "f12316ff9351af29357bc1876090d19a4cdf8f76ab9d0a699c93ee701a3d930c"
+  },
+  {
+   "path": "outputs/summary.json",
+   "bytes": 1451,
+   "sha256": "7c99a06bc84af101b4528d066f2a7c9c9b3b41091b6cf8864742641a409b788a"
+  }
+ ],
+ "not_committed": [],
+ "summary": {
+  "kernel": "arielsivkov/lab-seal-2gpu",
+  "status": "COMPLETE",
+  "wall_s": 1369.8,
+  "version": 1,
+  "gpus": 2,
+  "solo_s": 650.1,
+  "solo": {
+   "mean_final": 0.491,
+   "rounds": 3
+  },
+  "parallel_s": 649.2,
+  "parA": {
+   "mean_final": 0.5,
+   "rounds": 3
+  },
+  "parB": {
+   "mean_final": 0.497,
+   "rounds": 3
+  },
+  "speedup_throughput": 2.003,
+  "log_tail": [
+   "",
+   "Fetching 10 files: 100%|██████████| 10/10 [00:18<00:00,  1.82s/it]",
+   "",
+   "",
+   "Fetching 10 files: 100%|██████████| 10/10 [00:18<00:00,  1.82s/it]",
+   "solo 650.1",
+   "SUMMARY_JSON: {\"gpus\": 2, \"solo_s\": 650.1, \"solo\": {\"mean_final\": 0.491, \"rounds\": 3}, \"parallel_s\": 649.2, \"parA\": {\"mean_final\": 0.5, \"rounds\": 3}, \"parB\": {\"mean_final\": 0.497, \"rounds\": 3}, \"speedup_throughput\": 2.003}",
+   "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'",
+   "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)",
+   "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'",
+   "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text",
+   "[NbConvertApp] Converting notebook __notebook__.ipynb to notebook",
+   "[NbConvertApp] Writing 14181 bytes to __notebook__.ipynb",
+   "[NbConvertApp] Converting notebook __notebook__.ipynb to html",
+   "[NbConvertApp] Writing 296133 bytes to __results__.html"
+  ]
+ },
+ "verdict": "pass"
 }
