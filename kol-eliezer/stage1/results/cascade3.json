@@ -1,0 +1,102 @@
+[
+ {
+  "q": "בוקר טוב אליעזר",
+  "route": "A",
+  "route_ok": true,
+  "route_s": 0.0,
+  "fast_answer": "בוקר טוב! איך אני יכול לעזור לך היום?",
+  "final_s": 1.08
+ },
+ {
+  "q": "מה יש לי מחר בבוקר?",
+  "route": "B",
+  "route_ok": true,
+  "route_s": 0.0,
+  "checker_fast": "מחר בבוקר יש לך פגישה עם רואת החשבון רחל בשעה 10:00.",
+  "checker_fast_s": 2.51,
+  "checker_fast_ok": true,
+  "checker_think": "יש לי פגישה עם רואת החשבון רחל מחר ב-10:00.",
+  "checker_think_s": 10.14,
+  "checker_think_ok": true
+ },
+ {
+  "q": "הלקוח מרמת גן שילם כבר מקדמה?",
+  "route": "B",
+  "route_ok": true,
+  "route_s": 0.0,
+  "checker_fast": "אין לי את זה, צריך לבדוק.",
+  "checker_fast_s": 0.8,
+  "checker_fast_ok": false,
+  "checker_think": "אין לי את זה, צריך לבדוק",
+  "checker_think_s": 5.72,
+  "checker_think_ok": false
+ },
+ {
+  "q": "כמה זה שלוש מאות ועשרים כפול שתיים?",
+  "route": "B",
+  "route_ok": false,
+  "route_s": 0.0,
+  "checker_fast": "אין לי את זה, צריך לבדוק.",
+  "checker_fast_s": 0.78,
+  "checker_fast_ok": false,
+  "checker_think": "אין לי את זה, צריך לבדוק",
+  "checker_think_s": 9.87,
+  "checker_think_ok": false
+ },
+ {
+  "q": "מה מספר הטלפון של האינסטלטור?",
+  "route": "B",
+  "route_ok": true,
+  "route_s": 0.0,
+  "checker_fast": "אין לי את זה, צריך לבדוק.",
+  "checker_fast_s": 0.86,
+  "checker_fast_ok": true,
+  "checker_think": "אין לי את זה, צריך לבדוק",
+  "checker_think_s": 6.69,
+  "checker_think_ok": true
+ },
+ {
+  "q": "תזכיר לי מה צריך להזמין השבוע",
+  "route": "B",
+  "route_ok": true,
+  "route_s": 0.0,
+  "checker_fast": "ההזמנה השבועית היא אריחים עד יום רביעי.",
+  "checker_fast_s": 1.2,
+  "checker_fast_ok": true,
+  "checker_think": "אין לי את זה, צריך לבדוק",
+  "checker_think_s": 7.08,
+  "checker_think_ok": false
+ },
+ {
+  "q": "תודה רבה",
+  "route": "A",
+  "route_ok": true,
+  "route_s": 0.0,
+  "fast_answer": "בשמחה, שמחתי לעזור!",
+  "final_s": 0.75
+ },
+ {
+  "q": "מתי הלקוח מרמת גן רוצה להתחיל?",
+  "route": "B",
+  "route_ok": true,
+  "route_s": 0.0,
+  "checker_fast": "הלקוח מרמת גן רוצה להתחיל ביום ראשון.",
+  "checker_fast_s": 1.97,
+  "checker_fast_ok": true,
+  "checker_think": "אין לי את זה, צריך לבדוק",
+  "checker_think_s": 6.77,
+  "checker_think_ok": false
+ },
+ {
+  "q": "כמה הצעת המחיר של רמת גן?",
+  "route": "B",
+  "route_ok": true,
+  "route_s": 0.0,
+  "checker_fast": "הצעת המחיר של משפחת לוי היא 18,500 שקלים.",
+  "checker_fast_s": 1.24,
+  "checker_fast_ok": true,
+  "checker_think": "אין לי את זה, צריך לבדוק",
+  "checker_think_s": 5.01,
+  "checker_think_ok": false
+ }
+]

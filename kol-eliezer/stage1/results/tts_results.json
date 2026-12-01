@@ -1,0 +1,44 @@
+[
+ {
+  "voice": "daniel",
+  "n": 1,
+  "load_s": 10.51,
+  "gen_s": 1.82,
+  "audio_s": 4.18
+ },
+ {
+  "voice": "daniel",
+  "n": 2,
+  "load_s": 10.51,
+  "gen_s": 2.27,
+  "audio_s": 6.13
+ },
+ {
+  "voice": "daniel",
+  "n": 3,
+  "load_s": 10.51,
+  "gen_s": 1.92,
+  "audio_s": 5.02
+ },
+ {
+  "voice": "noa",
+  "n": 1,
+  "load_s": 1.06,
+  "gen_s": 1.95,
+  "audio_s": 4.18
+ },
+ {
+  "voice": "noa",
+  "n": 2,
+  "load_s": 1.06,
+  "gen_s": 2.64,
+  "audio_s": 6.2
+ },
+ {
+  "voice": "noa",
+  "n": 3,
+  "load_s": 1.06,
+  "gen_s": 2.22,
+  "audio_s": 5.09
+ }
+]
