@@ -116,14 +116,26 @@ def inline(s):
     return s
 
 def md_to_html(md):
-    out, para, lst = [], [], None
+    out, para, lst, tbl = [], [], None, []
+    def cells(row): return [c.strip() for c in row.strip().strip("|").split("|")]
     def flush():
-        nonlocal para, lst
+        nonlocal para, lst, tbl
         if para: out.append("<p>" + inline(" ".join(para)) + "</p>"); para = []
         if lst: out.append(f"<{lst[0]}>" + "".join(f"<li>{inline(i)}</li>" for i in lst[1]) + f"</{lst[0]}>"); lst = None
+        if tbl:
+            rows = [cells(r) for r in tbl if not re.match(r"^\|?[\s:|-]+\|?$", r)]
+            head = len(tbl) > 1 and re.match(r"^\|?[\s:|-]+\|?$", tbl[1])
+            h = "<thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in rows[0]) + "</tr></thead>" if head and rows else ""
+            b = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in (rows[1:] if h else rows))
+            out.append(f'<div class="tw"><table>{h}<tbody>{b}</tbody></table></div>'); tbl = []
     for line in md.replace("\r", "").split("\n"):
         l = line.strip()
         if not l: flush(); continue
+        if l.startswith("|"):
+            if not tbl: flush()
+            tbl.append(l); continue
+        if tbl: flush()
+        if re.match(r"^(-{3,}|\*{3,}|_{3,})$", l): flush(); out.append("<hr>"); continue
         m = re.match(r"^(#{1,6})\s+(.*)$", l)
         if m:
             flush(); lv = min(6, max(2, len(m.group(1))))
@@ -149,6 +161,7 @@ header{border-bottom:3px solid var(--acc);padding-top:12px}header .brand{font-we
 nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:6px 0 10px}.mut{color:var(--mut);font-size:14px}
 .card{border-bottom:1px solid var(--line);padding:12px 0}.card h2{font-size:20px;margin:0 0 4px;line-height:1.35}.card h2 a{color:var(--fg);text-decoration:none}
 article h1{font-size:30px;line-height:1.25;margin:16px 0 6px}.lead{font-size:19px;color:var(--mut)}blockquote{border-inline-start:3px solid var(--line);margin:0;padding-inline-start:12px}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px;margin:12px 0}th,td{border:1px solid var(--line);padding:4px 8px;text-align:start}hr{border:0;border-top:1px solid var(--line)}
 footer{border-top:1px solid var(--line);margin-top:32px;padding-block:16px;font-size:13px;color:var(--mut)}.notice{font-size:12px;color:var(--mut)}"""
 
 def iso_utc(d):

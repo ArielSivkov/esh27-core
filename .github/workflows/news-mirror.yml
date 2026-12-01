@@ -1,0 +1,50 @@
+# 27news static mirror: daily KV export (~1,000 reads) -> static build -> GitHub Pages.
+# Runs only from the default branch (schedule/workflow_dispatch), so it is inert until merged to main.
+# Needs (Ariel's decisions, see news-mirror/FAILOVER.md):
+#   - secret CF_API_TOKEN: Cloudflare API token with ONLY "Account > Workers KV Storage > Read"
+#   - Settings > Pages > Source: "GitHub Actions"
+#   - optional variable DEPLOY_CF_PAGES=true + secret CF_PAGES_TOKEN (Pages:Edit) to also refresh the
+#     standby Cloudflare Pages project esh27-news (path A in FAILOVER.md)
+name: news-mirror
+on:
+  schedule:
+    - cron: "23 0 * * *"   # 00:23 UTC, right after the daily KV quota reset; once a day at most
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: news-mirror
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Test generator
+        run: python3 news-mirror/tests/test_build.py
+      - name: Export KV (1 list pass + bulk reads, capped at 1,500 reads)
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python3 news-mirror/export_kv.py export.json --max-reads 1500
+      - name: Build (fails if per-language counts differ from index:map)
+        run: python3 news-mirror/build.py export.json site --strict
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - name: Refresh standby Cloudflare Pages project (optional)
+        if: ${{ vars.DEPLOY_CF_PAGES == 'true' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAGES_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 24237d9868ac0320442397c1001076ea
+        run: npx --yes wrangler@3 pages deploy site --project-name esh27-news --branch main --commit-dirty=true
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
