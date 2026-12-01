@@ -30,16 +30,16 @@ p { margin:0; font-size:13px; color:var(--muted); line-height:1.55; max-width:65
   <h1>המוח של דה וינצ'י: תמונה אחת → בניין בתלת-ממד</h1>
   <div id="tabs"></div>
   <div class="row"><img id="src" alt="התמונה שממנה נבנה המודל" width="96" height="144"><div class="nums" id="nums"></div></div>
-  <p>TripoSR (MIT, פתוח) בונה גוף תלת-ממדי מתמונה אחת שצולמה בתוך העולם התאום. הצורה נראית נכון, אבל הגובה מנופח: על 21 בניינים, רק 4 היו בטווח השגיאה שנקבע מראש (3 מ' או 20%). כרגע המודל טוב לציור הצורה, לא למדידה.</p>
+  <p>TripoSR (MIT, פתוח) בונה גוף תלת-ממדי מתמונה אחת שצולמה בתוך העולם התאום. אחרי תיקון באג שלי במדידה (חילקתי בעומק במקום ברוחב): 11 מתוך 21 בניינים בטווח שנקבע מראש (3 מ' או 20%), שגיאה חציונית 3.2 מ'. זה עדיין לא עובר, ולא טוב יותר מחישוב פשוט על תמונה. בניסוי D1 ראינו שהגובה במודל הוא בעיקר העתקה של פרופורציות התמונה. במגדלים הוא נכשל קשות: מגדל של 100 מ' יוצא 42 מ'.</p>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (() => {
   'use strict';
   const B = [
-    { key: 'f2', label: 'בית 2 קומות', obj: 'f2.obj', img: 'A_2_w1187559062.jpg', h: 6.0, est: 9.4 },
-    { key: 'f4', label: 'בלוק 4 קומות', obj: 'f4.obj', img: 'A_4_w551310228.jpg', h: 13.0, est: 35.1 },
-    { key: 'f30', label: 'מגדל 30 קומות', obj: 'f30.obj', img: 'A_30_w1013192689.jpg', h: 100.0, est: 79.0 },
+    { key: 'f2', label: 'בית 2 קומות', obj: 'f2.obj', img: 'A_2_w1187559062.jpg', h: 6.0, est: 8.3 },
+    { key: 'f4', label: 'בלוק 4 קומות', obj: 'f4.obj', img: 'A_4_w551310228.jpg', h: 13.0, est: 18.2 },
+    { key: 'f30', label: 'מגדל 30 קומות', obj: 'f30.obj', img: 'A_30_w1013192689.jpg', h: 100.0, est: 42.2 },
   ];
   const cv = document.getElementById('c'), stage = document.getElementById('stage');
   const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
