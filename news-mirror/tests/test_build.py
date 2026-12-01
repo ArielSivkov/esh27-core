@@ -28,5 +28,7 @@ sm = open(os.path.join(out, "sitemap-en.xml")).read()
 res.append(ok(sm.count("/en/article/") == 2, "en sitemap has 2 articles"))
 idx = open(os.path.join(out, "index.html"), encoding="utf-8").read()
 res.append(ok(idx.index("test-one") < idx.index("test-two") < idx.index("test-three"), "home sorted newest first"))
+import subprocess
+res.append(ok(subprocess.run(["grep","-rl","SECRET-DRAFT",out]).returncode==1, "pending: drafts never reach the site"))
 print(f"{sum(res)}/{len(res)} passed")
 sys.exit(0 if all(res) else 1)

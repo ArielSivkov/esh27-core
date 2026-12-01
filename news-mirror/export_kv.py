@@ -37,7 +37,7 @@ def main():
         keys += [k["name"] for k in r["result"]]
         cursor = (r.get("result_info") or {}).get("cursor") or ""
         if not cursor: break
-    keys = sorted(set(keys))
+    keys = sorted(set(k for k in keys if k.startswith("art:")))  # never pending: (unapproved sensitive drafts)
     if len(keys) + 1 > a.max_reads:
         sys.exit(f"{len(keys)} keys > --max-reads {a.max_reads}; refusing to spend the read quota")
     docs = {}

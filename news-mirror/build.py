@@ -91,7 +91,7 @@ def load(path):
             try: v = json.loads(v)
             except Exception: v = None
         parts = k.split(":")
-        if parts[0] != "art" or len(parts) not in (2, 3): continue
+        if parts[0] != "art" or len(parts) not in (2, 3): continue  # pending:/index:/anything else is never published
         lang, slug = (DEFAULT_LANG, parts[1]) if len(parts) == 2 else (parts[1], parts[2])
         raw[(lang, slug)] = v
     arts, errors = {}, []

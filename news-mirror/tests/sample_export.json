@@ -189,6 +189,7 @@
    ],
    "md": "short",
    "translated_from": "he"
-  }
+  },
+  "pending:test-secret": "{\"slug\": \"test-secret\", \"docs\": {\"he\": {\"title\": \"SECRET-DRAFT\"}}}"
  }
 }
