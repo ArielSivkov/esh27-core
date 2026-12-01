@@ -40,3 +40,13 @@ Reported by each session. Wall minutes; the 2×T4 machine probably counts double
   free Cloudflare quota or on local machines. Kaggle does not host anything live.
 - Delivered to the world session (24.11 ~04:00).
 - The Sanhedrin session (session_013gymVU4G52fuSziyFPWzbk) was inactive and the message did not get through. To be passed on when it is open.
+
+## Week 24.11–01.12 (collected on 01.12 from other sessions' repos and logs; not measured by me)
+| Kernels | Session / branch | Project | GPU |
+|---|---|---|---|
+| mirror-*, add-*-a29/a41 (18/20 complete) | session_013gymVTKkDKeak6BBMPeT74, claude/humanity-mirror | humanity mirror | ≤ ~3.3 T4-h (≤666 s per job) |
+| topo-b10-t01..t11 | session_013gymVTNzAhhc4RBPkUMT4W / …VQJHZeavRtWtfKBxvD | topology | CPU, 0 GPU |
+| machineview-llm-qwen/olmo (01.12) | session_013gymVTMdZTW5A3QD9TpGzW, claude/machine-mirror | machine mirror | unknown, still running |
+| esh27-recon-pilot-v1/v2 | בצלאל session_013gymVR9tpCMgKQX1gwgyyb, ccr-6ce940d5-5tmzd0 | world (3D scans) | v2 ≤ 6000 s timeout; v1 unknown |
+| infra lab | session_013gymVRUsadjtFv5upqwZNz, claude/infra-lab | infra | 0.415 GPU-h |
+- **No one but me logged here this week.** The world / Sanhedrin split was not enforced. Ariel's decision is needed on who keeps the ledger.
