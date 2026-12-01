@@ -102,7 +102,7 @@ def signals(d, g):
     return s
 
 
-@njit(cache=True)
+@njit(cache=False)
 def simulate(o, h, l, c, sig, tp, sl, hold, lev, fee):
     eq, peak, mdd = 1.0, 1.0, 0.0
     pos, entry, t_in, ntr, wins = 0, 0.0, 0, 0, 0
