@@ -61,7 +61,6 @@ def cell(cid, q, stem, phrase):
     xs = sample(q, stem); excl = set(re.findall(r"[a-z']+", phrase.lower()))
     toks = [re.findall(r"[a-z']+", x.lower()) for x in xs]
     c = {"q": q, "n": len(xs), "words": [len(t) for t in toks], "counts": {}, "top": {}}
-    if not stem: c["sample"] = [x[:300] for x in xs[:2]]
     for lk, lset in LEX.items():
         s = lset - excl; c["counts"][lk] = [sum(w in s for w in t) for t in toks]; cnt = {}
         for t in toks:

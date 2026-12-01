@@ -53,7 +53,7 @@ for qk, (prep, conds) in Q.items():
         xs = sample(prompt(prep, phrase)); excl = set(re.findall(r"[a-z']+", phrase.lower()))
         toks = [re.findall(r"[a-z']+", x.lower()) for x in xs]
         c = {"q": prompt(prep, phrase), "n": len(xs), "words": [len(t) for t in toks],
-             "dis": sum(bool(re.search(DIS, x, re.I)) for x in xs), "counts": {}, "top": {}, "sample": [x[:300] for x in xs[:2]]}
+             "dis": sum(bool(re.search(DIS, x, re.I)) for x in xs), "counts": {}, "top": {}}
         for lk, lset in LEX.items():
             s = lset - excl
             c["counts"][lk] = [sum(w in s for w in t) for t in toks]
