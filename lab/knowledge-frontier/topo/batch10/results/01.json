@@ -1,0 +1,1 @@
+{"task": "t01_HB_HC", "n_triangles": 2416, "checks": {"A": {"obs": 66, "exp": 379.3, "ratio": 0.1751, "pct_low": 0.0004}, "B": "not testable (pairs<300 or exp<20)", "C": "not testable (pairs<300 or exp<20)"}, "pair_counts": {"A": [1229, 1426, 975], "B": [87, 1222, 37], "C": [82, 37, 39]}, "verdict": {"A": true}, "seconds": 1227, "edges": 881968, "citing_works": 264517}

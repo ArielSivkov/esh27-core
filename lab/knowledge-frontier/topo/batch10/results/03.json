@@ -1,0 +1,1 @@
+{"task": "t03_stratified_swap_null", "n_triangles": 2416, "spearman_vs_ipf": 0.1614, "share_obs_over_null_lt_0.5": 0.3684, "median_obs_over_null": 0.578, "checks": {"A": {"obs": 66, "null_mean": 375.6, "obs_over_null": 0.1768, "rank_from_hollow": 50, "of": 2416, "pct_low": 0.0203}}, "seconds": 1990, "edges": 881968, "citing_works": 264517}
