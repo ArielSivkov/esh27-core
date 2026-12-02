@@ -1,0 +1,34 @@
+{
+ "A-COM/book": {
+  "n": 65889,
+  "share_all3_have_common_official_base_text": 0.589,
+  "raw_hollow_rate_when_common_base": 0.0754,
+  "raw_hollow_rate_when_no_common_base": 0.1191,
+  "median_ratio_common_base": 0.886,
+  "median_ratio_no_common_base": 0.748,
+  "share_strat_L2_within_0.99_1.01": 0.316,
+  "max_ratio": 1.575,
+  "common_base_share_by_verdict": {
+   "neutral": 0.601,
+   "structure-explained-hollow": 0.476,
+   "robust-hollow": 0.375
+  }
+ },
+ "A-COM/L2": {
+  "share_strat_L2_within_0.99_1.01": 0.978,
+  "n": 138
+ },
+ "A-CIT/L2": {
+  "share_strat_L2_within_0.99_1.01": 0.286,
+  "n": 21
+ },
+ "links_total": 5191950,
+ "links_by_group": {
+  "A-OTH": 2806033,
+  "A-CIT": 53110,
+  "A-COM": 2332807
+ },
+ "blank_type_links": 2171428,
+ "A-COM_share_with_official_dependence_on_a_side": 0.9739,
+ "unresolved_names": 1
+}

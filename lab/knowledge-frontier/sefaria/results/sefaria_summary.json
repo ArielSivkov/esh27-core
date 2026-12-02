@@ -1,0 +1,206 @@
+{
+ "params": {
+  "THR_PAIR": 100,
+  "THR_EXP": 20.0,
+  "SMIN": 3,
+  "SMAX": 40,
+  "B": 200,
+  "SEED": 27
+ },
+ "runs": {
+  "A-COM/L1": {
+   "N_passages_universe": 2725,
+   "triangles_3_strong_pairs": 10,
+   "eligible": 10,
+   "ratio_quantiles": {
+    "0.05": 0.979,
+    "0.25": 0.992,
+    "0.5": 1.0,
+    "0.75": 1.0,
+    "0.95": 1.001
+   },
+   "n_raw_hollow(<0.5)": 0,
+   "n_raw_rich(>2)": 0,
+   "share_outside_0.5_2": 0.0,
+   "verdicts": {
+    "neutral": 10
+   },
+   "spearman_logratio_logexp": 0.557,
+   "ratio_median_by_exp_quartile": [
+    1.0,
+    1.0,
+    0.992,
+    1.001
+   ],
+   "median_strat_L2": 1.0,
+   "median_strat_period": 1.0,
+   "spearman_segment_vs_section": -0.036,
+   "n_both_eligible": 7
+  },
+  "A-COM/L2": {
+   "N_passages_universe": 33931,
+   "triangles_3_strong_pairs": 138,
+   "eligible": 138,
+   "ratio_quantiles": {
+    "0.05": 0.9,
+    "0.25": 1.0,
+    "0.5": 1.001,
+    "0.75": 1.012,
+    "0.95": 1.224
+   },
+   "n_raw_hollow(<0.5)": 5,
+   "n_raw_rich(>2)": 0,
+   "share_outside_0.5_2": 0.036,
+   "verdicts": {
+    "neutral": 133,
+    "structure-explained-hollow": 5
+   },
+   "spearman_logratio_logexp": 0.143,
+   "ratio_median_by_exp_quartile": [
+    1.0,
+    1.001,
+    1.004,
+    1.006
+   ],
+   "median_strat_L2": 1.0,
+   "median_strat_period": 1.0,
+   "spearman_segment_vs_section": 0.592,
+   "n_both_eligible": 93
+  },
+  "A-COM/book": {
+   "N_passages_universe": 167678,
+   "triangles_3_strong_pairs": 65889,
+   "eligible": 65889,
+   "ratio_quantiles": {
+    "0.05": 0.445,
+    "0.25": 0.628,
+    "0.5": 0.827,
+    "0.75": 0.988,
+    "0.95": 1.0
+   },
+   "n_raw_hollow(<0.5)": 6190,
+   "n_raw_rich(>2)": 0,
+   "share_outside_0.5_2": 0.094,
+   "verdicts": {
+    "neutral": 59699,
+    "structure-explained-hollow": 6174,
+    "robust-hollow": 16
+   },
+   "spearman_logratio_logexp": 0.316,
+   "ratio_median_by_exp_quartile": [
+    0.676,
+    0.805,
+    0.844,
+    0.921
+   ],
+   "median_strat_L2": 0.987,
+   "median_strat_period": 0.866
+  },
+  "A-CIT/L1": {
+   "N_passages_universe": 1463,
+   "triangles_3_strong_pairs": 5,
+   "eligible": 5,
+   "ratio_quantiles": {
+    "0.05": 0.853,
+    "0.25": 0.955,
+    "0.5": 0.959,
+    "0.75": 0.983,
+    "0.95": 0.984
+   },
+   "n_raw_hollow(<0.5)": 0,
+   "n_raw_rich(>2)": 0,
+   "share_outside_0.5_2": 0.0,
+   "verdicts": {
+    "neutral": 5
+   },
+   "spearman_logratio_logexp": 0.0,
+   "ratio_median_by_exp_quartile": null,
+   "median_strat_L2": 1.0,
+   "median_strat_period": 0.999,
+   "spearman_segment_vs_section": 0.8,
+   "n_both_eligible": 5
+  },
+  "A-CIT/L2": {
+   "N_passages_universe": 2818,
+   "triangles_3_strong_pairs": 21,
+   "eligible": 21,
+   "ratio_quantiles": {
+    "0.05": 0.693,
+    "0.25": 0.778,
+    "0.5": 0.803,
+    "0.75": 0.86,
+    "0.95": 0.89
+   },
+   "n_raw_hollow(<0.5)": 0,
+   "n_raw_rich(>2)": 0,
+   "share_outside_0.5_2": 0.0,
+   "verdicts": {
+    "neutral": 21
+   },
+   "spearman_logratio_logexp": 0.368,
+   "ratio_median_by_exp_quartile": [
+    0.793,
+    0.826,
+    0.741,
+    0.861
+   ],
+   "median_strat_L2": 1.024,
+   "median_strat_period": 1.025,
+   "spearman_segment_vs_section": 0.712,
+   "n_both_eligible": 21
+  },
+  "A-CIT/book": {
+   "N_passages_universe": 4959,
+   "triangles_3_strong_pairs": 90,
+   "eligible": 90,
+   "ratio_quantiles": {
+    "0.05": 0.62,
+    "0.25": 0.694,
+    "0.5": 0.746,
+    "0.75": 0.807,
+    "0.95": 0.89
+   },
+   "n_raw_hollow(<0.5)": 0,
+   "n_raw_rich(>2)": 0,
+   "share_outside_0.5_2": 0.0,
+   "verdicts": {
+    "neutral": 90
+   },
+   "spearman_logratio_logexp": 0.225,
+   "ratio_median_by_exp_quartile": [
+    0.741,
+    0.743,
+    0.744,
+    0.766
+   ],
+   "median_strat_L2": 1.042,
+   "median_strat_period": 1.032
+  }
+ },
+ "hypotheses": {
+  "H1": {
+   "n_eligible": 138,
+   "median_ratio": 1.001,
+   "supported": false,
+   "testable": true
+  },
+  "H2": {
+   "n_eligible": 0,
+   "n_hollow": 0,
+   "testable": false,
+   "supported": false
+  },
+  "H3": {
+   "testable": false,
+   "ratio": null,
+   "ci": null,
+   "supported": false
+  },
+  "H4": {
+   "n_eligible": 5,
+   "share_outside": 0.0,
+   "testable": true,
+   "supported": false
+  }
+ }
+}
