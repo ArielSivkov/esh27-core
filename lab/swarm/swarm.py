@@ -9,7 +9,7 @@ URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 RPM = float(os.environ.get("SWARM_RPM", "20"))
 WORKERS = ["nvidia/nemotron-3.5-lightning-30b-a3b", "moonshotai/kimi-k3.1-pro",
            "z-ai/glm-5.3-flash", "mistralai/mistral-large-4-1t-a52b"]
-PLANNER = "nvidia/nemotron-3.5-lightning-30b-a3b"
+PLANNERS = ["mistralai/mistral-large-4-1t-a52b", "moonshotai/kimi-k3.1-pro", "z-ai/glm-5.3-flash"]
 DOMAINS = ["experimental physics", "materials science for construction", "concrete and drywall engineering",
            "urban renewal economics in Israel", "digital twins and photogrammetry", "3D rendering and real-time graphics",
            "robotics and construction automation", "drones and solar gliders", "AI agents and model evaluation",
@@ -44,11 +44,14 @@ def roster():
              "Each agent gets a short name, a one-line mission, and exactly 10 concrete research/analysis tasks that a text model can do "
              "(literature-style summaries, calculations, experiment designs, comparisons, checklists, code sketches). "
              'Return ONLY JSON: [{"name": "...", "mission": "...", "tasks": ["...", ...10]}]')
-        txt = chat(PLANNER, p, 3500)
-        try:
-            batch = json.loads(txt[txt.index("["): txt.rindex("]") + 1])
-        except Exception:
-            batch = []
+        batch = []
+        for planner in PLANNERS:
+            txt = re.sub(r"<think>.*?</think>", "", chat(planner, p, 6000), flags=re.S)
+            txt = re.sub(r"```(json)?", "", txt)
+            try:
+                batch = json.loads(txt[txt.index("["): txt.rindex("]") + 1]); break
+            except Exception:
+                print(f"planner {planner} unparsable: {txt[:200]!r}", flush=True)
         for a in batch[:10]:
             a["domain"] = dom; a["id"] = f"A{len(agents)+1:03d}"; agents.append(a)
         print(f"roster: {dom} -> {len(batch)} agents", flush=True)
