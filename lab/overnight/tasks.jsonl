@@ -1,0 +1,12 @@
+{"cat":"construction","prompt":"כתוב כתב כמויות מקוצר לצביעת דירת 4 חדרים (95 מ\"ר) כולל תקרות: סעיפים, יחידות, כמויות משוערות."}
+{"cat":"construction","prompt":"מה ההבדל בין טיח פנים גבס לטיח מלט, ומתי בוחרים כל אחד בשיפוץ דירה בישראל?"}
+{"cat":"urban_renewal","prompt":"Explain in 5 bullet points how a Pinui-Binui (evacuation-construction) urban renewal project works in Israel, for a first-time tenant."}
+{"cat":"urban_renewal","prompt":"אילו 5 נתונים הכי חשובים ליזם שבודק כדאיות של פרויקט תמ\"א 38/2 בבניין של 12 דירות?"}
+{"cat":"news","prompt":"Translate to English, keep it concise and neutral: \"מדד המחירים לצרכן ירד ב-0.1% באוקטובר והאינפלציה השנתית עומדת על 1.1%.\""}
+{"cat":"news","prompt":"Write a neutral 3-sentence news brief in Hebrew about a city council approving a new light-rail line (fictional city: Nova)."}
+{"cat":"agents","prompt":"Design a minimal 4-step plan for an AI agent that reads construction-site photos and flags missing safety railings. List inputs, outputs and failure cases."}
+{"cat":"agents","prompt":"Write a Python function that takes a list of (room_name, length_m, width_m, height_m) and returns wall paint area in m2 minus 15% for openings. Include a short docstring."}
+{"cat":"digital_twin","prompt":"What data would you need to build a city-block digital twin from phone photos only? List sensors, processing steps and expected accuracy honestly."}
+{"cat":"business","prompt":"כתוב הצעה קצרה (5 שורות) לבעל עסק באשדוד על שירות 'סוכן AI שעונה ללקוחות בוואטסאפ', במחיר כניסה של 1,000 ₪."}
+{"cat":"reasoning","prompt":"A contractor quotes 180 NIS/m2 for drywall. Room walls total 64 m2, ceiling 22 m2 at 1.3x the wall rate. VAT 18%. What is the total? Show the steps."}
+{"cat":"torah_text","prompt":"Count the letters in the Hebrew word \"בראשית\" and give the standard gematria value, showing each letter's value."}

@@ -1,0 +1,39 @@
+name: Overnight model lab (local Ollama vs NVIDIA free API)
+
+on:
+  push:
+    branches: [ lab/overnight ]
+    paths: [ 'lab/overnight/run.py', 'lab/overnight/tasks.jsonl', '.github/workflows/overnight-lab.yml' ]
+  workflow_dispatch:
+    inputs:
+      duration_min:
+        description: 'Minutes to run (max ~340)'
+        default: '330'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: overnight-lab
+  cancel-in-progress: false
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and start Ollama (local model, no credits)
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &)
+          sleep 5
+          ollama pull qwen2.5:3b
+      - name: Run lab
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          DURATION_MIN: ${{ github.event.inputs.duration_min || '330' }}
+        run: |
+          git config user.name "esh27-lab-bot"
+          git config user.email "esh27-lab-bot@users.noreply.github.com"
+          python3 lab/overnight/run.py
