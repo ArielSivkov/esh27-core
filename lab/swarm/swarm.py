@@ -37,7 +37,7 @@ def chat(model, prompt, max_tokens=900):
 
 def roster():
     f = OUT / "roster.json"
-    if f.exists(): return json.loads(f.read_text())
+    if f.exists() and json.loads(f.read_text()): return json.loads(f.read_text())
     agents = []
     for d_i, dom in enumerate(DOMAINS):
         p = (f"Create 10 distinct research agents for ESH27 (Israeli construction-tech & AI startup) in the domain: {dom}. "
