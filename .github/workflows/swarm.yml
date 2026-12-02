@@ -1,0 +1,29 @@
+name: Swarm (100 agents x 10 tasks, NVIDIA free API)
+
+on:
+  push:
+    branches: [ lab/overnight ]
+    paths: [ 'lab/swarm/swarm.py', '.github/workflows/swarm.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: swarm
+  cancel-in-progress: false
+
+jobs:
+  swarm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run swarm (resumes where it stopped)
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          SWARM_RPM: '20'
+        run: |
+          git config user.name "esh27-swarm-bot"
+          git config user.email "esh27-swarm-bot@users.noreply.github.com"
+          python3 lab/swarm/swarm.py
