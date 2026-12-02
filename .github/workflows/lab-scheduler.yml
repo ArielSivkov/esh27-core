@@ -1,0 +1,36 @@
+name: Lab scheduler (3 x 6h per day)
+
+on:
+  schedule:
+    - cron: '5 0,8,16 * * *'   # 02:05, 10:05, 18:05 Israel time (winter)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: overnight-lab
+  cancel-in-progress: false
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: lab/overnight
+      - name: Install and start Ollama (local model, no credits)
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &)
+          sleep 5
+          ollama pull qwen2.5:3b
+      - name: Run lab
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          DURATION_MIN: '340'
+        run: |
+          git config user.name "esh27-lab-bot"
+          git config user.email "esh27-lab-bot@users.noreply.github.com"
+          python3 lab/overnight/run.py
