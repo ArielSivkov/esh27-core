@@ -31,3 +31,7 @@ different trading calendars (HM4 aligned dates only), regime dependence (halves)
 
 ## Limits
 Public daily data, indices not individual traders, correlation not mechanism. Descriptive of price series, not of human minds.
+
+## Amendment 2.12 (before any substantive result)
+First run returned no usable data: Yahoo downgraded `range=max` requests to monthly bars (about 170 points per index), so no asset passed the 1000-day filter and every count was 0 of 0.
+This is a data-fetch bug, not a result. Fix: request with explicit `period1=0&period2=now`. Hypotheses, thresholds and measures are unchanged. The empty log is kept as m1_log_run1_empty.txt.

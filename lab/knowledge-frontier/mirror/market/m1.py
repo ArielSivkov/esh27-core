@@ -10,7 +10,7 @@ EQ = {"SPX":"^GSPC","NDX":"^IXIC","DJI":"^DJI","FTSE":"^FTSE","DAX":"^GDAXI","CA
 OT = {"EURUSD":"EURUSD=X","USDJPY":"JPY=X","GBPUSD":"GBPUSD=X","GOLD":"GC=F","WTI":"CL=F","COPPER":"HG=F","NATGAS":"NG=F","BTC":"BTC-USD","ETH":"ETH-USD","TNX":"^TNX"}
 P = {}
 for k, s in {**EQ, **OT, "VIX":"^VIX"}.items():
-    b = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?range=max&interval=1d")
+    b = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?period1=0&period2={int(time.time())}&interval=1d")
     if not b: continue
     try:
         r = json.loads(b)["chart"]["result"][0]
