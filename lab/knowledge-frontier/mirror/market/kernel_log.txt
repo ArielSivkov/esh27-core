@@ -1,0 +1,35 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+setup-done
+NET coingecko 200 34
+NET binance 200 556
+NET kraken 200 87
+NET yahoo 200 1772
+NET stooq 200 796
+NET fred ERR The read operation timed out
+NET gdelt ERR HTTP Error 429: Too Many Requests
+NET ecb 200 742
+NET worldbank 200 324
+NET feargreed 200 313
+NET hackernews 200 4501
+NET reddit ERR HTTP Error 403: Blocked
+NET frankfurter 200 440
+NET wikipedia 200 2043
+NET bybit 200 425
+NET okx 200 360
+NET pypi 200 93315
+SUMMARY_JSON: {"probe":"done"}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 4861 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 279417 bytes to __results__.html

@@ -1,2 +1,5 @@
 SaveKernel 200 {"ref": "/code/arielsivkov/mkt-probe", "url": "https://www.kaggle.com/code/arielsivkov/mkt-probe", "versionNumber": 1, "kernelId": 148943837}
 23:56:52 RUNNING
+23:57:22 RUNNING
+23:57:52 COMPLETE
+{"kernel": "arielsivkov/mkt-probe", "status": "COMPLETE", "wall_s": 92.1, "version": 1, "never_started": false, "probe": "done", "log_tail": ["NET reddit ERR HTTP Error 403: Blocked", "NET frankfurter 200 440", "NET wikipedia 200 2043", "NET bybit 200 425", "NET okx 200 360", "NET pypi 200 93315", "SUMMARY_JSON: {\"probe\":\"done\"}", "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'", "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)", "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'", "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text", "[NbConvertApp] Converting notebook __notebook__.ipynb to notebook", "[NbConvertApp] Writing 4861 bytes to __notebook__.ipynb", "[NbConvertApp] Converting notebook __notebook__.ipynb to html", "[NbConvertApp] Writing 279417 bytes to __results__.html"]}
