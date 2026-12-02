@@ -34,12 +34,15 @@ jobs:
           print("models endpoint:", s)
           ids = [m["id"] for m in models.get("data", [])] if s == 200 else []
           print("models available:", len(ids))
-          pick = next((i for i in ids if "nemotron" in i and "instruct" in i), ids[0] if ids else "meta/llama-3.1-8b-instruct")
-          print("testing model:", pick)
-          body = json.dumps({"model": pick, "max_tokens": 40,
-                             "messages": [{"role": "user", "content": "Reply with one short sentence: hello from ESH27."}]}).encode()
-          s, out = call("/chat/completions", body)
-          print("chat endpoint:", s)
+          print("sample models:", ", ".join(ids[:30]))
+          cands = [i for i in ids if "instruct" in i or "chat" in i or "nemotron" in i] + ["meta/llama-3.1-8b-instruct"]
+          for pick in cands[:6]:
+              body = json.dumps({"model": pick, "max_tokens": 40,
+                                 "messages": [{"role": "user", "content": "Reply with one short sentence: hello from ESH27."}]}).encode()
+              s, out = call("/chat/completions", body)
+              print("testing model:", pick, "-> chat endpoint:", s)
+              if s == 200 or s in (401, 403):
+                  break
           if s == 200:
               print("reply:", out["choices"][0]["message"]["content"].strip()[:200])
               print("RESULT: KEY WORKS")
