@@ -32,7 +32,7 @@ Pre-registration: `PREREG_sefaria_v0.md` (pushed before any triangle was compute
 - Stratifying by period: median ratio 0.87 for A-COM books (L1/L2 about 1.0).
 - Book size: Spearman(log ratio, log expected) is +0.32 at A-COM book level (small expected counts are the most hollow); exp-quartile medians are 0.68, 0.81, 0.84, 0.92.
 - Segment vs section granularity: Spearman 0.59 (A-COM L2, 93 triangles), 0.71 (A-CIT L2), 0.80 (A-CIT L1, 5), -0.04 (A-COM L1, 7).
-- A-CIT after dropping anchors from official commentary books: ratios change by at most about 0.002 in the L1 triangles shown.
+- A-CIT after dropping anchors from official commentary books: ratios change by by at most 0.003 in the 5 L1 triangles.
 - Post-hoc (not pre-registered), official `base_text_titles`: 58.9% of A-COM book triangles have a base text common to all three books. Raw-hollow rate: 7.5% when a base text is common, 11.9% when none is. Among the 16 robust hollow triangles, 37.5% share a base text.
 
 **Examples** (3 of the many; all A-COM):
