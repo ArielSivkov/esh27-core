@@ -8,8 +8,8 @@ KEY = os.environ["NVIDIA_API_KEY"]
 URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 RPM = float(os.environ.get("SWARM_RPM", "20"))
 WORKERS = ["nvidia/nemotron-3.5-lightning-30b-a3b", "moonshotai/kimi-k3.1-pro",
-           "z-ai/glm-5.3-flash", "mistralai/mistral-large-4-1t-a52b"]
-PLANNERS = ["mistralai/mistral-large-4-1t-a52b", "moonshotai/kimi-k3.1-pro", "z-ai/glm-5.3-flash"]
+           "nvidia/nemotron-3.5-super-vl-120b-a12b", "google/gemma-3-12b-it"]
+PLANNERS = ["nvidia/nemotron-3.5-lightning-30b-a3b", "moonshotai/kimi-k3.1-pro"]
 DOMAINS = ["experimental physics", "materials science for construction", "concrete and drywall engineering",
            "urban renewal economics in Israel", "digital twins and photogrammetry", "3D rendering and real-time graphics",
            "robotics and construction automation", "drones and solar gliders", "AI agents and model evaluation",
@@ -26,10 +26,10 @@ def chat(model, prompt, max_tokens=900):
     req = urllib.request.Request(URL, data=body, headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"})
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=240) as r:
+            with urllib.request.urlopen(req, timeout=150) as r:
                 return json.load(r)["choices"][0]["message"]["content"]
         except urllib.error.HTTPError as e:
-            if e.code == 429: time.sleep(20 * (attempt + 1)); continue
+            if e.code in (429, 503, 529): time.sleep(20 * (attempt + 1)); continue
             return f"[error HTTP {e.code}]"
         except Exception as e:
             return f"[error {type(e).__name__}]"
@@ -46,12 +46,20 @@ def roster():
              'Return ONLY JSON: [{"name": "...", "mission": "...", "tasks": ["...", ...10]}]')
         batch = []
         for planner in PLANNERS:
-            txt = re.sub(r"<think>.*?</think>", "", chat(planner, p, 6000), flags=re.S)
+            txt = re.sub(r"<think>.*?</think>", "", chat(planner, p, 3000), flags=re.S)
             txt = re.sub(r"```(json)?", "", txt)
             try:
                 batch = json.loads(txt[txt.index("["): txt.rindex("]") + 1]); break
             except Exception:
                 print(f"planner {planner} unparsable: {txt[:200]!r}", flush=True)
+        if not batch:
+            batch = [{"name": f"{dom} agent {k+1}", "mission": f"Practical research in {dom} for ESH27",
+                      "tasks": [f"Task {t+1} in {dom}: " + x for t, x in enumerate([
+                          "summarize the 5 most important recent ideas", "list key open problems", "design one low-cost experiment",
+                          "estimate costs and timeline for a pilot", "write a checklist for field work", "compare 3 approaches in a table",
+                          "list common mistakes and how to avoid them", "propose metrics to measure success",
+                          "sketch a minimal Python tool for it", "write a one-paragraph pitch for a partner"])]} for k in range(10)]
+            print(f"roster: {dom} -> fallback template agents", flush=True)
         for a in batch[:10]:
             a["domain"] = dom; a["id"] = f"A{len(agents)+1:03d}"; agents.append(a)
         print(f"roster: {dom} -> {len(batch)} agents", flush=True)

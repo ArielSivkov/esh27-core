@@ -9,12 +9,12 @@ KEY = os.environ.get("NVIDIA_API_KEY", "")
 NV = "https://integrate.api.nvidia.com/v1/chat/completions"
 LOCAL = os.environ.get("LOCAL_MODEL", "qwen2.5:3b")
 NV_MODELS = ["nvidia/nemotron-3.5-lightning-30b-a3b", "moonshotai/kimi-k3.1-pro",
-             "z-ai/glm-5.3-flash", "mistralai/mistral-large-4-1t-a52b"]
+             "nvidia/nemotron-3.5-super-vl-120b-a12b", "google/gemma-3-12b-it"]
 JUDGE = "nvidia/nemotron-3-ultra-550b-a55b"
 GEN = "nvidia/nemotron-3.5-lightning-30b-a3b"
 END = time.time() + 60 * float(os.environ.get("DURATION_MIN", "60"))
 
-def post(url, body, headers, timeout=240):
+def post(url, body, headers, timeout=120):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
     t = time.time()
     try:
