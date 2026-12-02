@@ -48,11 +48,16 @@ def judge(task, answers):
          "(Hebrew answers must be natural Hebrew). Penalize invented facts. Return ONLY JSON: "
          '{"scores": {"<name>": <int>}, "note": "<one short sentence>"}\n\n'
          f"TASK:\n{task}\n\nANSWERS:\n{listing}")
-    txt, _, err = nvidia(JUDGE, p, 400)
-    try:
-        return json.loads(txt[txt.index("{"): txt.rindex("}") + 1])
-    except Exception:
-        return {"scores": {}, "note": f"judge failed ({err or 'parse'})"}
+    import re
+    err = None
+    for jm in (JUDGE, "mistralai/mistral-large-4-1t-a52b", "moonshotai/kimi-k3.1-pro"):
+        txt, _, err = nvidia(jm, p, 1500)
+        txt = re.sub(r"<think>.*?</think>", "", txt, flags=re.S).replace("```json", "").replace("```", "")
+        try:
+            j = json.loads(txt[txt.index("{"): txt.rindex("}") + 1]); j["judge"] = jm; return j
+        except Exception:
+            continue
+    return {"scores": {}, "note": f"judge failed ({err or 'parse'})"}
 
 def new_tasks():
     p = ("Generate 8 new, varied test prompts for an Israeli construction-tech / urban-renewal / AI-agents startup "
