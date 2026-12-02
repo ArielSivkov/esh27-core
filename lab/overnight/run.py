@@ -25,7 +25,10 @@ def post(url, body, headers, timeout=240):
     except Exception as e:
         return None, round(time.time() - t, 1), type(e).__name__
 
+CALLS = {"n": 0, "t0": time.time()}
+
 def nvidia(model, prompt, max_tokens=700):
+    CALLS["n"] += 1
     time.sleep(1.7)  # stay under ~40 requests/minute
     d, s, err = post(NV, {"model": model, "max_tokens": max_tokens, "temperature": 0.3,
                           "messages": [{"role": "user", "content": prompt}]},
@@ -99,6 +102,11 @@ while time.time() < END:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     done += 1
     print(f"[{done}] {t['cat']}: scores={rec['scores']} errors={list(errs)}", flush=True)
+    mins = (time.time() - CALLS["t0"]) / 60
+    (RES / "HEARTBEAT.md").write_text(
+        f"# 💓 דופק המעבדה\n\nפעימה אחרונה: {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}\n\n"
+        f"- משימות בריצה הזאת: {done}\n- קריאות NVIDIA: {CALLS['n']} ({CALLS['n']/max(mins,1):.1f} לדקה)\n"
+        f"- זמן ריצה: {mins:.0f} דקות\n- משימה אחרונה: {t['cat']}\n- שגיאות אחרונות: {list(errs) or 'אין'}\n")
     if done % 5 == 0:
         leaderboard(); save()
 leaderboard(); save()
