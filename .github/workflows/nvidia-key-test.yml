@@ -1,0 +1,49 @@
+name: NVIDIA API key test
+
+on:
+  push:
+    branches: [ test/nvidia-key ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check NVIDIA_API_KEY (prints status only, never the key)
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          key = os.environ.get("NVIDIA_API_KEY", "")
+          if not key:
+              raise SystemExit("NVIDIA_API_KEY secret is empty or missing")
+          h = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+          base = "https://integrate.api.nvidia.com/v1"
+          def call(path, data=None):
+              req = urllib.request.Request(base + path, data=data, headers=h)
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      return r.status, json.load(r)
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()[:300]
+          s, models = call("/models")
+          print("models endpoint:", s)
+          ids = [m["id"] for m in models.get("data", [])] if s == 200 else []
+          print("models available:", len(ids))
+          pick = next((i for i in ids if "nemotron" in i and "instruct" in i), ids[0] if ids else "meta/llama-3.1-8b-instruct")
+          print("testing model:", pick)
+          body = json.dumps({"model": pick, "max_tokens": 40,
+                             "messages": [{"role": "user", "content": "Reply with one short sentence: hello from ESH27."}]}).encode()
+          s, out = call("/chat/completions", body)
+          print("chat endpoint:", s)
+          if s == 200:
+              print("reply:", out["choices"][0]["message"]["content"].strip()[:200])
+              print("RESULT: KEY WORKS")
+          else:
+              print("error:", out)
+              raise SystemExit("RESULT: KEY FAILED")
+          PY
