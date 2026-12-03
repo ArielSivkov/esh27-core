@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Verse</title>
+<style>
+:root{--bg:#faf8f4;--fg:#1f1d1a;--muted:#6b665e;--card:#fff;--line:#e3ded4;--accent:#8a4b1f;--chip:#f1ece2}
+@media (prefers-color-scheme:dark){:root{--bg:#161412;--fg:#ece7de;--muted:#a39d92;--card:#1f1c19;--line:#34302a;--accent:#e0a36b;--chip:#2a2622}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 18px}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+input{flex:1 1 260px;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+button{font:inherit;padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+.ex{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;font-size:13px}
+.ex a{color:var(--accent);cursor:pointer;text-decoration:underline}
+#status{color:var(--muted);margin:6px 0 14px;min-height:20px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+th:last-child,td:last-child{border-right:0}
+thead th{position:sticky;top:0;background:var(--card);font-size:13px;color:var(--muted);font-weight:600}
+th.row{font-size:13px;width:150px;color:var(--fg);background:var(--card)}
+th small,.cnt{display:block;color:var(--muted);font-weight:400}
+.chip{display:inline-block;margin:0 4px 4px 0;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--fg);text-decoration:none;font-size:12.5px;border:1px solid transparent}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.more{font-size:12px;color:var(--accent);cursor:pointer;text-decoration:underline}
+footer{margin-top:16px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+  <h1>My Verse</h1>
+  <p class="sub">Type a verse reference. See everyone Sefaria links to it, by generation. Live from the Sefaria API.</p>
+  <form id="f"><input id="ref" value="Psalms 23:1" aria-label="Verse reference" autocomplete="off"><button>Show map</button></form>
+  <div class="ex">Try: <a data-r="Genesis 1:1">Genesis 1:1</a> <a data-r="Exodus 20:12">Exodus 20:12</a> <a data-r="Leviticus 19:18">Leviticus 19:18</a> <a data-r="Deuteronomy 6:4">Deuteronomy 6:4</a> <a data-r="Isaiah 6:3">Isaiah 6:3</a> <a data-r="Micah 6:8">Micah 6:8</a></div>
+  <div id="status"></div>
+  <div id="out"></div>
+  <footer>Generation = midpoint of Sefaria's <code>compDate</code> for the linking book (before 220 Tannaim, to 600 Amoraim, to 1040 Geonim, to 1500 Rishonim, to 1900 Acharonim, later Modern). Rows are Sefaria's own link categories. Undated: Sefaria gives no date for the book. A link is not full coverage of the literature on a verse.</footer>
+</main>
+<script>
+const PERIODS = ["Tannaim","Amoraim","Geonim","Rishonim","Acharonim","Modern","Undated"];
+const SPAN = {Tannaim:"to 220",Amoraim:"220-600",Geonim:"600-1040",Rishonim:"1040-1500",Acharonim:"1500-1900",Modern:"from 1900",Undated:"no date in Sefaria"};
+function period(d){ if(!d||!d.length) return "Undated"; const m=d.slice(0,2).reduce((a,b)=>a+b,0)/Math.min(d.length,2);
+  return m<220?"Tannaim":m<600?"Amoraim":m<1040?"Geonim":m<1500?"Rishonim":m<1900?"Acharonim":"Modern"; }
+const bk = n => n + (n === 1 ? " book" : " books");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const url = r => "https://www.sefaria.org/" + encodeURIComponent(r.replace(/ /g,"_")).replace(/%3A/g,":").replace(/%2C/g,",");
+async function run(ref){
+  const st = document.getElementById("status"), out = document.getElementById("out");
+  out.innerHTML = ""; st.textContent = "Loading from Sefaria...";
+  let links;
+  try {
+    const r = await fetch("https://www.sefaria.org/api/links/" + encodeURIComponent(ref) + "?with_text=0");
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    links = await r.json();
+  } catch(e){ st.textContent = "Could not load: " + e.message; return; }
+  if(!Array.isArray(links)){ st.textContent = (links && links.error) ? links.error : "No links found for this reference."; return; }
+  const books = new Map();
+  for(const l of links){
+    if(!l.index_title || l.category === "Reference") continue;
+    const key = l.index_title;
+    let b = books.get(key);
+    if(!b){ b = {title:(l.collectiveTitle&&l.collectiveTitle.en)||l.index_title, cat:l.category||"Other", date:l.compDate, n:0, ref:l.sourceRef||l.ref, types:new Set()}; books.set(key,b); }
+    b.n++; if(l.type) b.types.add(l.type);
+  }
+  if(!books.size){ st.textContent = "No linked books for " + ref + "."; return; }
+  const grid = {}, rowTot = {};
+  for(const b of books.values()){
+    const p = period(b.date); (grid[b.cat] ??= {}); (grid[b.cat][p] ??= []).push(b); rowTot[b.cat] = (rowTot[b.cat]||0) + 1;
+  }
+  const rows = Object.keys(grid).sort((a,b)=>rowTot[b]-rowTot[a]);
+  const colTot = Object.fromEntries(PERIODS.map(p => [p, rows.reduce((s,r)=>s+((grid[r][p]||[]).length),0)]));
+  const dated = books.size - colTot.Undated;
+  st.textContent = ref + ": " + links.length + " links, " + books.size + " books (" + dated + " dated, " + colTot.Undated + " undated)";
+  let h = "<div class='wrap'><table><thead><tr><th></th>" + PERIODS.map(p => "<th>" + p + "<small>" + SPAN[p] + " &middot; " + bk(colTot[p]) + "</small></th>").join("") + "</tr></thead><tbody>";
+  for(const r of rows){
+    h += "<tr><th class='row'>" + esc(r) + "<small>" + bk(rowTot[r]) + "</small></th>";
+    for(const p of PERIODS){
+      const arr = (grid[r][p]||[]).sort((a,b)=>b.n-a.n); const show = arr.slice(0,10), rest = arr.slice(10);
+      const chip = b => "<a class='chip' target='_blank' rel='noopener' href='" + url(b.ref) + "' title='" + esc(b.n + " link(s): " + [...b.types].join(", ")) + "'>" + esc(b.title) + "</a>";
+      h += "<td>" + show.map(chip).join("") + (rest.length ? "<span class='more' data-rest='" + esc(JSON.stringify(rest.map(b => ({t:b.title,n:b.n,r:b.ref,ty:[...b.types].join(", ")})))) + "'>+" + rest.length + " more</span>" : "") + "</td>";
+    }
+    h += "</tr>";
+  }
+  out.innerHTML = h + "</tbody></table></div>";
+  out.querySelectorAll(".more").forEach(m => m.addEventListener("click", () => {
+    const rest = JSON.parse(m.dataset.rest);
+    m.outerHTML = rest.map(b => "<a class='chip' target='_blank' rel='noopener' href='" + url(b.r) + "' title='" + esc(b.n + " link(s): " + b.ty) + "'>" + esc(b.t) + "</a>").join("");
+  }));
+}
+document.getElementById("f").addEventListener("submit", e => { e.preventDefault(); run(document.getElementById("ref").value.trim()); });
+document.querySelectorAll(".ex a").forEach(a => a.addEventListener("click", () => { document.getElementById("ref").value = a.dataset.r; run(a.dataset.r); }));
+run(document.getElementById("ref").value);
+</script>
+</body>
+</html>
