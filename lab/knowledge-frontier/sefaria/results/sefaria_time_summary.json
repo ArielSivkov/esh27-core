@@ -1,0 +1,538 @@
+{
+ "params": {
+  "verses": 20,
+  "thr": 2.0
+ },
+ "period_source": {
+  "official": 943,
+  "none": 181,
+  "fallback": 89
+ },
+ "undated_books": 181,
+ "books": 1213,
+ "V-COM_controlled": {
+  "n_books": 184,
+  "n_incidences": 642,
+  "verses_with_data": 20,
+  "H11_chasidut_not_earlier_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H12_halakhah_not_later_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H11": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H12": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H13_acharonim_largest_period_verses": 19,
+  "peak_period_counts": {
+   "Acharonim": 19,
+   "Rishonim": 1
+  },
+  "seq_halakhah_kabbalah_chasidut_strict": {
+   "controlled": 0,
+   "raw": 0
+  },
+  "entry_period_counts_controlled": {
+   "Halakhah": {},
+   "Kabbalah": {},
+   "Chasidut": {
+    "Acharonim": 3
+   },
+   "Midrash": {
+    "Rishonim": 1
+   },
+   "Talmud": {},
+   "Jewish Thought": {},
+   "Responsa": {}
+  },
+  "entry_period_counts_raw": {
+   "Halakhah": {},
+   "Kabbalah": {},
+   "Chasidut": {
+    "Acharonim": 9
+   },
+   "Midrash": {
+    "Rishonim": 3
+   },
+   "Talmud": {},
+   "Jewish Thought": {},
+   "Responsa": {}
+  },
+  "verses_with_world_entry": {
+   "Halakhah": 0,
+   "Kabbalah": 0,
+   "Chasidut": 3
+  }
+ },
+ "V-ALL_controlled": {
+  "n_books": 1032,
+  "n_incidences": 4267,
+  "verses_with_data": 20,
+  "H11_chasidut_not_earlier_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H12_halakhah_not_later_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H11": {
+   "n_both": 16,
+   "share_ok": 1.0
+  },
+  "raw_H12": {
+   "n_both": 15,
+   "share_ok": 1.0
+  },
+  "H13_acharonim_largest_period_verses": 20,
+  "peak_period_counts": {
+   "Acharonim": 20
+  },
+  "seq_halakhah_kabbalah_chasidut_strict": {
+   "controlled": 0,
+   "raw": 2
+  },
+  "entry_period_counts_controlled": {
+   "Halakhah": {
+    "Geonim": 2,
+    "Modern": 2
+   },
+   "Kabbalah": {
+    "Modern": 1,
+    "Rishonim": 1
+   },
+   "Chasidut": {
+    "Modern": 2
+   },
+   "Midrash": {
+    "Tannaim": 3,
+    "Amoraim": 2
+   },
+   "Talmud": {
+    "Geonim": 2,
+    "Rishonim": 2,
+    "Tannaim": 2,
+    "Acharonim": 1
+   },
+   "Jewish Thought": {
+    "Modern": 1,
+    "Acharonim": 1,
+    "Rishonim": 2
+   },
+   "Responsa": {
+    "Acharonim": 2,
+    "Modern": 2
+   }
+  },
+  "entry_period_counts_raw": {
+   "Halakhah": {
+    "Geonim": 2,
+    "Rishonim": 15,
+    "Modern": 1
+   },
+   "Kabbalah": {
+    "Rishonim": 13,
+    "Acharonim": 3
+   },
+   "Chasidut": {
+    "Acharonim": 19
+   },
+   "Midrash": {
+    "Tannaim": 16,
+    "Geonim": 2,
+    "Rishonim": 1
+   },
+   "Talmud": {
+    "Amoraim": 14,
+    "Acharonim": 2,
+    "Tannaim": 2,
+    "Rishonim": 1
+   },
+   "Jewish Thought": {
+    "Rishonim": 13,
+    "Acharonim": 5,
+    "Modern": 2
+   },
+   "Responsa": {
+    "Acharonim": 12
+   }
+  },
+  "verses_with_world_entry": {
+   "Halakhah": 4,
+   "Kabbalah": 2,
+   "Chasidut": 2
+  }
+ },
+ "V-COM_drop_top5_books_per_world": {
+  "n_books": 163,
+  "n_incidences": 509,
+  "verses_with_data": 20,
+  "H11_chasidut_not_earlier_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H12_halakhah_not_later_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H11": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H12": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H13_acharonim_largest_period_verses": 17,
+  "peak_period_counts": {
+   "Rishonim": 3,
+   "Acharonim": 17
+  },
+  "seq_halakhah_kabbalah_chasidut_strict": {
+   "controlled": 0,
+   "raw": 0
+  },
+  "entry_period_counts_controlled": {
+   "Halakhah": {},
+   "Kabbalah": {},
+   "Chasidut": {
+    "Acharonim": 3
+   },
+   "Midrash": {},
+   "Talmud": {},
+   "Jewish Thought": {},
+   "Responsa": {}
+  },
+  "entry_period_counts_raw": {
+   "Halakhah": {},
+   "Kabbalah": {},
+   "Chasidut": {
+    "Acharonim": 3
+   },
+   "Midrash": {},
+   "Talmud": {},
+   "Jewish Thought": {},
+   "Responsa": {}
+  },
+  "verses_with_world_entry": {
+   "Halakhah": 0,
+   "Kabbalah": 0,
+   "Chasidut": 3
+  }
+ },
+ "V-COM_official_era_only": {
+  "n_books": 178,
+  "n_incidences": 607,
+  "verses_with_data": 20,
+  "H11_chasidut_not_earlier_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H12_halakhah_not_later_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H11": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H12": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H13_acharonim_largest_period_verses": 20,
+  "peak_period_counts": {
+   "Acharonim": 20
+  },
+  "seq_halakhah_kabbalah_chasidut_strict": {
+   "controlled": 0,
+   "raw": 0
+  },
+  "entry_period_counts_controlled": {
+   "Halakhah": {},
+   "Kabbalah": {},
+   "Chasidut": {
+    "Acharonim": 3
+   },
+   "Midrash": {
+    "Rishonim": 1
+   },
+   "Talmud": {},
+   "Jewish Thought": {},
+   "Responsa": {}
+  },
+  "entry_period_counts_raw": {
+   "Halakhah": {},
+   "Kabbalah": {},
+   "Chasidut": {
+    "Acharonim": 9
+   },
+   "Midrash": {
+    "Rishonim": 3
+   },
+   "Talmud": {},
+   "Jewish Thought": {},
+   "Responsa": {}
+  },
+  "verses_with_world_entry": {
+   "Halakhah": 0,
+   "Kabbalah": 0,
+   "Chasidut": 3
+  }
+ },
+ "V-ALL_official_era_only": {
+  "n_books": 943,
+  "n_incidences": 3866,
+  "verses_with_data": 20,
+  "H11_chasidut_not_earlier_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H12_halakhah_not_later_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H11": {
+   "n_both": 16,
+   "share_ok": 1.0
+  },
+  "raw_H12": {
+   "n_both": 15,
+   "share_ok": 1.0
+  },
+  "H13_acharonim_largest_period_verses": 20,
+  "peak_period_counts": {
+   "Acharonim": 20
+  },
+  "seq_halakhah_kabbalah_chasidut_strict": {
+   "controlled": 0,
+   "raw": 2
+  },
+  "entry_period_counts_controlled": {
+   "Halakhah": {
+    "Geonim": 2,
+    "Modern": 2
+   },
+   "Kabbalah": {
+    "Modern": 2,
+    "Rishonim": 1
+   },
+   "Chasidut": {
+    "Modern": 2
+   },
+   "Midrash": {
+    "Rishonim": 1,
+    "Tannaim": 2
+   },
+   "Talmud": {
+    "Tannaim": 2,
+    "Rishonim": 2,
+    "Acharonim": 1
+   },
+   "Jewish Thought": {
+    "Modern": 1,
+    "Acharonim": 1,
+    "Rishonim": 1
+   },
+   "Responsa": {
+    "Acharonim": 2,
+    "Modern": 2
+   }
+  },
+  "entry_period_counts_raw": {
+   "Halakhah": {
+    "Geonim": 2,
+    "Rishonim": 15,
+    "Modern": 1
+   },
+   "Kabbalah": {
+    "Rishonim": 13,
+    "Acharonim": 3
+   },
+   "Chasidut": {
+    "Acharonim": 19
+   },
+   "Midrash": {
+    "Tannaim": 14,
+    "Geonim": 3,
+    "Rishonim": 1,
+    "Acharonim": 1
+   },
+   "Talmud": {
+    "Amoraim": 14,
+    "Acharonim": 2,
+    "Tannaim": 2,
+    "Rishonim": 1
+   },
+   "Jewish Thought": {
+    "Rishonim": 13,
+    "Acharonim": 5
+   },
+   "Responsa": {
+    "Acharonim": 12
+   }
+  },
+  "verses_with_world_entry": {
+   "Halakhah": 4,
+   "Kabbalah": 3,
+   "Chasidut": 2
+  }
+ },
+ "V-COM_threshold_1.5": {
+  "n_books": 184,
+  "n_incidences": 642,
+  "verses_with_data": 20,
+  "H11_chasidut_not_earlier_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H12_halakhah_not_later_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H11": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H12": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H13_acharonim_largest_period_verses": 19,
+  "peak_period_counts": {
+   "Acharonim": 19,
+   "Rishonim": 1
+  },
+  "seq_halakhah_kabbalah_chasidut_strict": {
+   "controlled": 0,
+   "raw": 0
+  },
+  "entry_period_counts_controlled": {
+   "Halakhah": {},
+   "Kabbalah": {},
+   "Chasidut": {
+    "Acharonim": 4
+   },
+   "Midrash": {
+    "Rishonim": 3
+   },
+   "Talmud": {},
+   "Jewish Thought": {},
+   "Responsa": {}
+  },
+  "entry_period_counts_raw": {
+   "Halakhah": {},
+   "Kabbalah": {},
+   "Chasidut": {
+    "Acharonim": 9
+   },
+   "Midrash": {
+    "Rishonim": 3
+   },
+   "Talmud": {},
+   "Jewish Thought": {},
+   "Responsa": {}
+  },
+  "verses_with_world_entry": {
+   "Halakhah": 0,
+   "Kabbalah": 0,
+   "Chasidut": 4
+  }
+ },
+ "V-COM_threshold_3.0": {
+  "n_books": 184,
+  "n_incidences": 642,
+  "verses_with_data": 20,
+  "H11_chasidut_not_earlier_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H12_halakhah_not_later_than_kabbalah": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H11": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "raw_H12": {
+   "n_both": 0,
+   "share_ok": null
+  },
+  "H13_acharonim_largest_period_verses": 19,
+  "peak_period_counts": {
+   "Acharonim": 19,
+   "Rishonim": 1
+  },
+  "seq_halakhah_kabbalah_chasidut_strict": {
+   "controlled": 0,
+   "raw": 0
+  },
+  "entry_period_counts_controlled": {
+   "Halakhah": {},
+   "Kabbalah": {},
+   "Chasidut": {},
+   "Midrash": {},
+   "Talmud": {},
+   "Jewish Thought": {},
+   "Responsa": {}
+  },
+  "entry_period_counts_raw": {
+   "Halakhah": {},
+   "Kabbalah": {},
+   "Chasidut": {
+    "Acharonim": 9
+   },
+   "Midrash": {
+    "Rishonim": 3
+   },
+   "Talmud": {},
+   "Jewish Thought": {},
+   "Responsa": {}
+  },
+  "verses_with_world_entry": {
+   "Halakhah": 0,
+   "Kabbalah": 0,
+   "Chasidut": 0
+  }
+ },
+ "hypotheses": {
+  "H11": {
+   "V-COM": {
+    "n_both": 0,
+    "share_ok": null
+   },
+   "supported": null
+  },
+  "H12": {
+   "V-COM": {
+    "n_both": 0,
+    "share_ok": null
+   },
+   "supported": null
+  },
+  "H13": {
+   "verses": 19,
+   "supported": true
+  }
+ },
+ "robust_H11": {
+  "V-COM_controlled": null,
+  "V-ALL_controlled": null,
+  "V-COM_official_era_only": null,
+  "V-ALL_official_era_only": null
+ },
+ "robust_H12": {
+  "V-COM_controlled": null,
+  "V-ALL_controlled": null,
+  "V-COM_official_era_only": null,
+  "V-ALL_official_era_only": null
+ }
+}
