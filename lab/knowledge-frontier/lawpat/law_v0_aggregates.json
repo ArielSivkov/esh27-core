@@ -1,0 +1,383 @@
+{
+ "kernel": "arielsivkov/lawpat-law-v0",
+ "status": "COMPLETE",
+ "wall_s": 2891.2,
+ "version": 1,
+ "never_started": false,
+ "meta": {
+  "opinions": 10796911,
+  "courts_total": 2196,
+  "courts_retained": 563,
+  "jurisdictions": 59,
+  "edges_resolved": 77455502,
+  "edges_total_in_map": 78404647,
+  "resolved_share": 0.9879,
+  "smoke": false,
+  "min_sample": 150,
+  "edges_by_period": {
+   "-1": 828113,
+   "0": 52402390,
+   "1": 8935563,
+   "2": 15289436
+  },
+  "runtime_s": 2820
+ },
+ "H1_H2_primary": {
+  "coefs": [
+   0.5063,
+   0.2112,
+   -0.1591
+  ],
+  "text_coef": -0.1591,
+  "ci95": [
+   -0.2305,
+   -0.0903
+  ],
+  "p": 1.0,
+  "pairs": 35241,
+  "n_retained": 563,
+  "edges_P0_P1_B": [
+   30871716,
+   5214089,
+   11641733
+  ],
+  "random_map": {
+   "p99": 0.0497,
+   "mean": 0.0019,
+   "real_above_p99": false
+  }
+ },
+ "H3_halfsplit": {
+  "coefs": [
+   0.3364,
+   0.3467,
+   -0.0936
+  ],
+  "text_coef": -0.0936,
+  "ci95": [
+   -0.1522,
+   -0.035
+  ],
+  "p": 1.0,
+  "pairs": 35241,
+  "n_retained": 563,
+  "edges_P0_P1_B": [
+   30871716,
+   5214089,
+   11641733
+  ]
+ },
+ "R5a_same_jurisdiction_covariate": {
+  "coefs": [
+   0.515,
+   0.2423,
+   -0.1091,
+   -0.554
+  ],
+  "text_coef": -0.1091,
+  "ci95": [
+   -0.176,
+   -0.0427
+  ],
+  "p": 1.0,
+  "pairs": 35241,
+  "n_retained": 563,
+  "edges_P0_P1_B": [
+   30871716,
+   5214089,
+   11641733
+  ],
+  "random_map": {
+   "p99": 0.0431,
+   "mean": 0.0016,
+   "real_above_p99": false
+  }
+ },
+ "R5b_cross_jurisdiction_only": {
+  "coefs": [
+   0.4856,
+   0.2244,
+   -0.0817
+  ],
+  "text_coef": -0.0817,
+  "ci95": [
+   -0.1419,
+   -0.0226
+  ],
+  "p": 0.998,
+  "pairs": 32068,
+  "n_retained": 563,
+  "edges_P0_P1_B": [
+   30871716,
+   5214089,
+   11641733
+  ],
+  "random_map": {
+   "p99": 0.0379,
+   "mean": 0.0018,
+   "real_above_p99": false
+  }
+ },
+ "R1_noise": {
+  "0.05": {
+   "coefs": [
+    0.4126,
+    0.2921,
+    -0.1771
+   ],
+   "text_coef": -0.1771,
+   "ci95": [
+    -0.2347,
+    -0.1176
+   ],
+   "p": 1.0,
+   "pairs": 39831,
+   "n_retained": 563,
+   "edges_P0_P1_B": [
+    32975534,
+    5576192,
+    11995806
+   ],
+   "random_map": {
+    "p99": 0.0491,
+    "mean": 0.0013,
+    "real_above_p99": false
+   }
+  },
+  "0.15": {
+   "coefs": [
+    0.3893,
+    0.2686,
+    -0.1707
+   ],
+   "text_coef": -0.1707,
+   "ci95": [
+    -0.2209,
+    -0.1169
+   ],
+   "p": 1.0,
+   "pairs": 47819,
+   "n_retained": 563,
+   "edges_P0_P1_B": [
+    36859420,
+    6245261,
+    12651572
+   ],
+   "random_map": {
+    "p99": 0.0461,
+    "mean": 0.0016,
+    "real_above_p99": false
+   }
+  },
+  "0.3": {
+   "coefs": [
+    0.3596,
+    0.2564,
+    -0.1672
+   ],
+   "text_coef": -0.1672,
+   "ci95": [
+    -0.2099,
+    -0.1243
+   ],
+   "p": 1.0,
+   "pairs": 54449,
+   "n_retained": 563,
+   "edges_P0_P1_B": [
+    41853700,
+    7113116,
+    13505173
+   ],
+   "random_map": {
+    "p99": 0.0431,
+    "mean": 0.0012,
+    "real_above_p99": false
+   }
+  }
+ },
+ "R2_volume": {
+  "balanced_citing_opinions_per_period": 698798,
+  "citing_opinions_by_period": [
+   5472894,
+   698798,
+   1268328
+  ],
+  "balanced": {
+   "coefs": [
+    0.4652,
+    0.2267,
+    -0.1915
+   ],
+   "text_coef": -0.1915,
+   "ci95": [
+    -0.2564,
+    -0.1254
+   ],
+   "p": 1.0,
+   "pairs": 35241,
+   "n_retained": 563,
+   "edges_P0_P1_B": [
+    3952671,
+    5214089,
+    6415302
+   ],
+   "random_map": {
+    "p99": 0.0562,
+    "mean": 0.002,
+    "real_above_p99": false
+   }
+  },
+  "B_2019_21": {
+   "coefs": [
+    0.4805,
+    0.2225,
+    -0.2369
+   ],
+   "text_coef": -0.2369,
+   "ci95": [
+    -0.3076,
+    -0.1703
+   ],
+   "p": 1.0,
+   "pairs": 35241,
+   "n_retained": 563,
+   "edges_P0_P1_B": [
+    30871716,
+    5214089,
+    4848872
+   ],
+   "random_map": {
+    "p99": 0.0543,
+    "mean": -0.0003,
+    "real_above_p99": false
+   }
+  },
+  "B_2022_25": {
+   "coefs": [
+    0.43,
+    0.1936,
+    -0.2413
+   ],
+   "text_coef": -0.2413,
+   "ci95": [
+    -0.3447,
+    -0.1498
+   ],
+   "p": 1.0,
+   "pairs": 35241,
+   "n_retained": 563,
+   "edges_P0_P1_B": [
+    30871716,
+    5214089,
+    6792861
+   ],
+   "random_map": {
+    "p99": 0.067,
+    "mean": 0.0015,
+    "real_above_p99": false
+   }
+  },
+  "no_2020_21": {
+   "coefs": [
+    0.4959,
+    0.196,
+    -0.1985
+   ],
+   "text_coef": -0.1985,
+   "ci95": [
+    -0.2766,
+    -0.1258
+   ],
+   "p": 1.0,
+   "pairs": 35241,
+   "n_retained": 563,
+   "edges_P0_P1_B": [
+    30871716,
+    5214089,
+    8074386
+   ],
+   "random_map": {
+    "p99": 0.0575,
+    "mean": 0.0019,
+    "real_above_p99": false
+   }
+  },
+  "thr": {
+   "1.0": {
+    "coefs": [
+     0.5841,
+     0.0336,
+     -0.1649
+    ],
+    "text_coef": -0.1649,
+    "ci95": [
+     -0.236,
+     -0.0914
+    ],
+    "p": 1.0,
+    "pairs": 53127,
+    "n_retained": 563,
+    "edges_P0_P1_B": [
+     30871716,
+     5214089,
+     11641733
+    ],
+    "random_map": {
+     "p99": 0.0532,
+     "mean": 0.001,
+     "real_above_p99": false
+    }
+   },
+   "20.0": {
+    "coefs": [
+     0.5117,
+     0.3229,
+     -0.0996
+    ],
+    "text_coef": -0.0996,
+    "ci95": [
+     -0.1616,
+     -0.0401
+    ],
+    "p": 1.0,
+    "pairs": 20637,
+    "n_retained": 563,
+    "edges_P0_P1_B": [
+     30871716,
+     5214089,
+     11641733
+    ],
+    "random_map": {
+     "p99": 0.0577,
+     "mean": 0.0026,
+     "real_above_p99": false
+    }
+   }
+  }
+ },
+ "R6_jurisdiction_level": {
+  "coefs": [
+   0.82,
+   0.0499,
+   -0.0772
+  ],
+  "text_coef": -0.0772,
+  "ci95": [
+   -0.1479,
+   0.0071
+  ],
+  "p": 0.963,
+  "pairs": 1664,
+  "n_retained": 59,
+  "edges_P0_P1_B": [
+   19639287,
+   2741699,
+   8961400
+  ],
+  "random_map": {
+   "p99": 0.0961,
+   "mean": -0.0043,
+   "real_above_p99": false
+  }
+ }
+}
