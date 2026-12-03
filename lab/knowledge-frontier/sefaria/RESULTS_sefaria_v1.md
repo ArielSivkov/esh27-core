@@ -52,3 +52,8 @@ Full T1 graph over all 67,677 eligible book triangles: median ratio 0.83, 5,907 
 - The stratified null remains nearly saturated (see v0 limits); the "holds" label is therefore weak evidence of anything beyond the raw deficit.
 - R7 counts verses with a commentary link at segment level; ranges are credited to their start verse, which can understate coverage of long-range commentators.
 - U-PRIM findings are exploratory with no pre-registered hypothesis; the L2 robust labels use the same near-saturated stratified null.
+
+## 4. Closing summary of the hollow-triangle study (v0 + v1)
+- **What the data support.** The A-COM book-level hollow triangles (16 robust of 65,889) are a mild deficit of three-way meetings relative to what the pair overlaps imply. The deficit shrinks when the universe is restricted to Torah verses (ratios 0.16-0.42 become 0.61-0.70), and against independent verse coverage there is no deficit at all (the three commentators share 1.6-6.2 times more verses than chance). The sets of verses each commentator covers are different and selective (descriptions and per-book coverage in the index), so the pattern reads as **coverage: who comments on which verses, not avoidance between commentators.**
+- **What I did not test.** I did not run a causal test of "coverage explains it" (R6 and R7 are a universe restriction and a descriptive count, not an intervention). A stronger statement would need a model that predicts each commentator's verse set from the base-text structure.
+- **Status.** The hollow-triangle study is closed. No further hollow-triangle runs are planned. The triangle list stays in the local scratchpad only.
