@@ -1,6 +1,6 @@
 # PREREG_sefaria_v2: do the "rich" primary-text triangles survive a coverage control, and who builds the bridge? (2026-12-03, written BEFORE any v2 number was computed)
 
-Status at writing: v1 produced, as an exploratory result, 28 robustly rich L2-category triangles in the U-PRIM graph (primary text to primary text, untyped links, 864,109 links). I saw the aggregates of that run and the names of 6 of the 28 (the 3 highest and the 3 lowest ratios). I have not computed any control, bridge or period number for them.
+Status at writing: v1 produced, as an exploratory result, 28 robustly rich L2-category triangles in the U-PRIM graph (primary text to primary text, untyped links, 864,109 links). I saw the aggregates of that run and the names of 4 of the 28 (the one lowest and the three highest ratios). I have not computed any control, bridge or period number for them.
 
 ## Objects (fixed)
 - Graph: U-PRIM, defined in `PREREG_sefaria_v1.md` section 1. Level: L2 official category (`categories[:2]`). Passage, hub universe (3 to 40 categories), IPF null, ratio, eligibility (pair >= 100, expected >= 20), cluster bootstrap (B = 200, seed 27): all exactly as in v1.

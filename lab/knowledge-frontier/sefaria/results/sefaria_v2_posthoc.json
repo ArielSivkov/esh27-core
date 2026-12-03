@@ -1,0 +1,12 @@
+{
+ "N_all_linked_passages": 414879,
+ "triple_all_over_independent_quantiles": {
+  "0.05": 0.881,
+  "0.25": 1.151,
+  "0.5": 1.934,
+  "0.75": 2.392,
+  "0.95": 5.372
+ },
+ "n_gt_2": 12,
+ "n_gt_1": 24
+}
