@@ -1,6 +1,7 @@
 # H-N: empirical null by label permutation. Category sets of cited works are permuted among cited works with the same primary category
-# (preserves each category's citation volume and each work's set size). Fixed triangle set from the real data. Time-capped at 10.5h.
-real,N,_,_=analyse(P0); tris=list(real); prim=np.array([int(c[0]) for c in catlist]); groups=collections.defaultdict(list)
+# AMENDED 8.12 before launch (red team): permute within the same arXiv year of the cited work, NOT within primary category
+# (a within-primary null keeps the primary-category co-citation structure that defines A, so it could not test A).
+real,N,_,_=analyse(P0); tris=list(real); prim=years; groups=collections.defaultdict(list)
 for j,p in enumerate(prim): groups[p].append(j)
 rng=np.random.default_rng(19); below=collections.Counter(); sums=collections.defaultdict(float); sq=collections.defaultdict(float); n=0; T=time.time()
 while n<400 and time.time()-T<10.5*3600:
