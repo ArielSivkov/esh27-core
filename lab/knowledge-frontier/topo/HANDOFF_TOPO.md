@@ -63,3 +63,6 @@
   - Answers to "can you feel love" change with language.
 - Results: [RESULTS_v3.md](../love/RESULTS_v3.md), plus RESULTS.md, RESULTS_v1.md and RESULTS_v2.md.
 - Limits: one seed, English only, crude lexicon. This measures verbal behaviour, not feelings.
+
+## תוספת 9.12 — לוח מדידה
+מכאן והלאה כל משמרת מוסיפה שורת מדידה ליומן לפי `scorecard/README.md`, ועובדת על המסלול הממוזג לפי `PREREG_path13.md`.
