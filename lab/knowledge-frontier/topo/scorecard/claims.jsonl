@@ -1,0 +1,2 @@
+{"id": "C1", "claim": "A pooled pairwise-conditioned (IPF) triple test flags about a third of arXiv category triples as hollow even when secondary labels are redealt at random within primary category", "status": "unchecked", "narrowings": 0, "evidence": "path13 s1: real 33.7%, 20 shuffles 33.3% (32.6-34.2)"}
+{"id": "C2", "claim": "math.CO+math.NT+math.RT joint listing is about 3 times rarer than a primary-and-set-size-preserving shuffle gives (105 vs 289-336)", "status": "unchecked", "narrowings": 2, "evidence": "path13 s1; original wording was ratio 0.175 rank 2 'hole'"}
