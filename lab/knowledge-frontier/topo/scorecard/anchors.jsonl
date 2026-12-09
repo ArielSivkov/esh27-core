@@ -1,0 +1,2 @@
+{"id": "A1", "anchor": "Benson 2018 tags-math-sx: open triangles", "printed": 2666353, "ours": 2666353, "tolerance": "5%", "result": "pass (exact)"}
+{"id": "A2", "anchor": "Benson 2018 tags-math-sx: unique tag sets", "printed": 174933, "ours": 170476, "tolerance": "0.5%", "result": "fail (-2.5%); cause not yet known, likely a different definition of unique simplices"}
