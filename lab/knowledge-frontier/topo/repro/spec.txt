@@ -1,0 +1,11 @@
+Write one self-contained Python 3 script (numpy, pyarrow, huggingface_hub allowed; install them with pip inside the script). Do not ask questions; output only the code.
+
+Data: the Hugging Face dataset "librarian-bots/arxiv-metadata-snapshot" (repo type dataset). Read every parquet file under its "data/" folder, column "categories" only. Each row is one paper; its categories string is space-separated arXiv category labels. Skip empty strings. Treat each paper's label set as the set of distinct labels.
+
+Compute:
+1. N = number of papers. For every label x, c[x] = number of papers containing x. For every unordered pair {x,y}, n[x,y] = number of papers containing both. For every unordered triple, t[x,y,z] = number of papers containing all three, counting only papers with at most 40 labels.
+2. A pair is strong if n >= 300. A triangle is a triple whose three pairs are all strong.
+3. For each triangle, fit the 2x2x2 contingency table of presence/absence of x, y, z over the N papers under the log-linear model with all two-way interactions and no three-way interaction (maximum likelihood given N, the three one-way margins and the three two-way margins), using iterative proportional fitting with at least 300 iterations from a uniform start. E = fitted count of the cell (x present, y present, z present). Keep the triangle only if E >= 20.
+4. ratio = (t + 0.5) / (E + 0.5).
+5. Print one line starting with "RESULT_JSON: " followed by JSON with: number of papers, number of kept triangles, the share of kept triangles with ratio < 0.5, the median ratio, and for the triple (math.CO, math.NT, math.RT): t, E and ratio.
+Write the triple counting efficiently (papers with 3 or more labels only). Write the code independently; do not assume any other existing code.
