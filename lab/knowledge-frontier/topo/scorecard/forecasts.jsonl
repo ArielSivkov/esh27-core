@@ -4,9 +4,9 @@
 {"id": "path13-step2b", "date": "2026-12-09", "question": "shuffle B flagged share / real", "p": {">=0.5": 0.4, "0.2-0.5": 0.3, "<0.2": 0.3}, "seen_before": "step 1 arXiv 0.987", "outcome": ">=0.5", "value": 1.7, "brier": 0.54}
 {"id": "path13-step3", "date": "2026-12-09", "question": "planted holes: calibrated recall>=80% & FP<=10%, naive FP>25%", "p": {"both": 0.55, "naive_fails_only": 0.25, "other": 0.2}, "seen_before": "steps 1 and 2", "outcome": "naive_fails_only", "value": {"cal_recall": 0.62, "cal_fp": 0.0, "naive_fp": 0.4167}, "brier": 0.905}
 {"id": "path13-step4", "date": "2026-12-10", "question": "fixed null: control median in 0.9-1.1 AND recall>=80% & FP<=10%", "p": {"both": 0.5, "calibration_only": 0.2, "calibration_fails": 0.3}, "seen_before": "step 3", "outcome": "both", "value": {"control_median": 1.04, "cal_recall": 0.93, "cal_fp": 0.0, "naive_fp": 0.2835}, "brier": 0.38}
-{"id": "path13-step5a", "date": "2026-12-12", "question": "naive flags on fixed shuffles >= 50% of real", "p": {"yes": 0.65, "no": 0.35}, "outcome": null}
-{"id": "path13-step5b", "date": "2026-12-12", "question": "calibrated flags <=5% on real", "p": {"yes": 0.6, "no": 0.4}, "outcome": null}
-{"id": "path13-step5c", "date": "2026-12-12", "question": "A calibrated <0.5 and bottom 5% of math", "p": {"yes": 0.55, "no": 0.45}, "outcome": null}
-{"id": "path13-step6", "date": "2026-12-12", "question": "calibrated recall>=80% & FP<=10% at 50%/70% deficit, all seeds", "p": {"yes": 0.55, "no": 0.45}, "outcome": null}
-{"id": "path13-step6n", "date": "2026-12-12", "question": "naive FP>20% in >=6/9 runs", "p": {"yes": 0.7, "no": 0.3}, "outcome": null}
-{"id": "repro-R1", "date": "2026-12-12", "question": "independent Gemini-written code reproduces step-1 numbers within tolerance", "p": {"yes": 0.6, "no": 0.4}, "outcome": null}
+{"id": "path13-step5a", "date": "2026-12-12", "question": "naive flags on fixed shuffles >= 50% of real", "p": {"yes": 0.65, "no": 0.35}, "outcome": "yes", "brier": 0.245}
+{"id": "path13-step5b", "date": "2026-12-12", "question": "calibrated flags <=5% on real", "p": {"yes": 0.6, "no": 0.4}, "outcome": "no", "brier": 0.72}
+{"id": "path13-step5c", "date": "2026-12-12", "question": "A calibrated <0.5 and bottom 5% of math", "p": {"yes": 0.55, "no": 0.45}, "outcome": "no", "brier": 0.605}
+{"id": "path13-step6", "date": "2026-12-12", "question": "calibrated recall>=80% & FP<=10% at 50%/70% deficit, all seeds", "p": {"yes": 0.55, "no": 0.45}, "outcome": "yes", "brier": 0.405}
+{"id": "path13-step6n", "date": "2026-12-12", "question": "naive FP>20% in >=6/9 runs", "p": {"yes": 0.7, "no": 0.3}, "outcome": "yes", "brier": 0.18}
+{"id": "repro-R1", "date": "2026-12-12", "question": "independent Gemini-written code reproduces step-1 numbers within tolerance", "p": {"yes": 0.6, "no": 0.4}, "outcome": "no", "brier": 0.72}
