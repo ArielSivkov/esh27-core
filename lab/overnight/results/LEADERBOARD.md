@@ -1,6 +1,6 @@
 # לוח תוצאות – מעבדת הלילה
 
-עודכן: 2026-12-17 16:10 UTC
+עודכן: 2026-12-17 16:28 UTC
 
 | מודל | ציון ממוצע | משימות | זמן ממוצע (שניות) |
 |---|---|---|---|
@@ -8,12 +8,12 @@
 | mistralai/mistral-large-4-1t-a52b | 9.00 | 1 | 1794.6 |
 | language quality | 9.00 | 1 | 0.0 |
 | language_quality | 7.56 | 25 | 0.0 |
-| moonshotai/kimi-k3.1-pro | 5.93 | 132 | 161.3 |
-| nvidia/nemotron-3.5-lightning-30b-a3b | 5.93 | 43 | 118.2 |
-| nvidia/nemotron-3.5-super-vl-120b-a12b | 5.43 | 282 | 19.0 |
+| moonshotai/kimi-k3.1-pro | 5.93 | 132 | 162.6 |
+| nvidia/nemotron-3.5-lightning-30b-a3b | 5.93 | 43 | 119.5 |
+| nvidia/nemotron-3.5-super-vl-120b-a12b | 5.42 | 283 | 19.1 |
 | qwen2.5:3b | 5.00 | 2 | 0.0 |
 | [local:qwen2.5:3b] | 4.85 | 20 | 0.0 |
-| local:qwen2.5:3b | 4.76 | 624 | 31.9 |
+| local:qwen2.5:3b | 4.76 | 626 | 32.0 |
 | usefulness | 4.19 | 27 | 0.0 |
 | correctness | 3.78 | 27 | 0.0 |
 | [moonshotai/kimi-k3.1-pro] | 3.33 | 3 | 0.0 |
